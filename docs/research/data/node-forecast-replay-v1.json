@@ -1,0 +1,2560 @@
+{
+  "schemaVersion": 1,
+  "protocol": "node-forecast-replay-v1",
+  "paidCalls": 0,
+  "referenceSha256": "ffbd8392d59e8a032bed3e4b7bbc2e3008d45f83a6ea427018396a03b36c263d",
+  "sourceCommit": "491850693a55eec5c834718291b79ed05b4b864b",
+  "bankExportSha256": "e100ee0d2b601e391e48ca535a26bbcf1b9d0d4252ec1b934c1628f043b87397",
+  "priorCount": 3,
+  "attempts": [
+    {
+      "attemptId": "s7-r0-t2",
+      "taskId": "ttl-cache-train-v1",
+      "seed": 7,
+      "round": 0,
+      "state": "failed",
+      "timeMs": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement",
+          "state": "failed",
+          "fixed": 10000,
+          "actual": 6974.842072,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/8a954691-18c1-4541-9a16-138a71d25523",
+          "state": "completed",
+          "fixed": 5786,
+          "actual": 2049,
+          "adaptive": 5786.0,
+          "priorObservations": 0
+        }
+      ],
+      "omitted": [
+        {
+          "metric": "time",
+          "id": "refactor",
+          "reason": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s7-r0-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "seed": 7,
+      "round": 0,
+      "state": "succeeded",
+      "timeMs": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 5314.576211,
+          "adaptive": 9243.710518,
+          "priorObservations": 1
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "refactor",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 4861.163530999998,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/b69b636c-28b5-4c9e-a8a1-02d2ad15b5d8",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 1238,
+          "adaptive": 4758.672874179053,
+          "priorObservations": 1
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/522a2c06-101a-48d5-8386-8334810e05a2",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 1681,
+          "adaptive": 5675.0,
+          "priorObservations": 0
+        }
+      ],
+      "omitted": []
+    },
+    {
+      "attemptId": "s11-r0-t2",
+      "taskId": "ttl-cache-train-v1",
+      "seed": 11,
+      "round": 0,
+      "state": "failed",
+      "timeMs": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "implement",
+          "state": "failed",
+          "fixed": 10000,
+          "actual": 33262.807024,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/b4ef53f4-6d85-4f8f-9ba4-523647975fbb",
+          "state": "completed",
+          "fixed": 20051,
+          "actual": 12892,
+          "adaptive": 20051.0,
+          "priorObservations": 0
+        }
+      ],
+      "omitted": [
+        {
+          "metric": "time",
+          "id": "refactor",
+          "reason": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s7-r0-t0",
+      "taskId": "lease-queue-train-v1",
+      "seed": 7,
+      "round": 0,
+      "state": "failed",
+      "timeMs": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement",
+          "state": "failed",
+          "fixed": 10000,
+          "actual": 5903.700404999996,
+          "adaptive": 8457.883656599999,
+          "priorObservations": 2
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/75a73a4a-cdeb-4176-bded-e2e904e311d7",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 1878,
+          "adaptive": 4122.411627702292,
+          "priorObservations": 2
+        }
+      ],
+      "omitted": [
+        {
+          "metric": "time",
+          "id": "refactor",
+          "reason": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s11-r0-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "seed": 11,
+      "round": 0,
+      "state": "succeeded",
+      "timeMs": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "implement",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 9977.970745999999,
+          "adaptive": 15815.701756,
+          "priorObservations": 1
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "refactor",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 5195.3846760000015,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/7232ff7e-efac-4777-ac23-e0d44afea04d",
+          "state": "completed",
+          "fixed": 19560,
+          "actual": 4417,
+          "adaptive": 17814.076604658123,
+          "priorObservations": 1
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/abfad2d9-b9c6-454d-91e7-91f25a6ec307",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 1755,
+          "adaptive": 5675.0,
+          "priorObservations": 0
+        }
+      ],
+      "omitted": []
+    },
+    {
+      "attemptId": "s11-r0-t0",
+      "taskId": "lease-queue-train-v1",
+      "seed": 11,
+      "round": 0,
+      "state": "failed",
+      "timeMs": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "implement",
+          "state": "failed",
+          "fixed": 10000,
+          "actual": 39845.609014,
+          "adaptive": 14648.155554,
+          "priorObservations": 2
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/8565c09a-6332-4b2c-af41-3b1c1627743b",
+          "state": "completed",
+          "fixed": 19979,
+          "actual": 14477,
+          "adaptive": 15458.864917565015,
+          "priorObservations": 2
+        }
+      ],
+      "omitted": [
+        {
+          "metric": "time",
+          "id": "refactor",
+          "reason": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s7-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "seed": 7,
+      "round": 1,
+      "state": "succeeded",
+      "timeMs": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "design",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 6332.087729999999,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-a",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 2755.794191000008,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-b",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 3335.9199560000125,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-c",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 2867.3674159999937,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "integrate",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "integrate",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 6313.257654999994,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "refactor",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 6494.360254999978,
+          "adaptive": 8715.29088275,
+          "priorObservations": 1
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/e15f3f5b-aaf7-49fc-9536-ab5d58c94d85",
+          "state": "completed",
+          "fixed": 19560,
+          "actual": 2411,
+          "adaptive": 19560.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/c4025256-aff3-42e1-a9bd-6326626773b1",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 696,
+          "adaptive": 5675.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/48f593d3-cdb9-4be3-b7ed-8e4f885e128f",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 999,
+          "adaptive": 5675.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/550c3f01-d7d3-4b75-9186-1c20f756bad4",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 540,
+          "adaptive": 5675.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "integrate",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/52fdafc1-d17b-41a2-a525-d2bbbd9fe373",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 2331,
+          "adaptive": 5675.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/8f69f3e3-e25d-4e7b-955f-bf5ebb07e607",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 2249,
+          "adaptive": 4676.5,
+          "priorObservations": 1
+        }
+      ],
+      "omitted": []
+    },
+    {
+      "attemptId": "s11-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "seed": 11,
+      "round": 1,
+      "state": "succeeded",
+      "timeMs": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "design",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 5576.994110999978,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-a",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 3858.4043780000065,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-b",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 4102.590175999998,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-c",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 2392.8063939999847,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "integrate",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "integrate",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 15514.411343999993,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "refactor",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 7692.46627200002,
+          "adaptive": 8798.846169,
+          "priorObservations": 1
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/22b5af3e-aae8-4708-861c-7f08c3b6f743",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 863,
+          "adaptive": 5675.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/8b6f4af7-7634-42f5-80db-ccc248c77499",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 1002,
+          "adaptive": 5675.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/950d64ca-db82-414d-b6e1-5ada3e4483bc",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 1267,
+          "adaptive": 5675.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/3415138f-0056-4a40-af9c-8303ff5078ec",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 733,
+          "adaptive": 5675.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "integrate",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/59caff1a-607f-4890-aa74-dbe1a8fe830b",
+          "state": "completed",
+          "fixed": 19560,
+          "actual": 10689,
+          "adaptive": 19560.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/677b4823-2883-4009-8951-d3675bc4577f",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 2554,
+          "adaptive": 4695.0,
+          "priorObservations": 1
+        }
+      ],
+      "omitted": []
+    },
+    {
+      "attemptId": "s11-r1-t2",
+      "taskId": "ttl-cache-train-v1",
+      "seed": 11,
+      "round": 1,
+      "state": "failed",
+      "timeMs": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "design",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 7140.60076500001,
+          "adaptive": 8894.248527749995,
+          "priorObservations": 1
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-a",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 3184.670106000005,
+          "adaptive": 6725.633491333331,
+          "priorObservations": 3
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-c",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 4053.510779000004,
+          "adaptive": 6725.633491333331,
+          "priorObservations": 3
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-b",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 7700.4283679999935,
+          "adaptive": 6725.633491333331,
+          "priorObservations": 3
+        },
+        {
+          "key": [
+            "integrate",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "integrate",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 22632.640354000003,
+          "adaptive": 11378.602835999998,
+          "priorObservations": 1
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "refactor",
+          "state": "failed",
+          "fixed": 10000,
+          "actual": 11190.624754000019,
+          "adaptive": 8577.570189600005,
+          "priorObservations": 2
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/d9d3ea11-bf45-4e7b-96fd-60d273f9242e",
+          "state": "completed",
+          "fixed": 5786,
+          "actual": 1270,
+          "adaptive": 4559.469955947136,
+          "priorObservations": 1
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/0e567977-5fc7-493b-bfda-a3a2c5151c8d",
+          "state": "completed",
+          "fixed": 5786,
+          "actual": 1089,
+          "adaptive": 3403.119588839941,
+          "priorObservations": 3
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/5e6a9ccf-112a-4bf6-ac08-f41d0b9beecd",
+          "state": "completed",
+          "fixed": 5786,
+          "actual": 1127,
+          "adaptive": 3403.119588839941,
+          "priorObservations": 3
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/60719095-0096-4727-b9fe-e7ceb7fcaf4e",
+          "state": "completed",
+          "fixed": 5786,
+          "actual": 3080,
+          "adaptive": 3403.119588839941,
+          "priorObservations": 3
+        },
+        {
+          "key": [
+            "integrate",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/063992f5-6a22-4681-b3b3-a490d7cf56e4",
+          "state": "completed",
+          "fixed": 20051,
+          "actual": 18112,
+          "adaptive": 17777.57948619632,
+          "priorObservations": 1
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/faa0801c-4d6f-4996-abb6-eaf5bdd78b56",
+          "state": "completed",
+          "fixed": 5786,
+          "actual": 4620,
+          "adaptive": 4350.256352422907,
+          "priorObservations": 2
+        }
+      ],
+      "omitted": []
+    },
+    {
+      "attemptId": "s11-r1-t0",
+      "taskId": "lease-queue-train-v1",
+      "seed": 11,
+      "round": 1,
+      "state": "succeeded",
+      "timeMs": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "design",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 8017.768081999995,
+          "adaptive": 8543.518975199997,
+          "priorObservations": 2
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-b",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 3805.515693000023,
+          "adaptive": 6143.601133444444,
+          "priorObservations": 6
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-a",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 4025.05468500001,
+          "adaptive": 6143.601133444444,
+          "priorObservations": 6
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-c",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 6903.493474999996,
+          "adaptive": 6143.601133444444,
+          "priorObservations": 6
+        },
+        {
+          "key": [
+            "integrate",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "integrate",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 22147.15733799999,
+          "adaptive": 13629.4103396,
+          "priorObservations": 2
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "refactor",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 9526.999901000003,
+          "adaptive": 9013.079283666673,
+          "priorObservations": 3
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/132629e2-0c7d-460a-907b-ba69bfad8dd3",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 1544,
+          "adaptive": 3890.7869541396444,
+          "priorObservations": 2
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/04d322a2-e69c-4154-a035-1bd5dcd7258c",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 1666,
+          "adaptive": 2849.2898599231626,
+          "priorObservations": 6
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/f0198efd-f726-4417-8c2c-204a0d206c1f",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 1905,
+          "adaptive": 2849.2898599231626,
+          "priorObservations": 6
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/c46d123d-9fa7-4800-bb80-a82df8b50c8e",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 1789,
+          "adaptive": 2849.2898599231626,
+          "priorObservations": 6
+        },
+        {
+          "key": [
+            "integrate",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/51f58d97-9ea6-4993-bd1e-572859700895",
+          "state": "completed",
+          "fixed": 19979,
+          "actual": 17580,
+          "adaptive": 17780.386915553987,
+          "priorObservations": 2
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/4298a25d-d074-47bc-b940-db55d5216d45",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 4105,
+          "adaptive": 4383.059562374723,
+          "priorObservations": 3
+        }
+      ],
+      "omitted": []
+    },
+    {
+      "attemptId": "s7-r1-t0",
+      "taskId": "lease-queue-train-v1",
+      "seed": 7,
+      "round": 1,
+      "state": "failed",
+      "timeMs": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "design",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 6517.485508999962,
+          "adaptive": 9083.0219325,
+          "priorObservations": 1
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-a",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 3745.300983000023,
+          "adaptive": 6493.180260500002,
+          "priorObservations": 3
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-b",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 5651.52040400001,
+          "adaptive": 6493.180260500002,
+          "priorObservations": 3
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-c",
+          "state": "failed",
+          "fixed": 10000,
+          "actual": 16817.93821200001,
+          "adaptive": 6493.180260500002,
+          "priorObservations": 3
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/4f7bf036-7cd6-4e43-86e0-547797e553c0",
+          "state": "completed",
+          "fixed": 19979,
+          "actual": 2210,
+          "adaptive": 15599.911669222904,
+          "priorObservations": 1
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/f13790de-19f7-41b3-95a8-205bf8349848",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 1042,
+          "adaptive": 3263.7356828193833,
+          "priorObservations": 3
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/050a34de-f0f4-4adc-bb43-228c5494621c",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 1724,
+          "adaptive": 3263.7356828193833,
+          "priorObservations": 3
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/be1c5738-6c65-4a2b-bef3-505a84be3c89",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 4384,
+          "adaptive": 3263.7356828193833,
+          "priorObservations": 3
+        }
+      ],
+      "omitted": [
+        {
+          "metric": "time",
+          "id": "integrate",
+          "reason": "blocked"
+        },
+        {
+          "metric": "time",
+          "id": "refactor",
+          "reason": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s7-r1-t2",
+      "taskId": "ttl-cache-train-v1",
+      "seed": 7,
+      "round": 1,
+      "state": "failed",
+      "timeMs": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "design",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 11426.155295000004,
+          "adaptive": 8569.914647799993,
+          "priorObservations": 2
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-b",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 4480.219823999971,
+          "adaptive": 7241.537906888895,
+          "priorObservations": 6
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-a",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 6764.404803999991,
+          "adaptive": 7241.537906888895,
+          "priorObservations": 6
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-c",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 4646.412581000011,
+          "adaptive": 7241.537906888895,
+          "priorObservations": 6
+        },
+        {
+          "key": [
+            "integrate",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "integrate",
+          "state": "failed",
+          "fixed": 10000,
+          "actual": 10343.337322000007,
+          "adaptive": 9078.314413749998,
+          "priorObservations": 1
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/7be223b5-8969-400e-ad15-905808c4e457",
+          "state": "completed",
+          "fixed": 20051,
+          "actual": 3399,
+          "adaptive": 12968.497177219619,
+          "priorObservations": 2
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/9bfd33ff-eabb-43b8-b04c-a160001f7f21",
+          "state": "completed",
+          "fixed": 5786,
+          "actual": 1647,
+          "adaptive": 2978.504678697434,
+          "priorObservations": 6
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/a62b4301-1deb-49a6-be64-fee78e4765b1",
+          "state": "completed",
+          "fixed": 5786,
+          "actual": 2711,
+          "adaptive": 2978.504678697434,
+          "priorObservations": 6
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/3a64496f-199f-4795-b19a-3219b092c5d7",
+          "state": "completed",
+          "fixed": 5786,
+          "actual": 1255,
+          "adaptive": 2978.504678697434,
+          "priorObservations": 6
+        },
+        {
+          "key": [
+            "integrate",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/ab99b015-eaaa-45fc-a186-adf3d70474e3",
+          "state": "completed",
+          "fixed": 5786,
+          "actual": 5565,
+          "adaptive": 4933.648281938326,
+          "priorObservations": 1
+        }
+      ],
+      "omitted": [
+        {
+          "metric": "time",
+          "id": "refactor",
+          "reason": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s7-r2-t2",
+      "taskId": "ttl-cache-train-v1",
+      "seed": 7,
+      "round": 2,
+      "state": "succeeded",
+      "timeMs": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 14813.783859000017,
+          "adaptive": 8032.1864479999995,
+          "priorObservations": 3
+        },
+        {
+          "key": [
+            "review",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "review",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 65504.49324599997,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "refactor",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 18826.00982399995,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/ec44e859-d8c6-4a77-82ac-31d0387a59ba",
+          "state": "completed",
+          "fixed": 5786,
+          "actual": 2786,
+          "adaptive": 3758.737041866762,
+          "priorObservations": 3
+        },
+        {
+          "key": [
+            "review",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/9ef136d3-18cc-4452-893c-d2c98a144c2e",
+          "state": "completed",
+          "fixed": 20051,
+          "actual": 21014,
+          "adaptive": 20051.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/1d9799c8-5152-4a17-a170-1c0e43d92858",
+          "state": "completed",
+          "fixed": 20051,
+          "actual": 18964,
+          "adaptive": 20051.0,
+          "priorObservations": 0
+        }
+      ],
+      "omitted": []
+    },
+    {
+      "attemptId": "s11-r2-t0",
+      "taskId": "lease-queue-train-v1",
+      "seed": 11,
+      "round": 2,
+      "state": "succeeded",
+      "timeMs": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "design",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 6362.086898999987,
+          "adaptive": 8455.893826333331,
+          "priorObservations": 3
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-a",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 2665.468554000021,
+          "adaptive": 5835.539504500001,
+          "priorObservations": 9
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-b",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 4973.674529000011,
+          "adaptive": 5835.539504500001,
+          "priorObservations": 9
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-c",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 7678.817651999998,
+          "adaptive": 5835.539504500001,
+          "priorObservations": 9
+        },
+        {
+          "key": [
+            "integrate",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "integrate",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 24744.802768000052,
+          "adaptive": 15049.034839333332,
+          "priorObservations": 3
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "refactor",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 11813.346668999991,
+          "adaptive": 9086.496514714292,
+          "priorObservations": 4
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/1f4dd0bd-8101-4d7f-a5e1-66096fae719a",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 944,
+          "adaptive": 3499.6557951163704,
+          "priorObservations": 3
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/6e356bee-fb7f-4b09-9c87-74c5950aa797",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 855,
+          "adaptive": 2583.6340616090383,
+          "priorObservations": 9
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/1c203d04-4a8b-4102-8cc0-27a8cb1c169f",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 1884,
+          "adaptive": 2583.6340616090383,
+          "priorObservations": 9
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/e2223cc0-3ed6-4e34-aaa3-8751fd2b94a7",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 2626,
+          "adaptive": 2583.6340616090383,
+          "priorObservations": 9
+        },
+        {
+          "key": [
+            "integrate",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/2417c222-3511-4e03-84dc-3550ef29c7c1",
+          "state": "completed",
+          "fixed": 19979,
+          "actual": 18900,
+          "adaptive": 17746.98909629499,
+          "priorObservations": 3
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/4967a0e2-ad52-4a44-9999-ca51fd05e260",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 3930,
+          "adaptive": 4343.336767749763,
+          "priorObservations": 4
+        }
+      ],
+      "omitted": []
+    },
+    {
+      "attemptId": "s11-r2-t2",
+      "taskId": "ttl-cache-train-v1",
+      "seed": 11,
+      "round": 2,
+      "state": "succeeded",
+      "timeMs": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 6922.708202000009,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "refactor",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 8026.973416000023,
+          "adaptive": 9427.352784000004,
+          "priorObservations": 5
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/268309a5-22f0-48a1-9049-4004e650a177",
+          "state": "completed",
+          "fixed": 5786,
+          "actual": 1727,
+          "adaptive": 5786.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/52fafb92-6367-42d4-9902-575e9f15fb1a",
+          "state": "completed",
+          "fixed": 5786,
+          "actual": 2469,
+          "adaptive": 4303.5703155849405,
+          "priorObservations": 5
+        }
+      ],
+      "omitted": []
+    },
+    {
+      "attemptId": "s7-r2-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "seed": 7,
+      "round": 2,
+      "state": "succeeded",
+      "timeMs": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 4704.627663000021,
+          "adaptive": 9000.98607814286,
+          "priorObservations": 4
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "refactor",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 7804.13198799995,
+          "adaptive": 8271.104757199995,
+          "priorObservations": 2
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/04879467-ae8f-4b7c-820c-0dcaac93602d",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 1070,
+          "adaptive": 3550.3319904094424,
+          "priorObservations": 4
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/990580fa-9027-41d6-9b25-359e45e778bb",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 1888,
+          "adaptive": 4191.0,
+          "priorObservations": 2
+        }
+      ],
+      "omitted": []
+    },
+    {
+      "attemptId": "s11-r2-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "seed": 11,
+      "round": 2,
+      "state": "failed",
+      "timeMs": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "implement",
+          "state": "failed",
+          "fixed": 10000,
+          "actual": 11067.28406799992,
+          "adaptive": 18847.731130666667,
+          "priorObservations": 3
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/c756eb0f-f8b3-45d2-8afc-5a8bf1601b00",
+          "state": "completed",
+          "fixed": 19560,
+          "actual": 4065,
+          "adaptive": 14974.449079348804,
+          "priorObservations": 3
+        }
+      ],
+      "omitted": [
+        {
+          "metric": "time",
+          "id": "refactor",
+          "reason": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s7-r2-t0",
+      "taskId": "lease-queue-train-v1",
+      "seed": 7,
+      "round": 2,
+      "state": "failed",
+      "timeMs": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "implement",
+          "state": "failed",
+          "fixed": 10000,
+          "actual": 20597.596791999997,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/04abdd1d-6c8a-4d63-996f-6d338ef802c7",
+          "state": "completed",
+          "fixed": 19979,
+          "actual": 7562,
+          "adaptive": 19979.0,
+          "priorObservations": 0
+        }
+      ],
+      "omitted": [
+        {
+          "metric": "time",
+          "id": "refactor",
+          "reason": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s11-r3-t2",
+      "taskId": "ttl-cache-train-v1",
+      "seed": 11,
+      "round": 3,
+      "state": "failed",
+      "timeMs": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement",
+          "state": "failed",
+          "fixed": 10000,
+          "actual": 8690.487383999978,
+          "adaptive": 9230.677050500002,
+          "priorObservations": 1
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/bc98b4f9-3108-4111-ac05-bf32e9736ea9",
+          "state": "completed",
+          "fixed": 5786,
+          "actual": 2667,
+          "adaptive": 4771.25,
+          "priorObservations": 1
+        }
+      ],
+      "omitted": [
+        {
+          "metric": "time",
+          "id": "refactor",
+          "reason": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s11-r3-t0",
+      "taskId": "lease-queue-train-v1",
+      "seed": 11,
+      "round": 3,
+      "state": "succeeded",
+      "timeMs": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "design",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 8122.372924999916,
+          "adaptive": 8156.778550999996,
+          "priorObservations": 4
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-b",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 2856.4224299999187,
+          "adaptive": 5689.6289859333365,
+          "priorObservations": 12
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-a",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 5292.497821000055,
+          "adaptive": 5689.6289859333365,
+          "priorObservations": 12
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-c",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 5279.724549000035,
+          "adaptive": 5689.6289859333365,
+          "priorObservations": 12
+        },
+        {
+          "key": [
+            "integrate",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "integrate",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 22624.93877499993,
+          "adaptive": 16434.144543428578,
+          "priorObservations": 4
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "refactor",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 9668.488699000096,
+          "adaptive": 9271.755076444451,
+          "priorObservations": 6
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/3d8fee20-8902-4618-af5c-c1d1e553e45a",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 1277,
+          "adaptive": 3134.562110099746,
+          "priorObservations": 4
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/948faac3-c4b0-445d-9aa5-e69660efa2ba",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 1264,
+          "adaptive": 2424.5739159538975,
+          "priorObservations": 12
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/82dacf0e-d450-4914-8e63-85402125f45d",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 2224,
+          "adaptive": 2424.5739159538975,
+          "priorObservations": 12
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/78dcaf42-377f-416f-b697-6ff627e51001",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 1858,
+          "adaptive": 2424.5739159538975,
+          "priorObservations": 12
+        },
+        {
+          "key": [
+            "integrate",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/688ffe6c-7041-4b3e-90f2-c3cc9e33ac7a",
+          "state": "completed",
+          "fixed": 19979,
+          "actual": 17168,
+          "adaptive": 17911.70493968142,
+          "priorObservations": 4
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/8769a8c5-0d5e-4752-9642-1fa1314cb28c",
+          "state": "completed",
+          "fixed": 5770,
+          "actual": 4465,
+          "adaptive": 4088.3922066175232,
+          "priorObservations": 6
+        }
+      ],
+      "omitted": []
+    },
+    {
+      "attemptId": "s7-r3-t0",
+      "taskId": "lease-queue-train-v1",
+      "seed": 7,
+      "round": 3,
+      "state": "failed",
+      "timeMs": [
+        {
+          "key": [
+            "analyze",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "analyze",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 86311.70936600002,
+          "adaptive": 10000.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "implement",
+          "state": "failed",
+          "fixed": 10000,
+          "actual": 14579.915839999914,
+          "adaptive": 12649.399198,
+          "priorObservations": 1
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "analyze",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/ed18cdc2-3c00-4c2f-9e42-4087dc822f19",
+          "state": "completed",
+          "fixed": 19979,
+          "actual": 27420,
+          "adaptive": 19979.0,
+          "priorObservations": 0
+        },
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/c606f3ea-8e79-4ed7-8c88-bd519ec4ea68",
+          "state": "completed",
+          "fixed": 19979,
+          "actual": 16377,
+          "adaptive": 16874.75,
+          "priorObservations": 1
+        }
+      ],
+      "omitted": [
+        {
+          "metric": "time",
+          "id": "refactor",
+          "reason": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s7-r3-t2",
+      "taskId": "ttl-cache-train-v1",
+      "seed": 7,
+      "round": 3,
+      "state": "succeeded",
+      "timeMs": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 6614.581176999956,
+          "adaptive": 8463.941276250003,
+          "priorObservations": 5
+        },
+        {
+          "key": [
+            "review",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "review",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 8466.30667099997,
+          "adaptive": 23876.123311499992,
+          "priorObservations": 1
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "refactor",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 13792.95160999999,
+          "adaptive": 12206.502455999987,
+          "priorObservations": 1
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/7af202ad-952b-4be2-a73c-e7c59c55ba78",
+          "state": "completed",
+          "fixed": 5786,
+          "actual": 1991,
+          "adaptive": 3303.668860695226,
+          "priorObservations": 5
+        },
+        {
+          "key": [
+            "review",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/2f2c3684-fffe-456e-a06e-527ccf57eb20",
+          "state": "completed",
+          "fixed": 20051,
+          "actual": 4250,
+          "adaptive": 20291.750000000004,
+          "priorObservations": 1
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/a67b6a0a-0e24-4f9d-9bad-9da9cf44777b",
+          "state": "completed",
+          "fixed": 20051,
+          "actual": 9993,
+          "adaptive": 19779.25,
+          "priorObservations": 1
+        }
+      ],
+      "omitted": []
+    },
+    {
+      "attemptId": "s7-r3-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "seed": 7,
+      "round": 3,
+      "state": "succeeded",
+      "timeMs": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 4459.916993000079,
+          "adaptive": 8258.456820777776,
+          "priorObservations": 6
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "refactor",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 4419.68130200007,
+          "adaptive": 8193.27596233332,
+          "priorObservations": 3
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "implement",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/aa8c8d50-4d3b-42d2-a972-8540f3c33180",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 1015,
+          "adaptive": 3097.2364572639567,
+          "priorObservations": 6
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/2a2d3256-5142-4e55-ab0e-e12f0018c004",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 1407,
+          "adaptive": 3807.166666666666,
+          "priorObservations": 3
+        }
+      ],
+      "omitted": []
+    },
+    {
+      "attemptId": "s11-r3-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "seed": 11,
+      "round": 3,
+      "state": "succeeded",
+      "timeMs": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "design",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 4449.756706999964,
+          "adaptive": 8152.477847749986,
+          "priorObservations": 5
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-a",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 2084.642814999912,
+          "adaptive": 5487.393310500003,
+          "priorObservations": 15
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-b",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 3401.4447030000156,
+          "adaptive": 5487.393310500003,
+          "priorObservations": 15
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "implement-c",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 2997.7762349999975,
+          "adaptive": 5487.393310500003,
+          "priorObservations": 15
+        },
+        {
+          "key": [
+            "integrate",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "integrate",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 14712.273599999957,
+          "adaptive": 17207.993822374996,
+          "priorObservations": 5
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "refactor",
+          "state": "completed",
+          "fixed": 10000,
+          "actual": 5129.8892210000195,
+          "adaptive": 9311.428438700015,
+          "priorObservations": 7
+        }
+      ],
+      "costMicrounits": [
+        {
+          "key": [
+            "design",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/25ea55b9-9dda-48ab-8351-67bca95ba5bd",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 708,
+          "adaptive": 2854.580910392383,
+          "priorObservations": 5
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/1a40315f-5f46-4897-af76-9256ad30e48c",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 794,
+          "adaptive": 2279.3222086999376,
+          "priorObservations": 15
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/5e4c574f-abd1-4fa1-98f9-6cf6162e9b89",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 1327,
+          "adaptive": 2279.3222086999376,
+          "priorObservations": 15
+        },
+        {
+          "key": [
+            "component",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/9ed287a6-4f8f-41c2-a6d5-051e230b340f",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 1086,
+          "adaptive": 2279.3222086999376,
+          "priorObservations": 15
+        },
+        {
+          "key": [
+            "integrate",
+            "deepseek",
+            "deepseek-v4-pro"
+          ],
+          "id": "adapter/1b822847-09a9-4943-8def-7e655e9894cd",
+          "state": "completed",
+          "fixed": 19560,
+          "actual": 10642,
+          "adaptive": 17445.046801273715,
+          "priorObservations": 5
+        },
+        {
+          "key": [
+            "refactor",
+            "deepseek",
+            "deepseek-flash"
+          ],
+          "id": "adapter/5bbe4d5f-9347-41af-9b80-5d365a82b018",
+          "state": "completed",
+          "fixed": 5675,
+          "actual": 2070,
+          "adaptive": 4058.119704557885,
+          "priorObservations": 7
+        }
+      ],
+      "omitted": []
+    }
+  ],
+  "coverage": {
+    "attempts": 24,
+    "states": {
+      "failed": 11,
+      "succeeded": 13
+    },
+    "nodeStates": {
+      "failed": 11,
+      "completed": 65
+    },
+    "omitted": {
+      "time/blocked": 11
+    }
+  },
+  "metrics": {
+    "timeMs": {
+      "all": {
+        "n": 76,
+        "withPast": 57,
+        "fixed": {
+          "mae": 7044.529426381576,
+          "meanError": -654.6754966184172
+        },
+        "adaptive": {
+          "mae": 5947.593289391267,
+          "meanError": -1300.9839940530715
+        }
+      },
+      "withPast": {
+        "n": 57,
+        "withPast": 57,
+        "fixed": {
+          "mae": 5032.570689421049,
+          "meanError": 1083.3510586140387
+        },
+        "adaptive": {
+          "mae": 3569.989173433971,
+          "meanError": 221.60639536783307
+        }
+      },
+      "bySeed": {
+        "7": {
+          "n": 32,
+          "withPast": 21,
+          "fixed": {
+            "mae": 8549.569751406247,
+            "meanError": -2263.798458968746
+          },
+          "adaptive": {
+            "mae": 8213.484501833454,
+            "meanError": -2785.5401195384143
+          }
+        },
+        "11": {
+          "n": 44,
+          "withPast": 36,
+          "fixed": {
+            "mae": 5949.954644545452,
+            "meanError": 515.5957487272764
+          },
+          "adaptive": {
+            "mae": 4299.67240761513,
+            "meanError": -221.30681188191303
+          }
+        }
+      },
+      "byRound": {
+        "0": {
+          "n": 8,
+          "withPast": 4,
+          "fixed": {
+            "mae": 9360.097299625,
+            "meanError": -3917.0067098749996
+          },
+          "adaptive": {
+            "mae": 9218.7398467,
+            "meanError": -2896.3252743
+          }
+        },
+        "1": {
+          "n": 33,
+          "withPast": 23,
+          "fixed": {
+            "mae": 4914.752428060608,
+            "meanError": 2486.130329939394
+          },
+          "adaptive": {
+            "mae": 3797.688999900843,
+            "meanError": 1095.0296200641415
+          }
+        },
+        "2": {
+          "n": 15,
+          "withPast": 11,
+          "fixed": {
+            "mae": 8548.58855486666,
+            "meanError": -4433.720408599995
+          },
+          "adaptive": {
+            "mae": 7941.519051319685,
+            "meanError": -4855.226749140629
+          }
+        },
+        "3": {
+          "n": 20,
+          "withPast": 19,
+          "fixed": {
+            "mae": 8504.389977949992,
+            "meanError": -1697.7889411499898
+          },
+          "adaptive": {
+            "mae": 6691.03242268066,
+            "meanError": -1950.5878789320338
+          }
+        }
+      }
+    },
+    "costMicrounits": {
+      "all": {
+        "n": 76,
+        "withPast": 57,
+        "fixed": {
+          "mae": 5089.934210526316,
+          "meanError": 4868.776315789473
+        },
+        "adaptive": {
+          "mae": 3393.2334312706716,
+          "meanError": 3068.7133041101056
+        }
+      },
+      "withPast": {
+        "n": 57,
+        "withPast": 57,
+        "fixed": {
+          "mae": 4895.9473684210525,
+          "meanError": 4895.9473684210525
+        },
+        "adaptive": {
+          "mae": 2633.6796627468607,
+          "meanError": 2495.863352848562
+        }
+      },
+      "bySeed": {
+        "7": {
+          "n": 32,
+          "withPast": 21,
+          "fixed": {
+            "mae": 5837.5,
+            "meanError": 5312.25
+          },
+          "adaptive": {
+            "mae": 4462.077681318728,
+            "meanError": 3827.3516791160846
+          }
+        },
+        "11": {
+          "n": 44,
+          "withPast": 36,
+          "fixed": {
+            "mae": 4546.25,
+            "meanError": 4546.25
+          },
+          "adaptive": {
+            "mae": 2615.8921585084495,
+            "meanError": 2516.976304105757
+          }
+        }
+      },
+      "byRound": {
+        "0": {
+          "n": 8,
+          "withPast": 4,
+          "fixed": {
+            "mae": 5973,
+            "meanError": 5973
+          },
+          "adaptive": {
+            "mae": 4869.25325301306,
+            "meanError": 4869.25325301306
+          }
+        },
+        "1": {
+          "n": 33,
+          "withPast": 23,
+          "fixed": {
+            "mae": 5030.484848484848,
+            "meanError": 5030.484848484848
+          },
+          "adaptive": {
+            "mae": 3459.7759448212564,
+            "meanError": 3317.0013874501615
+          }
+        },
+        "2": {
+          "n": 15,
+          "withPast": 11,
+          "fixed": {
+            "mae": 4561.333333333333,
+            "meanError": 4432.933333333333
+          },
+          "adaptive": {
+            "mae": 2907.915063692675,
+            "meanError": 2620.131484746546
+          }
+        },
+        "3": {
+          "n": 20,
+          "withPast": 19,
+          "fixed": {
+            "mae": 5231.25,
+            "meanError": 4487.15
+          },
+          "adaptive": {
+            "mae": 3057.019130898749,
+            "meanError": 2275.2583515605015
+          }
+        }
+      }
+    }
+  }
+}
