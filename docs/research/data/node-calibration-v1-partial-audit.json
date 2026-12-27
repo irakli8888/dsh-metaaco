@@ -1,0 +1,3089 @@
+{
+  "schemaVersion": 1,
+  "protocol": "node-calibration-v1",
+  "sourceCommit": "1fbbe76766e643d1a3d4ac8744f501e1c0a37b88",
+  "partial": true,
+  "exitStatus": 1,
+  "stopReason": "Infrastructure/accounting failure; series stopped",
+  "paidCalls": 29,
+  "spentMicrounits": 151165,
+  "heldMicrounits": 1352441,
+  "unresolvedReservations": 1,
+  "sourceHashes": {
+    "study/manifest.json": "745763ed85379cea9748a91c133c05e9e7c969603b44c5ea5ca4e28abe981500",
+    "study/summary.json": "1761f619059ab0d59a094cc7574a8e0c71598103bde6720b2fcb977caf8f741b",
+    "study/journal.jsonl": "b8cd6501ea9cf1ac6f3511e273db3f467d568ed0c4597625370d5299cc81ace7",
+    "study/bank-export.jsonl": "bce72d0d18af6baa6b979e51cc4e222d50a3c565624174a755ed9503c76b1f60",
+    "exit-status": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "calibration-output.log": "64ce01e5cb98afb5b1627ca90c54ebf955c4a35245033b8ec3475c7265f6da6c",
+    "study/decisions/s7-r0-t2.json": "0c51b3f2ccf0c1cd3b699fad44dafc2c1105c1d08fc23e6c07d90d158779fe63",
+    "study/decisions/s7-r0-t1.json": "982d0e50c2c6523901f94cf772e5d720dd3161d08614bb4dcd107ed23e364753",
+    "study/decisions/s11-r0-t2.json": "1929de706ec69f065a5fad9054a02d378ee484d5c759ab7d8e6bb5d0580b7182",
+    "study/decisions/s7-r0-t0.json": "6bb262b71e1960d73081571a88865249a58ed7179e1a2ebaac4a97688ac7a8de",
+    "study/decisions/s11-r0-t1.json": "13e4b76f027c372a62a798265fa16696513f50aa1f67e4868a8e20a1aee6d034",
+    "study/decisions/s11-r0-t0.json": "8941c2d45b73db872c5046a11e5328575d8dc893d86ef70dd252ed0ee2c3a69c",
+    "study/decisions/s7-r1-t1.json": "c31b25d39c978f050c29f02c7c475090a1de3a2215f1bcb04c9667998c930b84",
+    "study/decisions/s11-r1-t1.json": "d0d2397fe441928e6c104ef3883737463b108047f9c6c7e67ae9829b88f2df0e",
+    "study/decisions/s11-r1-t2.json": "ea0b3183e21b4f86b3a70894747e52b39af5594a766d6050262f21161cfa3b10"
+  },
+  "configHash": "14c02496719759b249fb5525ae18aaac0ee7b9a06a6e1c8d0407226bd82c2b2e",
+  "attempts": [
+    {
+      "attemptId": "s7-r0-t2",
+      "taskId": "ttl-cache-train-v1",
+      "seed": 7,
+      "round": 0,
+      "state": "failed",
+      "correctness": null,
+      "tddCompliance": null,
+      "modelCalls": 4,
+      "costs": [
+        {
+          "currency": "USD",
+          "knownMicrounits": 12888,
+          "microunits": 12888
+        }
+      ],
+      "coverageComplete": true,
+      "nodeStates": [
+        {
+          "nodeId": "analyze",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "design",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "implement",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "write-tests",
+          "state": "failed",
+          "calls": 1
+        },
+        {
+          "nodeId": "integrate",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "review",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "refactor",
+          "state": "blocked",
+          "calls": 0
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "write-tests",
+          "cause": "note-file-contract"
+        }
+      ],
+      "phases": [
+        {
+          "phase": "baseline",
+          "suites": [
+            {
+              "id": "regression",
+              "status": "passed",
+              "exitCode": 0,
+              "snapshotHash": "848bdae6d1912b3b10c6c35d9a16db3cc364c7c6c960824c03eb0227d998dab5",
+              "testSuiteHash": "2a03d224009606afc1a7b98783b07c2edfe0a416e9381d0d041612528ae36729"
+            }
+          ]
+        },
+        {
+          "phase": "red",
+          "suites": [
+            {
+              "id": "target",
+              "status": "failed",
+              "exitCode": 1,
+              "snapshotHash": "848bdae6d1912b3b10c6c35d9a16db3cc364c7c6c960824c03eb0227d998dab5",
+              "testSuiteHash": "9d119b5d7d751e3ae8ab620ef8a6b8d1e9b1fd2a38890ad311ceb38d038296a0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attemptId": "s7-r0-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "seed": 7,
+      "round": 0,
+      "state": "failed",
+      "correctness": null,
+      "tddCompliance": null,
+      "modelCalls": 4,
+      "costs": [
+        {
+          "currency": "USD",
+          "knownMicrounits": 7901,
+          "microunits": 7901
+        }
+      ],
+      "coverageComplete": true,
+      "nodeStates": [
+        {
+          "nodeId": "analyze",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "design",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "implement",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "write-tests",
+          "state": "failed",
+          "calls": 1
+        },
+        {
+          "nodeId": "integrate",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "review",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "refactor",
+          "state": "blocked",
+          "calls": 0
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "write-tests",
+          "cause": "note-file-contract"
+        }
+      ],
+      "phases": [
+        {
+          "phase": "baseline",
+          "suites": [
+            {
+              "id": "regression",
+              "status": "passed",
+              "exitCode": 0,
+              "snapshotHash": "ab923153c428c5f9818cc6aabb0277ba3e45f9c4bb679440eadba4721c974f5d",
+              "testSuiteHash": "0a9f4a077e118a0079bf1036c63fe839147de83438dbe41b14fe759b8707dcbb"
+            }
+          ]
+        },
+        {
+          "phase": "red",
+          "suites": [
+            {
+              "id": "target",
+              "status": "failed",
+              "exitCode": 1,
+              "snapshotHash": "ab923153c428c5f9818cc6aabb0277ba3e45f9c4bb679440eadba4721c974f5d",
+              "testSuiteHash": "f296e646bdf01b8fa5a9bab024f5c2eab2ecf01671d3f489763a00a87ce65e28"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attemptId": "s11-r0-t2",
+      "taskId": "ttl-cache-train-v1",
+      "seed": 11,
+      "round": 0,
+      "state": "failed",
+      "correctness": null,
+      "tddCompliance": null,
+      "modelCalls": 2,
+      "costs": [
+        {
+          "currency": "USD",
+          "knownMicrounits": 36075,
+          "microunits": 36075
+        }
+      ],
+      "coverageComplete": true,
+      "nodeStates": [
+        {
+          "nodeId": "analyze",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "design",
+          "state": "failed",
+          "calls": 1
+        },
+        {
+          "nodeId": "implement",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "write-tests",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "integrate",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "review",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "refactor",
+          "state": "blocked",
+          "calls": 0
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "design",
+          "cause": "architecture-missing-source"
+        }
+      ],
+      "phases": [
+        {
+          "phase": "baseline",
+          "suites": [
+            {
+              "id": "regression",
+              "status": "passed",
+              "exitCode": 0,
+              "snapshotHash": "848bdae6d1912b3b10c6c35d9a16db3cc364c7c6c960824c03eb0227d998dab5",
+              "testSuiteHash": "2a03d224009606afc1a7b98783b07c2edfe0a416e9381d0d041612528ae36729"
+            }
+          ]
+        },
+        {
+          "phase": "red",
+          "suites": [
+            {
+              "id": "target",
+              "status": "failed",
+              "exitCode": 1,
+              "snapshotHash": "848bdae6d1912b3b10c6c35d9a16db3cc364c7c6c960824c03eb0227d998dab5",
+              "testSuiteHash": "9d119b5d7d751e3ae8ab620ef8a6b8d1e9b1fd2a38890ad311ceb38d038296a0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attemptId": "s7-r0-t0",
+      "taskId": "lease-queue-train-v1",
+      "seed": 7,
+      "round": 0,
+      "state": "failed",
+      "correctness": null,
+      "tddCompliance": null,
+      "modelCalls": 1,
+      "costs": [
+        {
+          "currency": "USD",
+          "knownMicrounits": 9117,
+          "microunits": 9117
+        }
+      ],
+      "coverageComplete": true,
+      "nodeStates": [
+        {
+          "nodeId": "analyze",
+          "state": "failed",
+          "calls": 1
+        },
+        {
+          "nodeId": "design",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "implement",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "write-tests",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "integrate",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "review",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "refactor",
+          "state": "blocked",
+          "calls": 0
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "analyze",
+          "cause": "invalid-json-response"
+        }
+      ],
+      "phases": [
+        {
+          "phase": "baseline",
+          "suites": [
+            {
+              "id": "regression",
+              "status": "passed",
+              "exitCode": 0,
+              "snapshotHash": "26a686ea3ec98781f510fc377229ba6b0dfd7604b35599d047ef03fbcfba0ad5",
+              "testSuiteHash": "d07ca44bc35aa9cdc89129c6eb4399647e0e5cbcbf5340e747af0fd7789b3a60"
+            }
+          ]
+        },
+        {
+          "phase": "red",
+          "suites": [
+            {
+              "id": "target",
+              "status": "failed",
+              "exitCode": 1,
+              "snapshotHash": "26a686ea3ec98781f510fc377229ba6b0dfd7604b35599d047ef03fbcfba0ad5",
+              "testSuiteHash": "311566e0bf87c3529d65426255df1d37e3b5d9328f110c670732e55054b7dffc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attemptId": "s11-r0-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "seed": 11,
+      "round": 0,
+      "state": "failed",
+      "correctness": null,
+      "tddCompliance": null,
+      "modelCalls": 4,
+      "costs": [
+        {
+          "currency": "USD",
+          "knownMicrounits": 36193,
+          "microunits": 36193
+        }
+      ],
+      "coverageComplete": true,
+      "nodeStates": [
+        {
+          "nodeId": "analyze",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "design",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "implement",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "write-tests",
+          "state": "failed",
+          "calls": 1
+        },
+        {
+          "nodeId": "integrate",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "review",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "refactor",
+          "state": "blocked",
+          "calls": 0
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "write-tests",
+          "cause": "note-file-contract"
+        }
+      ],
+      "phases": [
+        {
+          "phase": "baseline",
+          "suites": [
+            {
+              "id": "regression",
+              "status": "passed",
+              "exitCode": 0,
+              "snapshotHash": "ab923153c428c5f9818cc6aabb0277ba3e45f9c4bb679440eadba4721c974f5d",
+              "testSuiteHash": "0a9f4a077e118a0079bf1036c63fe839147de83438dbe41b14fe759b8707dcbb"
+            }
+          ]
+        },
+        {
+          "phase": "red",
+          "suites": [
+            {
+              "id": "target",
+              "status": "failed",
+              "exitCode": 1,
+              "snapshotHash": "ab923153c428c5f9818cc6aabb0277ba3e45f9c4bb679440eadba4721c974f5d",
+              "testSuiteHash": "f296e646bdf01b8fa5a9bab024f5c2eab2ecf01671d3f489763a00a87ce65e28"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attemptId": "s11-r0-t0",
+      "taskId": "lease-queue-train-v1",
+      "seed": 11,
+      "round": 0,
+      "state": "failed",
+      "correctness": null,
+      "tddCompliance": null,
+      "modelCalls": 1,
+      "costs": [
+        {
+          "currency": "USD",
+          "knownMicrounits": 8221,
+          "microunits": 8221
+        }
+      ],
+      "coverageComplete": true,
+      "nodeStates": [
+        {
+          "nodeId": "analyze",
+          "state": "failed",
+          "calls": 1
+        },
+        {
+          "nodeId": "design",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "implement",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "write-tests",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "integrate",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "review",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "refactor",
+          "state": "blocked",
+          "calls": 0
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "analyze",
+          "cause": "note-file-contract"
+        }
+      ],
+      "phases": [
+        {
+          "phase": "baseline",
+          "suites": [
+            {
+              "id": "regression",
+              "status": "passed",
+              "exitCode": 0,
+              "snapshotHash": "26a686ea3ec98781f510fc377229ba6b0dfd7604b35599d047ef03fbcfba0ad5",
+              "testSuiteHash": "d07ca44bc35aa9cdc89129c6eb4399647e0e5cbcbf5340e747af0fd7789b3a60"
+            }
+          ]
+        },
+        {
+          "phase": "red",
+          "suites": [
+            {
+              "id": "target",
+              "status": "failed",
+              "exitCode": 1,
+              "snapshotHash": "26a686ea3ec98781f510fc377229ba6b0dfd7604b35599d047ef03fbcfba0ad5",
+              "testSuiteHash": "311566e0bf87c3529d65426255df1d37e3b5d9328f110c670732e55054b7dffc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attemptId": "s7-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "seed": 7,
+      "round": 1,
+      "state": "failed",
+      "correctness": null,
+      "tddCompliance": null,
+      "modelCalls": 6,
+      "costs": [
+        {
+          "currency": "USD",
+          "knownMicrounits": 9948,
+          "microunits": 9948
+        }
+      ],
+      "coverageComplete": true,
+      "nodeStates": [
+        {
+          "nodeId": "analyze",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "design",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "write-tests",
+          "state": "failed",
+          "calls": 1
+        },
+        {
+          "nodeId": "implement-a",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "implement-b",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "implement-c",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "integrate",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "review",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "refactor",
+          "state": "blocked",
+          "calls": 0
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "write-tests",
+          "cause": "note-file-contract"
+        }
+      ],
+      "phases": [
+        {
+          "phase": "baseline",
+          "suites": [
+            {
+              "id": "regression",
+              "status": "passed",
+              "exitCode": 0,
+              "snapshotHash": "ab923153c428c5f9818cc6aabb0277ba3e45f9c4bb679440eadba4721c974f5d",
+              "testSuiteHash": "0a9f4a077e118a0079bf1036c63fe839147de83438dbe41b14fe759b8707dcbb"
+            }
+          ]
+        },
+        {
+          "phase": "red",
+          "suites": [
+            {
+              "id": "target",
+              "status": "failed",
+              "exitCode": 1,
+              "snapshotHash": "ab923153c428c5f9818cc6aabb0277ba3e45f9c4bb679440eadba4721c974f5d",
+              "testSuiteHash": "f296e646bdf01b8fa5a9bab024f5c2eab2ecf01671d3f489763a00a87ce65e28"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attemptId": "s11-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "seed": 11,
+      "round": 1,
+      "state": "failed",
+      "correctness": null,
+      "tddCompliance": null,
+      "modelCalls": 6,
+      "costs": [
+        {
+          "currency": "USD",
+          "knownMicrounits": 30822,
+          "microunits": 30822
+        }
+      ],
+      "coverageComplete": true,
+      "nodeStates": [
+        {
+          "nodeId": "analyze",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "design",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "write-tests",
+          "state": "failed",
+          "calls": 1
+        },
+        {
+          "nodeId": "implement-a",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "implement-b",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "implement-c",
+          "state": "completed",
+          "calls": 1
+        },
+        {
+          "nodeId": "integrate",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "review",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "refactor",
+          "state": "blocked",
+          "calls": 0
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "write-tests",
+          "cause": "note-file-contract"
+        }
+      ],
+      "phases": [
+        {
+          "phase": "baseline",
+          "suites": [
+            {
+              "id": "regression",
+              "status": "passed",
+              "exitCode": 0,
+              "snapshotHash": "ab923153c428c5f9818cc6aabb0277ba3e45f9c4bb679440eadba4721c974f5d",
+              "testSuiteHash": "0a9f4a077e118a0079bf1036c63fe839147de83438dbe41b14fe759b8707dcbb"
+            }
+          ]
+        },
+        {
+          "phase": "red",
+          "suites": [
+            {
+              "id": "target",
+              "status": "failed",
+              "exitCode": 1,
+              "snapshotHash": "ab923153c428c5f9818cc6aabb0277ba3e45f9c4bb679440eadba4721c974f5d",
+              "testSuiteHash": "f296e646bdf01b8fa5a9bab024f5c2eab2ecf01671d3f489763a00a87ce65e28"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attemptId": "s11-r1-t2",
+      "taskId": "ttl-cache-train-v1",
+      "seed": 11,
+      "round": 1,
+      "state": "failed",
+      "correctness": null,
+      "tddCompliance": null,
+      "modelCalls": 1,
+      "costs": [
+        {
+          "currency": "USD",
+          "knownMicrounits": 0,
+          "microunits": null
+        }
+      ],
+      "coverageComplete": false,
+      "nodeStates": [
+        {
+          "nodeId": "analyze",
+          "state": "failed",
+          "calls": 1
+        },
+        {
+          "nodeId": "design",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "write-tests",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "implement-a",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "implement-b",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "implement-c",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "integrate",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "review",
+          "state": "blocked",
+          "calls": 0
+        },
+        {
+          "nodeId": "refactor",
+          "state": "blocked",
+          "calls": 0
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "analyze",
+          "cause": "provider-operation-timeout"
+        }
+      ],
+      "phases": [
+        {
+          "phase": "baseline",
+          "suites": [
+            {
+              "id": "regression",
+              "status": "passed",
+              "exitCode": 0,
+              "snapshotHash": "848bdae6d1912b3b10c6c35d9a16db3cc364c7c6c960824c03eb0227d998dab5",
+              "testSuiteHash": "2a03d224009606afc1a7b98783b07c2edfe0a416e9381d0d041612528ae36729"
+            }
+          ]
+        },
+        {
+          "phase": "red",
+          "suites": [
+            {
+              "id": "target",
+              "status": "failed",
+              "exitCode": 1,
+              "snapshotHash": "848bdae6d1912b3b10c6c35d9a16db3cc364c7c6c960824c03eb0227d998dab5",
+              "testSuiteHash": "9d119b5d7d751e3ae8ab620ef8a6b8d1e9b1fd2a38890ad311ceb38d038296a0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagnosticArtifact": {
+    "schemaVersion": 1,
+    "protocol": "node-calibration-v1",
+    "taskIds": [
+      "lease-queue-train-v1",
+      "wallet-ledger-train-v1",
+      "ttl-cache-train-v1"
+    ],
+    "cutoff": "2026-12-27T13:51:52.880Z",
+    "expectedAttempts": 12,
+    "attemptIds": [
+      "s7-r0-t2",
+      "s7-r0-t1",
+      "s11-r0-t2",
+      "s7-r0-t0",
+      "s11-r0-t1",
+      "s11-r0-t0",
+      "s7-r1-t1",
+      "s11-r1-t1",
+      "s11-r1-t2"
+    ],
+    "feedbackRefs": {
+      "7": {
+        "sha256": "3e749ad070d81c5b4abfd184fefffe76e31155ce97b7bad1db21e4bbfae249bb",
+        "sizeBytes": 1150
+      },
+      "11": {
+        "sha256": "85664587f258d56b98bcce6f784791161ee9e3a3241f33f64be95cb959d7e69d",
+        "sizeBytes": 1155
+      }
+    },
+    "provenance": {
+      "commit": "1fbbe76766e643d1a3d4ac8744f501e1c0a37b88",
+      "archiveSha256": "55043cabf9dc48188a29c0e65becc7cfafff653d78f4a7bfb0bb2291bf8d95c6",
+      "compatibility": {
+        "scenarioJobVersion": 3,
+        "promptRuntimeHash": "dab8bf459d4510f1c720090127f8207a3dcba46e4d735337bb38e041389425ef"
+      },
+      "node": "v24.22.1",
+      "python": "Python 3.14.4",
+      "packages": {
+        "@deepseek-ai/cordis": "4.0.5",
+        "@deepseek-ai/dsh-workflow-ptc": "0.2.1-rc.2",
+        "@deepseek-ai/dsh-agent": "0.2.1-rc.2"
+      }
+    },
+    "budget": {
+      "budgetId": "series/node-calibration-v1",
+      "currency": "USD",
+      "limitMicrounits": 5000000,
+      "heldMicrounits": 1352441,
+      "spentMicrounits": 151165,
+      "remainingMicrounits": 3496394,
+      "violated": false,
+      "reservations": [
+        {
+          "reservationId": "adapter/053bcc51-db8e-4707-b9a3-783ec2665506",
+          "attemptId": "s7-r0-t2",
+          "upperBoundMicrounits": 309831,
+          "settlement": {
+            "actualMicrounits": 5235,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/053bcc51-db8e-4707-b9a3-783ec2665506",
+            "settlementId": "adapter/053bcc51-db8e-4707-b9a3-783ec2665506",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/0d19d3e7-78d4-46fa-8e15-e78c431dfbb4",
+          "attemptId": "s7-r0-t1",
+          "upperBoundMicrounits": 309831,
+          "settlement": {
+            "actualMicrounits": 1527,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/0d19d3e7-78d4-46fa-8e15-e78c431dfbb4",
+            "settlementId": "adapter/0d19d3e7-78d4-46fa-8e15-e78c431dfbb4",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/16bde977-2f81-47c5-9025-bd1caf5171c7",
+          "attemptId": "s7-r0-t1",
+          "upperBoundMicrounits": 309831,
+          "settlement": {
+            "actualMicrounits": 1409,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/16bde977-2f81-47c5-9025-bd1caf5171c7",
+            "settlementId": "adapter/16bde977-2f81-47c5-9025-bd1caf5171c7",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/19c8e772-21ff-4b47-af54-1f835277c83f",
+          "attemptId": "s7-r1-t1",
+          "upperBoundMicrounits": 309831,
+          "settlement": {
+            "actualMicrounits": 3219,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/19c8e772-21ff-4b47-af54-1f835277c83f",
+            "settlementId": "adapter/19c8e772-21ff-4b47-af54-1f835277c83f",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/1b6655b5-b0fe-4dfd-b8a6-4bbd58d35e55",
+          "attemptId": "s11-r0-t2",
+          "upperBoundMicrounits": 1352441,
+          "settlement": {
+            "actualMicrounits": 10625,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/1b6655b5-b0fe-4dfd-b8a6-4bbd58d35e55",
+            "settlementId": "adapter/1b6655b5-b0fe-4dfd-b8a6-4bbd58d35e55",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/1ce054e8-aa48-4431-87a4-c7ff22f6dde2",
+          "attemptId": "s11-r0-t1",
+          "upperBoundMicrounits": 1352441,
+          "settlement": {
+            "actualMicrounits": 16582,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/1ce054e8-aa48-4431-87a4-c7ff22f6dde2",
+            "settlementId": "adapter/1ce054e8-aa48-4431-87a4-c7ff22f6dde2",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/381f6601-534d-43f7-8ea9-850056080a5e",
+          "attemptId": "s11-r0-t1",
+          "upperBoundMicrounits": 1352441,
+          "settlement": {
+            "actualMicrounits": 4386,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/381f6601-534d-43f7-8ea9-850056080a5e",
+            "settlementId": "adapter/381f6601-534d-43f7-8ea9-850056080a5e",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/47d0d42b-4687-4823-991b-2e5de40af8d1",
+          "attemptId": "s7-r1-t1",
+          "upperBoundMicrounits": 309831,
+          "settlement": {
+            "actualMicrounits": 765,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/47d0d42b-4687-4823-991b-2e5de40af8d1",
+            "settlementId": "adapter/47d0d42b-4687-4823-991b-2e5de40af8d1",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/513cf333-5764-46c9-8f2a-5f94e97f0f3c",
+          "attemptId": "s11-r1-t1",
+          "upperBoundMicrounits": 1352441,
+          "settlement": {
+            "actualMicrounits": 10287,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/513cf333-5764-46c9-8f2a-5f94e97f0f3c",
+            "settlementId": "adapter/513cf333-5764-46c9-8f2a-5f94e97f0f3c",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/5170f8d3-67cc-4379-8a54-73edf7123ae9",
+          "attemptId": "s7-r0-t2",
+          "upperBoundMicrounits": 309831,
+          "settlement": {
+            "actualMicrounits": 2545,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/5170f8d3-67cc-4379-8a54-73edf7123ae9",
+            "settlementId": "adapter/5170f8d3-67cc-4379-8a54-73edf7123ae9",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/59bcaea6-a3f8-4609-9fa0-64ad36acb851",
+          "attemptId": "s11-r1-t1",
+          "upperBoundMicrounits": 1352441,
+          "settlement": {
+            "actualMicrounits": 2955,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/59bcaea6-a3f8-4609-9fa0-64ad36acb851",
+            "settlementId": "adapter/59bcaea6-a3f8-4609-9fa0-64ad36acb851",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/5f6dc37b-7e9f-4c14-aeb6-c1fd505591bb",
+          "attemptId": "s7-r0-t2",
+          "upperBoundMicrounits": 309831,
+          "settlement": {
+            "actualMicrounits": 1668,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/5f6dc37b-7e9f-4c14-aeb6-c1fd505591bb",
+            "settlementId": "adapter/5f6dc37b-7e9f-4c14-aeb6-c1fd505591bb",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/7f224ff6-483c-45f6-9552-95ac812d3678",
+          "attemptId": "s7-r1-t1",
+          "upperBoundMicrounits": 309831,
+          "settlement": {
+            "actualMicrounits": 1701,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/7f224ff6-483c-45f6-9552-95ac812d3678",
+            "settlementId": "adapter/7f224ff6-483c-45f6-9552-95ac812d3678",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/82336b6a-25db-4609-8793-a738a3d3e421",
+          "attemptId": "s7-r0-t1",
+          "upperBoundMicrounits": 309831,
+          "settlement": {
+            "actualMicrounits": 1662,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/82336b6a-25db-4609-8793-a738a3d3e421",
+            "settlementId": "adapter/82336b6a-25db-4609-8793-a738a3d3e421",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/854195cf-0b8d-4b91-a668-4056dd9dcb1e",
+          "attemptId": "s7-r0-t1",
+          "upperBoundMicrounits": 309831,
+          "settlement": {
+            "actualMicrounits": 3303,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/854195cf-0b8d-4b91-a668-4056dd9dcb1e",
+            "settlementId": "adapter/854195cf-0b8d-4b91-a668-4056dd9dcb1e",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/86c75c8f-20b2-4255-a351-9a4af34637ac",
+          "attemptId": "s11-r0-t0",
+          "upperBoundMicrounits": 1352441,
+          "settlement": {
+            "actualMicrounits": 8221,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/86c75c8f-20b2-4255-a351-9a4af34637ac",
+            "settlementId": "adapter/86c75c8f-20b2-4255-a351-9a4af34637ac",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/a1bd4a6d-4067-4fb9-93c8-dd46adc74c08",
+          "attemptId": "s7-r0-t2",
+          "upperBoundMicrounits": 309831,
+          "settlement": {
+            "actualMicrounits": 3440,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/a1bd4a6d-4067-4fb9-93c8-dd46adc74c08",
+            "settlementId": "adapter/a1bd4a6d-4067-4fb9-93c8-dd46adc74c08",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/aa5ea719-f127-4cfe-84b2-624a93ec683a",
+          "attemptId": "s11-r0-t1",
+          "upperBoundMicrounits": 1352441,
+          "settlement": {
+            "actualMicrounits": 7338,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/aa5ea719-f127-4cfe-84b2-624a93ec683a",
+            "settlementId": "adapter/aa5ea719-f127-4cfe-84b2-624a93ec683a",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/adca997c-94d9-463f-94cd-aa595ffbe2fe",
+          "attemptId": "s7-r1-t1",
+          "upperBoundMicrounits": 309831,
+          "settlement": {
+            "actualMicrounits": 1234,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/adca997c-94d9-463f-94cd-aa595ffbe2fe",
+            "settlementId": "adapter/adca997c-94d9-463f-94cd-aa595ffbe2fe",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/b5b5a14b-4c9d-4717-8bfd-6730e3c6776d",
+          "attemptId": "s7-r0-t0",
+          "upperBoundMicrounits": 309831,
+          "settlement": {
+            "actualMicrounits": 9117,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/b5b5a14b-4c9d-4717-8bfd-6730e3c6776d",
+            "settlementId": "adapter/b5b5a14b-4c9d-4717-8bfd-6730e3c6776d",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/b938109d-a1cc-4574-aa6e-8bdf352f14d8",
+          "attemptId": "s11-r0-t2",
+          "upperBoundMicrounits": 1352441,
+          "settlement": {
+            "actualMicrounits": 25450,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/b938109d-a1cc-4574-aa6e-8bdf352f14d8",
+            "settlementId": "adapter/b938109d-a1cc-4574-aa6e-8bdf352f14d8",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/c69af1b1-f867-4fee-8d3b-41bae7e82fb6",
+          "attemptId": "s11-r0-t1",
+          "upperBoundMicrounits": 1352441,
+          "settlement": {
+            "actualMicrounits": 7887,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/c69af1b1-f867-4fee-8d3b-41bae7e82fb6",
+            "settlementId": "adapter/c69af1b1-f867-4fee-8d3b-41bae7e82fb6",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/d6f8ff3e-6211-4d4c-8979-abd1d6cb76c8",
+          "attemptId": "s11-r1-t1",
+          "upperBoundMicrounits": 1352441,
+          "settlement": {
+            "actualMicrounits": 2248,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/d6f8ff3e-6211-4d4c-8979-abd1d6cb76c8",
+            "settlementId": "adapter/d6f8ff3e-6211-4d4c-8979-abd1d6cb76c8",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/d9414249-fd04-4e6c-ab38-f8273498666d",
+          "attemptId": "s7-r1-t1",
+          "upperBoundMicrounits": 309831,
+          "settlement": {
+            "actualMicrounits": 677,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/d9414249-fd04-4e6c-ab38-f8273498666d",
+            "settlementId": "adapter/d9414249-fd04-4e6c-ab38-f8273498666d",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/dc8df33d-bb13-4099-bb06-89842f6f5a30",
+          "attemptId": "s11-r1-t1",
+          "upperBoundMicrounits": 1352441,
+          "settlement": {
+            "actualMicrounits": 3818,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/dc8df33d-bb13-4099-bb06-89842f6f5a30",
+            "settlementId": "adapter/dc8df33d-bb13-4099-bb06-89842f6f5a30",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/e189977c-b3f2-4206-97c5-d360ab17c07e",
+          "attemptId": "s11-r1-t1",
+          "upperBoundMicrounits": 1352441,
+          "settlement": {
+            "actualMicrounits": 4446,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/e189977c-b3f2-4206-97c5-d360ab17c07e",
+            "settlementId": "adapter/e189977c-b3f2-4206-97c5-d360ab17c07e",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/ec35af2a-f368-4e38-bc81-67c4b210022e",
+          "attemptId": "s11-r1-t2",
+          "upperBoundMicrounits": 1352441,
+          "settlement": {
+            "actualMicrounits": null,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/ec35af2a-f368-4e38-bc81-67c4b210022e",
+            "settlementId": "adapter/ec35af2a-f368-4e38-bc81-67c4b210022e",
+            "source": "incomplete stream; reservation retained"
+          }
+        },
+        {
+          "reservationId": "adapter/ed02b5a9-c3f9-44e7-9820-cd079f0ea9c5",
+          "attemptId": "s11-r1-t1",
+          "upperBoundMicrounits": 1352441,
+          "settlement": {
+            "actualMicrounits": 7068,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/ed02b5a9-c3f9-44e7-9820-cd079f0ea9c5",
+            "settlementId": "adapter/ed02b5a9-c3f9-44e7-9820-cd079f0ea9c5",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        },
+        {
+          "reservationId": "adapter/ef057c53-c31c-44cb-b3c1-560ca38f5f81",
+          "attemptId": "s7-r1-t1",
+          "upperBoundMicrounits": 309831,
+          "settlement": {
+            "actualMicrounits": 2352,
+            "budgetId": "series/node-calibration-v1",
+            "reservationId": "adapter/ef057c53-c31c-44cb-b3c1-560ca38f5f81",
+            "settlementId": "adapter/ef057c53-c31c-44cb-b3c1-560ca38f5f81",
+            "source": "complete adapter usage and pinned tariff"
+          }
+        }
+      ]
+    },
+    "observations": [
+      {
+        "attemptId": "s7-r0-t2",
+        "taskId": "ttl-cache-train-v1",
+        "nodeId": "analyze",
+        "state": "completed",
+        "role": "analyze",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "timeMs": 8873.674273999999,
+        "costRatio": 0.43985482198409953,
+        "costMicrounits": 2545,
+        "plannedCostMicrounits": 5786,
+        "requestBytes": [
+          2833
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1878,
+          "sourceBytes": 1702
+        },
+        "parentCount": 0
+      },
+      {
+        "attemptId": "s7-r0-t2",
+        "taskId": "ttl-cache-train-v1",
+        "nodeId": "design",
+        "state": "completed",
+        "role": "design",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "timeMs": 3923.5802249999997,
+        "costRatio": 0.28828206014517804,
+        "costMicrounits": 1668,
+        "plannedCostMicrounits": 5786,
+        "requestBytes": [
+          12547
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1878,
+          "sourceBytes": 1702
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s7-r0-t2",
+        "taskId": "ttl-cache-train-v1",
+        "nodeId": "implement",
+        "state": "completed",
+        "role": "implement",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "timeMs": 6589.994374,
+        "costRatio": 0.5945385413066021,
+        "costMicrounits": 3440,
+        "plannedCostMicrounits": 5786,
+        "requestBytes": [
+          6604
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1878,
+          "sourceBytes": 1702
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s7-r0-t2",
+        "taskId": "ttl-cache-train-v1",
+        "nodeId": "write-tests",
+        "state": "failed",
+        "role": "write-tests",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "timeMs": 12368.631206999999,
+        "costRatio": 0.9047701348081576,
+        "costMicrounits": 5235,
+        "plannedCostMicrounits": 5786,
+        "requestBytes": [
+          6469
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1878,
+          "sourceBytes": 1702
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s7-r0-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "analyze",
+        "state": "completed",
+        "role": "analyze",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "timeMs": 4958.974825000001,
+        "costRatio": 0.2690748898678414,
+        "costMicrounits": 1527,
+        "plannedCostMicrounits": 5675,
+        "requestBytes": [
+          2461
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 0
+      },
+      {
+        "attemptId": "s7-r0-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "design",
+        "state": "completed",
+        "role": "design",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "timeMs": 3769.0784729999978,
+        "costRatio": 0.24828193832599119,
+        "costMicrounits": 1409,
+        "plannedCostMicrounits": 5675,
+        "requestBytes": [
+          8181
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s7-r0-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "implement",
+        "state": "completed",
+        "role": "implement",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "timeMs": 3156.9252720000004,
+        "costRatio": 0.29286343612334803,
+        "costMicrounits": 1662,
+        "plannedCostMicrounits": 5675,
+        "requestBytes": [
+          6350
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s7-r0-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "write-tests",
+        "state": "failed",
+        "role": "write-tests",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "timeMs": 7916.166729999997,
+        "costRatio": 0.5820264317180617,
+        "costMicrounits": 3303,
+        "plannedCostMicrounits": 5675,
+        "requestBytes": [
+          6215
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s11-r0-t2",
+        "taskId": "ttl-cache-train-v1",
+        "nodeId": "analyze",
+        "state": "completed",
+        "role": "analyze",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "timeMs": 98345.46605400002,
+        "costRatio": 1.269263378385118,
+        "costMicrounits": 25450,
+        "plannedCostMicrounits": 20051,
+        "requestBytes": [
+          2833
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1878,
+          "sourceBytes": 1702
+        },
+        "parentCount": 0
+      },
+      {
+        "attemptId": "s11-r0-t2",
+        "taskId": "ttl-cache-train-v1",
+        "nodeId": "design",
+        "state": "failed",
+        "role": "design",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "timeMs": 5580.010456999997,
+        "costRatio": 0.529898758166675,
+        "costMicrounits": 10625,
+        "plannedCostMicrounits": 20051,
+        "requestBytes": [
+          30386
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1878,
+          "sourceBytes": 1702
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s7-r0-t0",
+        "taskId": "lease-queue-train-v1",
+        "nodeId": "analyze",
+        "state": "failed",
+        "role": "analyze",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "timeMs": 30541.17138699998,
+        "costRatio": 1.5800693240901214,
+        "costMicrounits": 9117,
+        "plannedCostMicrounits": 5770,
+        "requestBytes": [
+          2778
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1823,
+          "sourceBytes": 1645
+        },
+        "parentCount": 0
+      },
+      {
+        "attemptId": "s11-r0-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "analyze",
+        "state": "completed",
+        "role": "analyze",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "timeMs": 29472.054965999996,
+        "costRatio": 0.4032208588957055,
+        "costMicrounits": 7887,
+        "plannedCostMicrounits": 19560,
+        "requestBytes": [
+          2461
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 0
+      },
+      {
+        "attemptId": "s11-r0-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "design",
+        "state": "completed",
+        "role": "design",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "timeMs": 4921.8940669999865,
+        "costRatio": 0.22423312883435584,
+        "costMicrounits": 4386,
+        "plannedCostMicrounits": 19560,
+        "requestBytes": [
+          11406
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s11-r0-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "implement",
+        "state": "completed",
+        "role": "implement",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "timeMs": 16005.591131000023,
+        "costRatio": 0.37515337423312883,
+        "costMicrounits": 7338,
+        "plannedCostMicrounits": 19560,
+        "requestBytes": [
+          3889
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s11-r0-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "write-tests",
+        "state": "failed",
+        "role": "write-tests",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "timeMs": 41324.688379,
+        "costRatio": 0.8477505112474437,
+        "costMicrounits": 16582,
+        "plannedCostMicrounits": 19560,
+        "requestBytes": [
+          3754
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s11-r0-t0",
+        "taskId": "lease-queue-train-v1",
+        "nodeId": "analyze",
+        "state": "failed",
+        "role": "analyze",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "timeMs": 20417.56127300003,
+        "costRatio": 0.41148205615896694,
+        "costMicrounits": 8221,
+        "plannedCostMicrounits": 19979,
+        "requestBytes": [
+          2778
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1823,
+          "sourceBytes": 1645
+        },
+        "parentCount": 0
+      },
+      {
+        "attemptId": "s7-r1-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "analyze",
+        "state": "completed",
+        "role": "analyze",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "timeMs": 8741.797653999995,
+        "costRatio": 0.41444933920704846,
+        "costMicrounits": 2352,
+        "plannedCostMicrounits": 5675,
+        "requestBytes": [
+          2461
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 0
+      },
+      {
+        "attemptId": "s7-r1-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "design",
+        "state": "completed",
+        "role": "design",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "timeMs": 7260.711430000025,
+        "costRatio": 0.2997356828193833,
+        "costMicrounits": 1701,
+        "plannedCostMicrounits": 5675,
+        "requestBytes": [
+          12207
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s7-r1-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "write-tests",
+        "state": "failed",
+        "role": "write-tests",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "timeMs": 8667.116154000047,
+        "costRatio": 0.5672246696035242,
+        "costMicrounits": 3219,
+        "plannedCostMicrounits": 5675,
+        "requestBytes": [
+          6596
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s7-r1-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "implement-a",
+        "state": "completed",
+        "role": "component",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "timeMs": 1102.788132000016,
+        "costRatio": 0.13480176211453745,
+        "costMicrounits": 765,
+        "plannedCostMicrounits": 5675,
+        "requestBytes": [
+          10282
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s7-r1-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "implement-b",
+        "state": "completed",
+        "role": "component",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "timeMs": 2246.379817000008,
+        "costRatio": 0.21744493392070485,
+        "costMicrounits": 1234,
+        "plannedCostMicrounits": 5675,
+        "requestBytes": [
+          10285
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s7-r1-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "implement-c",
+        "state": "completed",
+        "role": "component",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "timeMs": 1425.5987849999801,
+        "costRatio": 0.11929515418502203,
+        "costMicrounits": 677,
+        "plannedCostMicrounits": 5675,
+        "requestBytes": [
+          10289
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s11-r1-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "analyze",
+        "state": "completed",
+        "role": "analyze",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "timeMs": 26980.585138999973,
+        "costRatio": 0.36134969325153377,
+        "costMicrounits": 7068,
+        "plannedCostMicrounits": 19560,
+        "requestBytes": [
+          2461
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 0
+      },
+      {
+        "attemptId": "s11-r1-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "design",
+        "state": "completed",
+        "role": "design",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "timeMs": 6056.17121,
+        "costRatio": 0.2273006134969325,
+        "costMicrounits": 4446,
+        "plannedCostMicrounits": 19560,
+        "requestBytes": [
+          10545
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s11-r1-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "write-tests",
+        "state": "failed",
+        "role": "write-tests",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "timeMs": 28187.45888499997,
+        "costRatio": 0.525920245398773,
+        "costMicrounits": 10287,
+        "plannedCostMicrounits": 19560,
+        "requestBytes": [
+          4245
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s11-r1-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "implement-a",
+        "state": "completed",
+        "role": "component",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "timeMs": 6881.4146789999795,
+        "costRatio": 0.19519427402862985,
+        "costMicrounits": 3818,
+        "plannedCostMicrounits": 19560,
+        "requestBytes": [
+          5628
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s11-r1-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "implement-b",
+        "state": "completed",
+        "role": "component",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "timeMs": 4229.834725000022,
+        "costRatio": 0.1149284253578732,
+        "costMicrounits": 2248,
+        "plannedCostMicrounits": 19560,
+        "requestBytes": [
+          5639
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 1
+      },
+      {
+        "attemptId": "s11-r1-t1",
+        "taskId": "wallet-ledger-train-v1",
+        "nodeId": "implement-c",
+        "state": "completed",
+        "role": "component",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "timeMs": 6496.810123000003,
+        "costRatio": 0.15107361963190183,
+        "costMicrounits": 2955,
+        "plannedCostMicrounits": 19560,
+        "requestBytes": [
+          5646
+        ],
+        "taskContext": {
+          "classification": {
+            "type": {
+              "value": "feature",
+              "source": "rules",
+              "confidence": "heuristic",
+              "reason": "Description keyword match; not a calibrated probability"
+            },
+            "complexity": {
+              "value": null,
+              "source": "unknown",
+              "confidence": null,
+              "reason": "Complexity requires an explicit scope assessment"
+            }
+          },
+          "stack": {
+            "value": [
+              "javascript"
+            ],
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "descriptionBytes": 1506,
+          "sourceBytes": 1326
+        },
+        "parentCount": 1
+      }
+    ],
+    "exclusions": [
+      {
+        "attemptId": "s7-r0-t2",
+        "nodeId": "integrate",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s7-r0-t2",
+        "nodeId": "review",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s7-r0-t2",
+        "nodeId": "refactor",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s7-r0-t1",
+        "nodeId": "integrate",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s7-r0-t1",
+        "nodeId": "review",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s7-r0-t1",
+        "nodeId": "refactor",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r0-t2",
+        "nodeId": "implement",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r0-t2",
+        "nodeId": "write-tests",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r0-t2",
+        "nodeId": "integrate",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r0-t2",
+        "nodeId": "review",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r0-t2",
+        "nodeId": "refactor",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s7-r0-t0",
+        "nodeId": "design",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s7-r0-t0",
+        "nodeId": "implement",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s7-r0-t0",
+        "nodeId": "write-tests",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s7-r0-t0",
+        "nodeId": "integrate",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s7-r0-t0",
+        "nodeId": "review",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s7-r0-t0",
+        "nodeId": "refactor",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r0-t1",
+        "nodeId": "integrate",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r0-t1",
+        "nodeId": "review",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r0-t1",
+        "nodeId": "refactor",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r0-t0",
+        "nodeId": "design",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r0-t0",
+        "nodeId": "implement",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r0-t0",
+        "nodeId": "write-tests",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r0-t0",
+        "nodeId": "integrate",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r0-t0",
+        "nodeId": "review",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r0-t0",
+        "nodeId": "refactor",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s7-r1-t1",
+        "nodeId": "integrate",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s7-r1-t1",
+        "nodeId": "review",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s7-r1-t1",
+        "nodeId": "refactor",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r1-t1",
+        "nodeId": "integrate",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r1-t1",
+        "nodeId": "review",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r1-t1",
+        "nodeId": "refactor",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r1-t2",
+        "nodeId": "analyze",
+        "reason": "incompatible-or-incomplete-call"
+      },
+      {
+        "attemptId": "s11-r1-t2",
+        "nodeId": "design",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r1-t2",
+        "nodeId": "write-tests",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r1-t2",
+        "nodeId": "implement-a",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r1-t2",
+        "nodeId": "implement-b",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r1-t2",
+        "nodeId": "implement-c",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r1-t2",
+        "nodeId": "integrate",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r1-t2",
+        "nodeId": "review",
+        "reason": "blocked"
+      },
+      {
+        "attemptId": "s11-r1-t2",
+        "nodeId": "refactor",
+        "reason": "blocked"
+      }
+    ],
+    "coverage": [
+      {
+        "role": "analyze",
+        "model": "deepseek-flash",
+        "timeCount": 4,
+        "costCount": 4
+      },
+      {
+        "role": "analyze",
+        "model": "deepseek-v4-pro",
+        "timeCount": 4,
+        "costCount": 4
+      },
+      {
+        "role": "design",
+        "model": "deepseek-flash",
+        "timeCount": 3,
+        "costCount": 3
+      },
+      {
+        "role": "design",
+        "model": "deepseek-v4-pro",
+        "timeCount": 3,
+        "costCount": 3
+      },
+      {
+        "role": "implement",
+        "model": "deepseek-flash",
+        "timeCount": 2,
+        "costCount": 2
+      },
+      {
+        "role": "implement",
+        "model": "deepseek-v4-pro",
+        "timeCount": 1,
+        "costCount": 1
+      },
+      {
+        "role": "component",
+        "model": "deepseek-flash",
+        "timeCount": 3,
+        "costCount": 3
+      },
+      {
+        "role": "component",
+        "model": "deepseek-v4-pro",
+        "timeCount": 3,
+        "costCount": 3
+      },
+      {
+        "role": "write-tests",
+        "model": "deepseek-flash",
+        "timeCount": 3,
+        "costCount": 3
+      },
+      {
+        "role": "write-tests",
+        "model": "deepseek-v4-pro",
+        "timeCount": 2,
+        "costCount": 2
+      },
+      {
+        "role": "integrate",
+        "model": "deepseek-flash",
+        "timeCount": 0,
+        "costCount": 0
+      },
+      {
+        "role": "integrate",
+        "model": "deepseek-v4-pro",
+        "timeCount": 0,
+        "costCount": 0
+      },
+      {
+        "role": "review",
+        "model": "deepseek-flash",
+        "timeCount": 0,
+        "costCount": 0
+      },
+      {
+        "role": "review",
+        "model": "deepseek-v4-pro",
+        "timeCount": 0,
+        "costCount": 0
+      },
+      {
+        "role": "refactor",
+        "model": "deepseek-flash",
+        "timeCount": 0,
+        "costCount": 0
+      },
+      {
+        "role": "refactor",
+        "model": "deepseek-v4-pro",
+        "timeCount": 0,
+        "costCount": 0
+      }
+    ],
+    "calibration": {
+      "schemaVersion": 1,
+      "compatibility": {
+        "scenarioJobVersion": 3,
+        "promptRuntimeHash": "dab8bf459d4510f1c720090127f8207a3dcba46e4d735337bb38e041389425ef"
+      },
+      "priorStrength": 3,
+      "observationCount": 28,
+      "groups": [
+        {
+          "role": "analyze",
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "modelRevision": "DeepSeek-V4.1-Flash-1017",
+          "promptContract": "scenario-skill-v1",
+          "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+          "n": 4,
+          "timeMs": {
+            "n": 4,
+            "mean": 13278.904534999994,
+            "min": 4958.974825000001,
+            "max": 30541.17138699998,
+            "p90": 30541.17138699998
+          },
+          "costRatio": {
+            "n": 4,
+            "mean": 0.6758620937872777,
+            "min": 0.2690748898678414,
+            "max": 1.5800693240901214,
+            "p90": 1.5800693240901214
+          }
+        },
+        {
+          "role": "component",
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "modelRevision": "DeepSeek-V4.1-Flash-1017",
+          "promptContract": "scenario-skill-v1",
+          "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+          "n": 3,
+          "timeMs": {
+            "n": 3,
+            "mean": 1591.5889113333349,
+            "min": 1102.788132000016,
+            "max": 2246.379817000008,
+            "p90": 2246.379817000008
+          },
+          "costRatio": {
+            "n": 3,
+            "mean": 0.15718061674008812,
+            "min": 0.11929515418502203,
+            "max": 0.21744493392070485,
+            "p90": 0.21744493392070485
+          }
+        },
+        {
+          "role": "design",
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "modelRevision": "DeepSeek-V4.1-Flash-1017",
+          "promptContract": "scenario-skill-v1",
+          "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+          "n": 3,
+          "timeMs": {
+            "n": 3,
+            "mean": 4984.456709333341,
+            "min": 3769.0784729999978,
+            "max": 7260.711430000025,
+            "p90": 7260.711430000025
+          },
+          "costRatio": {
+            "n": 3,
+            "mean": 0.27876656043018416,
+            "min": 0.24828193832599119,
+            "max": 0.2997356828193833,
+            "p90": 0.2997356828193833
+          }
+        },
+        {
+          "role": "implement",
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "modelRevision": "DeepSeek-V4.1-Flash-1017",
+          "promptContract": "scenario-skill-v1",
+          "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+          "n": 2,
+          "timeMs": {
+            "n": 2,
+            "mean": 4873.459823,
+            "min": 3156.9252720000004,
+            "max": 6589.994374,
+            "p90": 6589.994374
+          },
+          "costRatio": {
+            "n": 2,
+            "mean": 0.4437009887149751,
+            "min": 0.29286343612334803,
+            "max": 0.5945385413066021,
+            "p90": 0.5945385413066021
+          }
+        },
+        {
+          "role": "write-tests",
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "modelRevision": "DeepSeek-V4.1-Flash-1017",
+          "promptContract": "scenario-skill-v1",
+          "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+          "n": 3,
+          "timeMs": {
+            "n": 3,
+            "mean": 9650.638030333348,
+            "min": 7916.166729999997,
+            "max": 12368.631206999999,
+            "p90": 12368.631206999999
+          },
+          "costRatio": {
+            "n": 3,
+            "mean": 0.6846737453765811,
+            "min": 0.5672246696035242,
+            "max": 0.9047701348081576,
+            "p90": 0.9047701348081576
+          }
+        },
+        {
+          "role": "analyze",
+          "provider": "deepseek",
+          "model": "deepseek-v4-pro",
+          "modelRevision": "DeepSeek-V4-Pro-0813",
+          "promptContract": "scenario-skill-v1",
+          "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+          "n": 4,
+          "timeMs": {
+            "n": 4,
+            "mean": 43803.916858000004,
+            "min": 20417.56127300003,
+            "max": 98345.46605400002,
+            "p90": 98345.46605400002
+          },
+          "costRatio": {
+            "n": 4,
+            "mean": 0.611328996672831,
+            "min": 0.36134969325153377,
+            "max": 1.269263378385118,
+            "p90": 1.269263378385118
+          }
+        },
+        {
+          "role": "component",
+          "provider": "deepseek",
+          "model": "deepseek-v4-pro",
+          "modelRevision": "DeepSeek-V4-Pro-0813",
+          "promptContract": "scenario-skill-v1",
+          "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+          "n": 3,
+          "timeMs": {
+            "n": 3,
+            "mean": 5869.353175666668,
+            "min": 4229.834725000022,
+            "max": 6881.4146789999795,
+            "p90": 6881.4146789999795
+          },
+          "costRatio": {
+            "n": 3,
+            "mean": 0.1537321063394683,
+            "min": 0.1149284253578732,
+            "max": 0.19519427402862985,
+            "p90": 0.19519427402862985
+          }
+        },
+        {
+          "role": "design",
+          "provider": "deepseek",
+          "model": "deepseek-v4-pro",
+          "modelRevision": "DeepSeek-V4-Pro-0813",
+          "promptContract": "scenario-skill-v1",
+          "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+          "n": 3,
+          "timeMs": {
+            "n": 3,
+            "mean": 5519.358577999995,
+            "min": 4921.8940669999865,
+            "max": 6056.17121,
+            "p90": 6056.17121
+          },
+          "costRatio": {
+            "n": 3,
+            "mean": 0.32714416683265446,
+            "min": 0.22423312883435584,
+            "max": 0.529898758166675,
+            "p90": 0.529898758166675
+          }
+        },
+        {
+          "role": "implement",
+          "provider": "deepseek",
+          "model": "deepseek-v4-pro",
+          "modelRevision": "DeepSeek-V4-Pro-0813",
+          "promptContract": "scenario-skill-v1",
+          "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+          "n": 1,
+          "timeMs": {
+            "n": 1,
+            "mean": 16005.591131000023,
+            "min": 16005.591131000023,
+            "max": 16005.591131000023,
+            "p90": 16005.591131000023
+          },
+          "costRatio": {
+            "n": 1,
+            "mean": 0.37515337423312883,
+            "min": 0.37515337423312883,
+            "max": 0.37515337423312883,
+            "p90": 0.37515337423312883
+          }
+        },
+        {
+          "role": "write-tests",
+          "provider": "deepseek",
+          "model": "deepseek-v4-pro",
+          "modelRevision": "DeepSeek-V4-Pro-0813",
+          "promptContract": "scenario-skill-v1",
+          "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+          "n": 2,
+          "timeMs": {
+            "n": 2,
+            "mean": 34756.073631999985,
+            "min": 28187.45888499997,
+            "max": 41324.688379,
+            "p90": 41324.688379
+          },
+          "costRatio": {
+            "n": 2,
+            "mean": 0.6868353783231084,
+            "min": 0.525920245398773,
+            "max": 0.8477505112474437,
+            "p90": 0.8477505112474437
+          }
+        }
+      ],
+      "snapshotHash": "be4e12b41d088042e739c6588d0b558ca91cea9fc295c9f5ac8388013a01fb34"
+    },
+    "artifactHash": "758612bf775fd8e464dde4d30a6ee7a8bf6d57a05f2f78690d92e3096c674566"
+  }
+}

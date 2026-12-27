@@ -759,3 +759,22 @@ $2.704882; владелец отдельно авторизовал $5 для Le
 5 Node tests (12 synthetic attempts/96 calls, все 16 role-model групп)
 и 38 Python, pinned Docker. Старт 13:43:44 UTC, cap $5. Результаты ещё
 не утверждены; активный protocol не меняется по промежуточным исходам.
+
+
+### 2026-12-27 — node-calibration-v1 остановлена, частичная оценка
+
+[Результаты](node-calibration-v1-results.md),
+[аудит](data/node-calibration-v1-partial-audit.json): 9/12 попыток, 9 failed,
+29 вызовов, 28 полностью урегулированных. Известные расходы $0.151165,
+одна unpriced reservation $1.352441 вследствие provider timeout;
+cap $5 не превышен. До GREEN не дошла ни одна попытка. Шесть нарушений
+note-file contract, одно architecture-missing-source, один invalid JSON,
+один provider timeout. 28 допустимых наблюдений дают частичные initial priors
+10/16 role/model групп; integrate/review/refactor не исполнены. В исходном
+runner complete artifact не создан; диагностический snapshot восстановлен
+офлайн из Bank и sealed histories, SHA-256
+`02be9034c68845a6b8920a8480583b1d94f087d4ca8818b529c92c6c34ef25df`.
+Совпадение cost sums и 29 reservations проверено, все исходы сохранены;
+paid retry не было. H1a/H2 не подтверждены; H1b только прежняя диагностика.
+Следующее исследование — отдельное покрытие downstream ролей, новый
+протокол, явное разрешение и бюджет перед paid dispatch.
