@@ -778,3 +778,22 @@ runner complete artifact не создан; диагностический snaps
 paid retry не было. H1a/H2 не подтверждены; H1b только прежняя диагностика.
 Следующее исследование — отдельное покрытие downstream ролей, новый
 протокол, явное разрешение и бюджет перед paid dispatch.
+
+
+### 2026-12-27 — отдельный начальный кандидат с legacy дополнением
+
+[Node-priors-legacy-v1](node-priors-legacy-v1-results.md),
+[кандидат](data/node-priors-legacy-v1.json), SHA-256
+`58329cdb0752e0419289d3be56073224f70eabd7aae5893a362d94467103a3a4`.
+Бесплатно проверены 15 совпадающих исходников, версии runtime/packages,
+Docker, train fixtures, full tariff snapshots, 24 решения и 76 вызовов
+legacy Bank, оба ledger и sealed histories. 24 допущенных измерения
+пяти недостающих role/model групп однозначно соответствуют одному
+активному nodeId по порядку событий; 11 blocked исключены. 28 modern
+наблюдений сохранены, coverage кандидата 15/16 (52 observations);
+review/Flash имеет фиксированный fallback. $0 новых API расходов.
+Полная историческая известная стоимость двух источников $0.500397,
+неизвестный резерв $1.352441 относится к остановленной новой серии.
+Повтор построения дал идентичный файл, существующий predictor прочёл
+snapshot. H1a/H2 и online runtime integration предстоят; исходный v1
+calibration audit сохраняется partial, legacy source явно обозначен.

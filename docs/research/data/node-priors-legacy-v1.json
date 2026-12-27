@@ -1,0 +1,3180 @@
+{
+  "schemaVersion": 1,
+  "protocol": "node-priors-legacy-v1",
+  "paidCalls": 0,
+  "newSpendMicrounits": 0,
+  "legacySource": {
+    "studyId": "multitask-training-v1",
+    "sourceCommit": "491850693a55eec5c834718291b79ed05b4b864b",
+    "bankExportSha256": "e100ee0d2b601e391e48ca535a26bbcf1b9d0d4252ec1b934c1628f043b87397",
+    "referenceSha256": "ffbd8392d59e8a032bed3e4b7bbc2e3008d45f83a6ea427018396a03b36c263d",
+    "configHash": "24b376c399ee152952e2dbf1ddf0461e92563c2876a72a47fb3b49702aee69f7",
+    "attemptsAudited": 24,
+    "callsAudited": 76,
+    "provenance": {
+      "commit": "491850693a55eec5c834718291b79ed05b4b864b",
+      "archiveSha256": "9dd80e507d6102bf96843eea026d55d08aa8eb5bd527eea06fbc7df7a1c896d3",
+      "node": "v24.22.1",
+      "python": "Python 3.14.4",
+      "packages": {
+        "@deepseek-ai/cordis": "4.0.5",
+        "@deepseek-ai/dsh-workflow-ptc": "0.2.1-rc.2",
+        "@deepseek-ai/dsh-agent": "0.2.1-rc.2"
+      }
+    },
+    "dockerImage": "sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5"
+  },
+  "calibrationSource": {
+    "studyId": "node-calibration-v1",
+    "sourceCommit": "1fbbe76766e643d1a3d4ac8744f501e1c0a37b88",
+    "partialAuditSha256": "02be9034c68845a6b8920a8480583b1d94f087d4ca8818b529c92c6c34ef25df",
+    "artifactHash": "758612bf775fd8e464dde4d30a6ee7a8bf6d57a05f2f78690d92e3096c674566"
+  },
+  "scope": {
+    "trainTaskIds": [
+      "lease-queue-train-v1",
+      "wallet-ledger-train-v1",
+      "ttl-cache-train-v1"
+    ],
+    "validation": [],
+    "test": [],
+    "cutoff": "2026-12-27T13:51:52.880Z"
+  },
+  "sourceComparison": {
+    "verified": [
+      {
+        "file": "src/experiments/scenario-runtime.js",
+        "sha256": "6062ac3b02b9281e0e4165f2bc423d98f391bf60b307e215469e4190fbd46001"
+      },
+      {
+        "file": "src/experiments/scenario-response.js",
+        "sha256": "c53a2ee6548af3485d9985c55f72df484b96d05104262c25decf5b2b3d731bd3"
+      },
+      {
+        "file": "examples/offline-runtime.js",
+        "sha256": "1469cb8ea70346155eacebf858fb5daa269ca8af7269d3f1d591fc0f3a8af305"
+      },
+      {
+        "file": "src/adapters/harness/deepseek.js",
+        "sha256": "3b1c4ae76c810666dd50007430dc8ad67b1581d799e3c1aacf0369e7b61ebe86"
+      },
+      {
+        "file": "src/experiments/output-budget.js",
+        "sha256": "6e94d9a20c9474e5afa049a9b950c4df9ea127103652617d40796547406f5ed8"
+      },
+      {
+        "file": "src/metrics/pricing.js",
+        "sha256": "b4c3cc40d12c9a214cf7ab9de4395bd127d9ff29905180355f5412deda2e3400"
+      },
+      {
+        "file": "src/evaluation/index.js",
+        "sha256": "820059bfc4e9c459d18acba1c2665f18f0ff1507efcadb2c26e6f054778baa5d"
+      },
+      {
+        "file": "src/evaluation/runner.js",
+        "sha256": "d01869bd0d1fae4dfe176656cd098a8d6086a29350856af559fdc1df8278b78d"
+      },
+      {
+        "file": "src/evaluation/reporter.js",
+        "sha256": "82da16caad2863eb5bd9712c48d9ec1691309351650222f8db08d18277c5c530"
+      },
+      {
+        "file": "examples/learning-tasks/index.js",
+        "sha256": "3bb74e0406d1abbea703e68a1418b5a5847640fd93b644d0721e473badffd2f0"
+      },
+      {
+        "file": "examples/learning-tasks/queue.test.cjs",
+        "sha256": "35b41d734b6a787802de1f33c862a65d43da39f1500da6b5fce3ff20b502fef6"
+      },
+      {
+        "file": "examples/learning-tasks/ledger.test.cjs",
+        "sha256": "799805f2aea698489cac3694f5e21a9efd36cd9f56d098223a8ba0456a63c5f6"
+      },
+      {
+        "file": "examples/learning-tasks/cache.test.cjs",
+        "sha256": "4d63bc32e3784528c778d1bca86929e6a630fb81b8afc9f4fa6c9fac4860ed74"
+      },
+      {
+        "file": "package.json",
+        "sha256": "965773bb7e61bfef4874ea91350412383516755a979c097369e6fc627cb437d5"
+      },
+      {
+        "file": "pnpm-lock.yaml",
+        "sha256": "31e0670393804cce8d2e13a091abdad2e6b104408e14b4c292c7463936cafc44"
+      }
+    ],
+    "instrumentation": [
+      {
+        "file": "src/execution/index.js",
+        "legacySha256": "54842b96315845b6e38a5c6a81d0c03c9fda84a3a93daf3d7488f210fafe3737",
+        "calibrationSha256": "1a8853842695bf39cfcc99d9531fc8eba179c0ef4a39e0bb2bd7670d218bbe28"
+      },
+      {
+        "file": "src/adapters/harness/budget.js",
+        "legacySha256": "5ed703e62fc19ab51fb8e2c0c8b131a47f7df400b339a4c019e889251103fb76",
+        "calibrationSha256": "7f5d107ec452f7d221e2256c0e4b37fe81cff852f459ac7579780f6366a755c9"
+      }
+    ]
+  },
+  "coverage": [
+    {
+      "role": "analyze",
+      "model": "deepseek-flash",
+      "sourceStudyId": "node-calibration-v1",
+      "timeCount": 4,
+      "costCount": 4,
+      "meanObservedCostMicrounits": 3885.25
+    },
+    {
+      "role": "analyze",
+      "model": "deepseek-v4-pro",
+      "sourceStudyId": "node-calibration-v1",
+      "timeCount": 4,
+      "costCount": 4,
+      "meanObservedCostMicrounits": 12156.5
+    },
+    {
+      "role": "design",
+      "model": "deepseek-flash",
+      "sourceStudyId": "node-calibration-v1",
+      "timeCount": 3,
+      "costCount": 3,
+      "meanObservedCostMicrounits": 1592.6666666666667
+    },
+    {
+      "role": "design",
+      "model": "deepseek-v4-pro",
+      "sourceStudyId": "node-calibration-v1",
+      "timeCount": 3,
+      "costCount": 3,
+      "meanObservedCostMicrounits": 6485.666666666667
+    },
+    {
+      "role": "implement",
+      "model": "deepseek-flash",
+      "sourceStudyId": "node-calibration-v1",
+      "timeCount": 2,
+      "costCount": 2,
+      "meanObservedCostMicrounits": 2551
+    },
+    {
+      "role": "implement",
+      "model": "deepseek-v4-pro",
+      "sourceStudyId": "node-calibration-v1",
+      "timeCount": 1,
+      "costCount": 1,
+      "meanObservedCostMicrounits": 7338
+    },
+    {
+      "role": "component",
+      "model": "deepseek-flash",
+      "sourceStudyId": "node-calibration-v1",
+      "timeCount": 3,
+      "costCount": 3,
+      "meanObservedCostMicrounits": 892
+    },
+    {
+      "role": "component",
+      "model": "deepseek-v4-pro",
+      "sourceStudyId": "node-calibration-v1",
+      "timeCount": 3,
+      "costCount": 3,
+      "meanObservedCostMicrounits": 3007
+    },
+    {
+      "role": "write-tests",
+      "model": "deepseek-flash",
+      "sourceStudyId": "node-calibration-v1",
+      "timeCount": 3,
+      "costCount": 3,
+      "meanObservedCostMicrounits": 3919
+    },
+    {
+      "role": "write-tests",
+      "model": "deepseek-v4-pro",
+      "sourceStudyId": "node-calibration-v1",
+      "timeCount": 2,
+      "costCount": 2,
+      "meanObservedCostMicrounits": 13434.5
+    },
+    {
+      "role": "integrate",
+      "model": "deepseek-flash",
+      "sourceStudyId": "multitask-training-v1",
+      "timeCount": 2,
+      "costCount": 2,
+      "meanObservedCostMicrounits": 3948
+    },
+    {
+      "role": "integrate",
+      "model": "deepseek-v4-pro",
+      "sourceStudyId": "multitask-training-v1",
+      "timeCount": 6,
+      "costCount": 6,
+      "meanObservedCostMicrounits": 15515.166666666666
+    },
+    {
+      "role": "review",
+      "model": "deepseek-flash",
+      "sourceStudyId": null,
+      "timeCount": 0,
+      "costCount": 0,
+      "meanObservedCostMicrounits": null
+    },
+    {
+      "role": "review",
+      "model": "deepseek-v4-pro",
+      "sourceStudyId": "multitask-training-v1",
+      "timeCount": 2,
+      "costCount": 2,
+      "meanObservedCostMicrounits": 12632
+    },
+    {
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "sourceStudyId": "multitask-training-v1",
+      "timeCount": 12,
+      "costCount": 12,
+      "meanObservedCostMicrounits": 2766.0833333333335
+    },
+    {
+      "role": "refactor",
+      "model": "deepseek-v4-pro",
+      "sourceStudyId": "multitask-training-v1",
+      "timeCount": 2,
+      "costCount": 2,
+      "meanObservedCostMicrounits": 14478.5
+    }
+  ],
+  "observations": [
+    {
+      "attemptId": "s7-r0-t2",
+      "taskId": "ttl-cache-train-v1",
+      "nodeId": "analyze",
+      "state": "completed",
+      "role": "analyze",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 8873.674273999999,
+      "costRatio": 0.43985482198409953,
+      "costMicrounits": 2545,
+      "plannedCostMicrounits": 5786,
+      "requestBytes": [
+        2833
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1878,
+        "sourceBytes": 1702
+      },
+      "parentCount": 0,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s7-r0-t2",
+      "taskId": "ttl-cache-train-v1",
+      "nodeId": "design",
+      "state": "completed",
+      "role": "design",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 3923.5802249999997,
+      "costRatio": 0.28828206014517804,
+      "costMicrounits": 1668,
+      "plannedCostMicrounits": 5786,
+      "requestBytes": [
+        12547
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1878,
+        "sourceBytes": 1702
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s7-r0-t2",
+      "taskId": "ttl-cache-train-v1",
+      "nodeId": "implement",
+      "state": "completed",
+      "role": "implement",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 6589.994374,
+      "costRatio": 0.5945385413066021,
+      "costMicrounits": 3440,
+      "plannedCostMicrounits": 5786,
+      "requestBytes": [
+        6604
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1878,
+        "sourceBytes": 1702
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s7-r0-t2",
+      "taskId": "ttl-cache-train-v1",
+      "nodeId": "write-tests",
+      "state": "failed",
+      "role": "write-tests",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 12368.631206999999,
+      "costRatio": 0.9047701348081576,
+      "costMicrounits": 5235,
+      "plannedCostMicrounits": 5786,
+      "requestBytes": [
+        6469
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1878,
+        "sourceBytes": 1702
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s7-r0-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "analyze",
+      "state": "completed",
+      "role": "analyze",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 4958.974825000001,
+      "costRatio": 0.2690748898678414,
+      "costMicrounits": 1527,
+      "plannedCostMicrounits": 5675,
+      "requestBytes": [
+        2461
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 0,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s7-r0-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "design",
+      "state": "completed",
+      "role": "design",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 3769.0784729999978,
+      "costRatio": 0.24828193832599119,
+      "costMicrounits": 1409,
+      "plannedCostMicrounits": 5675,
+      "requestBytes": [
+        8181
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s7-r0-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "implement",
+      "state": "completed",
+      "role": "implement",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 3156.9252720000004,
+      "costRatio": 0.29286343612334803,
+      "costMicrounits": 1662,
+      "plannedCostMicrounits": 5675,
+      "requestBytes": [
+        6350
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s7-r0-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "write-tests",
+      "state": "failed",
+      "role": "write-tests",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 7916.166729999997,
+      "costRatio": 0.5820264317180617,
+      "costMicrounits": 3303,
+      "plannedCostMicrounits": 5675,
+      "requestBytes": [
+        6215
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s11-r0-t2",
+      "taskId": "ttl-cache-train-v1",
+      "nodeId": "analyze",
+      "state": "completed",
+      "role": "analyze",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 98345.46605400002,
+      "costRatio": 1.269263378385118,
+      "costMicrounits": 25450,
+      "plannedCostMicrounits": 20051,
+      "requestBytes": [
+        2833
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1878,
+        "sourceBytes": 1702
+      },
+      "parentCount": 0,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s11-r0-t2",
+      "taskId": "ttl-cache-train-v1",
+      "nodeId": "design",
+      "state": "failed",
+      "role": "design",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 5580.010456999997,
+      "costRatio": 0.529898758166675,
+      "costMicrounits": 10625,
+      "plannedCostMicrounits": 20051,
+      "requestBytes": [
+        30386
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1878,
+        "sourceBytes": 1702
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s7-r0-t0",
+      "taskId": "lease-queue-train-v1",
+      "nodeId": "analyze",
+      "state": "failed",
+      "role": "analyze",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 30541.17138699998,
+      "costRatio": 1.5800693240901214,
+      "costMicrounits": 9117,
+      "plannedCostMicrounits": 5770,
+      "requestBytes": [
+        2778
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1823,
+        "sourceBytes": 1645
+      },
+      "parentCount": 0,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s11-r0-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "analyze",
+      "state": "completed",
+      "role": "analyze",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 29472.054965999996,
+      "costRatio": 0.4032208588957055,
+      "costMicrounits": 7887,
+      "plannedCostMicrounits": 19560,
+      "requestBytes": [
+        2461
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 0,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s11-r0-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "design",
+      "state": "completed",
+      "role": "design",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 4921.8940669999865,
+      "costRatio": 0.22423312883435584,
+      "costMicrounits": 4386,
+      "plannedCostMicrounits": 19560,
+      "requestBytes": [
+        11406
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s11-r0-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "implement",
+      "state": "completed",
+      "role": "implement",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 16005.591131000023,
+      "costRatio": 0.37515337423312883,
+      "costMicrounits": 7338,
+      "plannedCostMicrounits": 19560,
+      "requestBytes": [
+        3889
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s11-r0-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "write-tests",
+      "state": "failed",
+      "role": "write-tests",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 41324.688379,
+      "costRatio": 0.8477505112474437,
+      "costMicrounits": 16582,
+      "plannedCostMicrounits": 19560,
+      "requestBytes": [
+        3754
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s11-r0-t0",
+      "taskId": "lease-queue-train-v1",
+      "nodeId": "analyze",
+      "state": "failed",
+      "role": "analyze",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 20417.56127300003,
+      "costRatio": 0.41148205615896694,
+      "costMicrounits": 8221,
+      "plannedCostMicrounits": 19979,
+      "requestBytes": [
+        2778
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1823,
+        "sourceBytes": 1645
+      },
+      "parentCount": 0,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s7-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "analyze",
+      "state": "completed",
+      "role": "analyze",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 8741.797653999995,
+      "costRatio": 0.41444933920704846,
+      "costMicrounits": 2352,
+      "plannedCostMicrounits": 5675,
+      "requestBytes": [
+        2461
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 0,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s7-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "design",
+      "state": "completed",
+      "role": "design",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 7260.711430000025,
+      "costRatio": 0.2997356828193833,
+      "costMicrounits": 1701,
+      "plannedCostMicrounits": 5675,
+      "requestBytes": [
+        12207
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s7-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "write-tests",
+      "state": "failed",
+      "role": "write-tests",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 8667.116154000047,
+      "costRatio": 0.5672246696035242,
+      "costMicrounits": 3219,
+      "plannedCostMicrounits": 5675,
+      "requestBytes": [
+        6596
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s7-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "implement-a",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 1102.788132000016,
+      "costRatio": 0.13480176211453745,
+      "costMicrounits": 765,
+      "plannedCostMicrounits": 5675,
+      "requestBytes": [
+        10282
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s7-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "implement-b",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 2246.379817000008,
+      "costRatio": 0.21744493392070485,
+      "costMicrounits": 1234,
+      "plannedCostMicrounits": 5675,
+      "requestBytes": [
+        10285
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s7-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "implement-c",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 1425.5987849999801,
+      "costRatio": 0.11929515418502203,
+      "costMicrounits": 677,
+      "plannedCostMicrounits": 5675,
+      "requestBytes": [
+        10289
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s11-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "analyze",
+      "state": "completed",
+      "role": "analyze",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 26980.585138999973,
+      "costRatio": 0.36134969325153377,
+      "costMicrounits": 7068,
+      "plannedCostMicrounits": 19560,
+      "requestBytes": [
+        2461
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 0,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s11-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "design",
+      "state": "completed",
+      "role": "design",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 6056.17121,
+      "costRatio": 0.2273006134969325,
+      "costMicrounits": 4446,
+      "plannedCostMicrounits": 19560,
+      "requestBytes": [
+        10545
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s11-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "write-tests",
+      "state": "failed",
+      "role": "write-tests",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 28187.45888499997,
+      "costRatio": 0.525920245398773,
+      "costMicrounits": 10287,
+      "plannedCostMicrounits": 19560,
+      "requestBytes": [
+        4245
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s11-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "implement-a",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 6881.4146789999795,
+      "costRatio": 0.19519427402862985,
+      "costMicrounits": 3818,
+      "plannedCostMicrounits": 19560,
+      "requestBytes": [
+        5628
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s11-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "implement-b",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 4229.834725000022,
+      "costRatio": 0.1149284253578732,
+      "costMicrounits": 2248,
+      "plannedCostMicrounits": 19560,
+      "requestBytes": [
+        5639
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s11-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "implement-c",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 6496.810123000003,
+      "costRatio": 0.15107361963190183,
+      "costMicrounits": 2955,
+      "plannedCostMicrounits": 19560,
+      "requestBytes": [
+        5646
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": "feature",
+            "source": "rules",
+            "confidence": "heuristic",
+            "reason": "Description keyword match; not a calibrated probability"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": [
+            "javascript"
+          ],
+          "source": "rules",
+          "confidence": "heuristic",
+          "reason": "Description keyword match; not a calibrated probability"
+        },
+        "descriptionBytes": 1506,
+        "sourceBytes": 1326
+      },
+      "parentCount": 1,
+      "sourceStudyId": "node-calibration-v1"
+    },
+    {
+      "attemptId": "s7-r0-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "refactor",
+      "state": "completed",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "promptDescriptorSha256": "9ddbf8e1fed6d170928b217df3241214c2557955d5363b50adea2abb94ee8ece",
+      "timeMs": 4861.163530999998,
+      "costRatio": 0.29621145374449337,
+      "costMicrounits": 1681,
+      "plannedCostMicrounits": 5675,
+      "callId": "adapter/522a2c06-101a-48d5-8386-8334810e05a2",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 22,
+        "callSequence": 23,
+        "terminalSequence": 29
+      },
+      "parentCount": 1,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s11-r0-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "refactor",
+      "state": "completed",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "promptDescriptorSha256": "9ddbf8e1fed6d170928b217df3241214c2557955d5363b50adea2abb94ee8ece",
+      "timeMs": 5195.3846760000015,
+      "costRatio": 0.3092511013215859,
+      "costMicrounits": 1755,
+      "plannedCostMicrounits": 5675,
+      "callId": "adapter/abfad2d9-b9c6-454d-91e7-91f25a6ec307",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 22,
+        "callSequence": 23,
+        "terminalSequence": 29
+      },
+      "parentCount": 1,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s7-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "integrate",
+      "state": "completed",
+      "role": "integrate",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "promptDescriptorSha256": "e0d7d459d3039739f11137eb2bf93785bd427ff27c1fd13ddb7a6a9bbf168e25",
+      "timeMs": 6313.257654999994,
+      "costRatio": 0.4107488986784141,
+      "costMicrounits": 2331,
+      "plannedCostMicrounits": 5675,
+      "callId": "adapter/52fdafc1-d17b-41a2-a525-d2bbbd9fe373",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 26,
+        "callSequence": 27,
+        "terminalSequence": 33
+      },
+      "parentCount": 4,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s7-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "refactor",
+      "state": "completed",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "promptDescriptorSha256": "9ddbf8e1fed6d170928b217df3241214c2557955d5363b50adea2abb94ee8ece",
+      "timeMs": 6494.360254999978,
+      "costRatio": 0.39629955947136564,
+      "costMicrounits": 2249,
+      "plannedCostMicrounits": 5675,
+      "callId": "adapter/8f69f3e3-e25d-4e7b-955f-bf5ebb07e607",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 34,
+        "callSequence": 35,
+        "terminalSequence": 41
+      },
+      "parentCount": 1,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s11-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "integrate",
+      "state": "completed",
+      "role": "integrate",
+      "model": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "promptDescriptorSha256": "e0d7d459d3039739f11137eb2bf93785bd427ff27c1fd13ddb7a6a9bbf168e25",
+      "timeMs": 15514.411343999993,
+      "costRatio": 0.5464723926380368,
+      "costMicrounits": 10689,
+      "plannedCostMicrounits": 19560,
+      "callId": "adapter/59caff1a-607f-4890-aa74-dbe1a8fe830b",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 26,
+        "callSequence": 27,
+        "terminalSequence": 33
+      },
+      "parentCount": 4,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s11-r1-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "refactor",
+      "state": "completed",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "promptDescriptorSha256": "9ddbf8e1fed6d170928b217df3241214c2557955d5363b50adea2abb94ee8ece",
+      "timeMs": 7692.46627200002,
+      "costRatio": 0.45004405286343613,
+      "costMicrounits": 2554,
+      "plannedCostMicrounits": 5675,
+      "callId": "adapter/677b4823-2883-4009-8951-d3675bc4577f",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 34,
+        "callSequence": 35,
+        "terminalSequence": 41
+      },
+      "parentCount": 1,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s11-r1-t2",
+      "taskId": "ttl-cache-train-v1",
+      "nodeId": "integrate",
+      "state": "completed",
+      "role": "integrate",
+      "model": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "promptDescriptorSha256": "e0d7d459d3039739f11137eb2bf93785bd427ff27c1fd13ddb7a6a9bbf168e25",
+      "timeMs": 22632.640354000003,
+      "costRatio": 0.9032965936861005,
+      "costMicrounits": 18112,
+      "plannedCostMicrounits": 20051,
+      "callId": "adapter/063992f5-6a22-4681-b3b3-a490d7cf56e4",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 26,
+        "callSequence": 27,
+        "terminalSequence": 33
+      },
+      "parentCount": 4,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s11-r1-t2",
+      "taskId": "ttl-cache-train-v1",
+      "nodeId": "refactor",
+      "state": "failed",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "promptDescriptorSha256": "9ddbf8e1fed6d170928b217df3241214c2557955d5363b50adea2abb94ee8ece",
+      "timeMs": 11190.624754000019,
+      "costRatio": 0.7984790874524715,
+      "costMicrounits": 4620,
+      "plannedCostMicrounits": 5786,
+      "callId": "adapter/faa0801c-4d6f-4996-abb6-eaf5bdd78b56",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 34,
+        "callSequence": 35,
+        "terminalSequence": 41
+      },
+      "parentCount": 1,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s11-r1-t0",
+      "taskId": "lease-queue-train-v1",
+      "nodeId": "integrate",
+      "state": "completed",
+      "role": "integrate",
+      "model": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "promptDescriptorSha256": "e0d7d459d3039739f11137eb2bf93785bd427ff27c1fd13ddb7a6a9bbf168e25",
+      "timeMs": 22147.15733799999,
+      "costRatio": 0.879923920116122,
+      "costMicrounits": 17580,
+      "plannedCostMicrounits": 19979,
+      "callId": "adapter/51f58d97-9ea6-4993-bd1e-572859700895",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 26,
+        "callSequence": 27,
+        "terminalSequence": 33
+      },
+      "parentCount": 4,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s11-r1-t0",
+      "taskId": "lease-queue-train-v1",
+      "nodeId": "refactor",
+      "state": "completed",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "promptDescriptorSha256": "9ddbf8e1fed6d170928b217df3241214c2557955d5363b50adea2abb94ee8ece",
+      "timeMs": 9526.999901000003,
+      "costRatio": 0.7114384748700173,
+      "costMicrounits": 4105,
+      "plannedCostMicrounits": 5770,
+      "callId": "adapter/4298a25d-d074-47bc-b940-db55d5216d45",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 34,
+        "callSequence": 35,
+        "terminalSequence": 41
+      },
+      "parentCount": 1,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s7-r1-t2",
+      "taskId": "ttl-cache-train-v1",
+      "nodeId": "integrate",
+      "state": "failed",
+      "role": "integrate",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "promptDescriptorSha256": "e0d7d459d3039739f11137eb2bf93785bd427ff27c1fd13ddb7a6a9bbf168e25",
+      "timeMs": 10343.337322000007,
+      "costRatio": 0.961804355340477,
+      "costMicrounits": 5565,
+      "plannedCostMicrounits": 5786,
+      "callId": "adapter/ab99b015-eaaa-45fc-a186-adf3d70474e3",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 26,
+        "callSequence": 27,
+        "terminalSequence": 33
+      },
+      "parentCount": 4,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s7-r2-t2",
+      "taskId": "ttl-cache-train-v1",
+      "nodeId": "review",
+      "state": "completed",
+      "role": "review",
+      "model": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "promptDescriptorSha256": "86e6b15f83744b5d7d4d823d884124eb401a470f54275c7dee3d3b3693729708",
+      "timeMs": 65504.49324599997,
+      "costRatio": 1.0480275297990125,
+      "costMicrounits": 21014,
+      "plannedCostMicrounits": 20051,
+      "callId": "adapter/9ef136d3-18cc-4452-893c-d2c98a144c2e",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 22,
+        "callSequence": 23,
+        "terminalSequence": 24
+      },
+      "parentCount": 1,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s7-r2-t2",
+      "taskId": "ttl-cache-train-v1",
+      "nodeId": "refactor",
+      "state": "completed",
+      "role": "refactor",
+      "model": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "promptDescriptorSha256": "9ddbf8e1fed6d170928b217df3241214c2557955d5363b50adea2abb94ee8ece",
+      "timeMs": 18826.00982399995,
+      "costRatio": 0.9457882399880305,
+      "costMicrounits": 18964,
+      "plannedCostMicrounits": 20051,
+      "callId": "adapter/1d9799c8-5152-4a17-a170-1c0e43d92858",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 25,
+        "callSequence": 26,
+        "terminalSequence": 32
+      },
+      "parentCount": 2,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s11-r2-t0",
+      "taskId": "lease-queue-train-v1",
+      "nodeId": "integrate",
+      "state": "completed",
+      "role": "integrate",
+      "model": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "promptDescriptorSha256": "e0d7d459d3039739f11137eb2bf93785bd427ff27c1fd13ddb7a6a9bbf168e25",
+      "timeMs": 24744.802768000052,
+      "costRatio": 0.9459932929576055,
+      "costMicrounits": 18900,
+      "plannedCostMicrounits": 19979,
+      "callId": "adapter/2417c222-3511-4e03-84dc-3550ef29c7c1",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 26,
+        "callSequence": 27,
+        "terminalSequence": 33
+      },
+      "parentCount": 4,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s11-r2-t0",
+      "taskId": "lease-queue-train-v1",
+      "nodeId": "refactor",
+      "state": "completed",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "promptDescriptorSha256": "9ddbf8e1fed6d170928b217df3241214c2557955d5363b50adea2abb94ee8ece",
+      "timeMs": 11813.346668999991,
+      "costRatio": 0.6811091854419411,
+      "costMicrounits": 3930,
+      "plannedCostMicrounits": 5770,
+      "callId": "adapter/4967a0e2-ad52-4a44-9999-ca51fd05e260",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 34,
+        "callSequence": 35,
+        "terminalSequence": 41
+      },
+      "parentCount": 1,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s11-r2-t2",
+      "taskId": "ttl-cache-train-v1",
+      "nodeId": "refactor",
+      "state": "completed",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "promptDescriptorSha256": "9ddbf8e1fed6d170928b217df3241214c2557955d5363b50adea2abb94ee8ece",
+      "timeMs": 8026.973416000023,
+      "costRatio": 0.4267196681645351,
+      "costMicrounits": 2469,
+      "plannedCostMicrounits": 5786,
+      "callId": "adapter/52fafb92-6367-42d4-9902-575e9f15fb1a",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 22,
+        "callSequence": 23,
+        "terminalSequence": 29
+      },
+      "parentCount": 1,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s7-r2-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "refactor",
+      "state": "completed",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "promptDescriptorSha256": "9ddbf8e1fed6d170928b217df3241214c2557955d5363b50adea2abb94ee8ece",
+      "timeMs": 7804.13198799995,
+      "costRatio": 0.33268722466960354,
+      "costMicrounits": 1888,
+      "plannedCostMicrounits": 5675,
+      "callId": "adapter/990580fa-9027-41d6-9b25-359e45e778bb",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 22,
+        "callSequence": 23,
+        "terminalSequence": 29
+      },
+      "parentCount": 1,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s11-r3-t0",
+      "taskId": "lease-queue-train-v1",
+      "nodeId": "integrate",
+      "state": "completed",
+      "role": "integrate",
+      "model": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "promptDescriptorSha256": "e0d7d459d3039739f11137eb2bf93785bd427ff27c1fd13ddb7a6a9bbf168e25",
+      "timeMs": 22624.93877499993,
+      "costRatio": 0.8593022673807498,
+      "costMicrounits": 17168,
+      "plannedCostMicrounits": 19979,
+      "callId": "adapter/688ffe6c-7041-4b3e-90f2-c3cc9e33ac7a",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 26,
+        "callSequence": 27,
+        "terminalSequence": 33
+      },
+      "parentCount": 4,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s11-r3-t0",
+      "taskId": "lease-queue-train-v1",
+      "nodeId": "refactor",
+      "state": "completed",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "promptDescriptorSha256": "9ddbf8e1fed6d170928b217df3241214c2557955d5363b50adea2abb94ee8ece",
+      "timeMs": 9668.488699000096,
+      "costRatio": 0.7738301559792028,
+      "costMicrounits": 4465,
+      "plannedCostMicrounits": 5770,
+      "callId": "adapter/8769a8c5-0d5e-4752-9642-1fa1314cb28c",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 34,
+        "callSequence": 35,
+        "terminalSequence": 41
+      },
+      "parentCount": 1,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s7-r3-t2",
+      "taskId": "ttl-cache-train-v1",
+      "nodeId": "review",
+      "state": "completed",
+      "role": "review",
+      "model": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "promptDescriptorSha256": "86e6b15f83744b5d7d4d823d884124eb401a470f54275c7dee3d3b3693729708",
+      "timeMs": 8466.30667099997,
+      "costRatio": 0.21195950326666999,
+      "costMicrounits": 4250,
+      "plannedCostMicrounits": 20051,
+      "callId": "adapter/2f2c3684-fffe-456e-a06e-527ccf57eb20",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 22,
+        "callSequence": 23,
+        "terminalSequence": 24
+      },
+      "parentCount": 1,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s7-r3-t2",
+      "taskId": "ttl-cache-train-v1",
+      "nodeId": "refactor",
+      "state": "completed",
+      "role": "refactor",
+      "model": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "promptDescriptorSha256": "9ddbf8e1fed6d170928b217df3241214c2557955d5363b50adea2abb94ee8ece",
+      "timeMs": 13792.95160999999,
+      "costRatio": 0.4983791332103137,
+      "costMicrounits": 9993,
+      "plannedCostMicrounits": 20051,
+      "callId": "adapter/a67b6a0a-0e24-4f9d-9bad-9da9cf44777b",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 25,
+        "callSequence": 26,
+        "terminalSequence": 32
+      },
+      "parentCount": 2,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s7-r3-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "refactor",
+      "state": "completed",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "promptDescriptorSha256": "9ddbf8e1fed6d170928b217df3241214c2557955d5363b50adea2abb94ee8ece",
+      "timeMs": 4419.68130200007,
+      "costRatio": 0.2479295154185022,
+      "costMicrounits": 1407,
+      "plannedCostMicrounits": 5675,
+      "callId": "adapter/2a2d3256-5142-4e55-ab0e-e12f0018c004",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 22,
+        "callSequence": 23,
+        "terminalSequence": 29
+      },
+      "parentCount": 1,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s11-r3-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "integrate",
+      "state": "completed",
+      "role": "integrate",
+      "model": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "promptDescriptorSha256": "e0d7d459d3039739f11137eb2bf93785bd427ff27c1fd13ddb7a6a9bbf168e25",
+      "timeMs": 14712.273599999957,
+      "costRatio": 0.5440695296523518,
+      "costMicrounits": 10642,
+      "plannedCostMicrounits": 19560,
+      "callId": "adapter/1b822847-09a9-4943-8def-7e655e9894cd",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 26,
+        "callSequence": 27,
+        "terminalSequence": 33
+      },
+      "parentCount": 4,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    },
+    {
+      "attemptId": "s11-r3-t1",
+      "taskId": "wallet-ledger-train-v1",
+      "nodeId": "refactor",
+      "state": "completed",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "promptDescriptorSha256": "9ddbf8e1fed6d170928b217df3241214c2557955d5363b50adea2abb94ee8ece",
+      "timeMs": 5129.8892210000195,
+      "costRatio": 0.36475770925110135,
+      "costMicrounits": 2070,
+      "plannedCostMicrounits": 5675,
+      "callId": "adapter/5bbe4d5f-9347-41af-9b80-5d365a82b018",
+      "attribution": {
+        "kind": "unique-active-node-sequence",
+        "runningSequence": 34,
+        "callSequence": 35,
+        "terminalSequence": 41
+      },
+      "parentCount": 1,
+      "requestBytes": null,
+      "requestBytesReason": "legacy record lacks node-bound request bytes",
+      "sourceStudyId": "multitask-training-v1"
+    }
+  ],
+  "legacyExclusions": [
+    {
+      "attemptId": "s7-r0-t2",
+      "nodeId": "refactor",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "reason": "blocked"
+    },
+    {
+      "attemptId": "s11-r0-t2",
+      "nodeId": "refactor",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "reason": "blocked"
+    },
+    {
+      "attemptId": "s7-r0-t0",
+      "nodeId": "refactor",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "reason": "blocked"
+    },
+    {
+      "attemptId": "s11-r0-t0",
+      "nodeId": "refactor",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "reason": "blocked"
+    },
+    {
+      "attemptId": "s7-r1-t0",
+      "nodeId": "integrate",
+      "role": "integrate",
+      "model": "deepseek-flash",
+      "reason": "blocked"
+    },
+    {
+      "attemptId": "s7-r1-t0",
+      "nodeId": "refactor",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "reason": "blocked"
+    },
+    {
+      "attemptId": "s7-r1-t2",
+      "nodeId": "refactor",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "reason": "blocked"
+    },
+    {
+      "attemptId": "s11-r2-t1",
+      "nodeId": "refactor",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "reason": "blocked"
+    },
+    {
+      "attemptId": "s7-r2-t0",
+      "nodeId": "refactor",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "reason": "blocked"
+    },
+    {
+      "attemptId": "s11-r3-t2",
+      "nodeId": "refactor",
+      "role": "refactor",
+      "model": "deepseek-flash",
+      "reason": "blocked"
+    },
+    {
+      "attemptId": "s7-r3-t0",
+      "nodeId": "refactor",
+      "role": "refactor",
+      "model": "deepseek-v4-pro",
+      "reason": "blocked"
+    }
+  ],
+  "calibration": {
+    "schemaVersion": 1,
+    "compatibility": {
+      "scenarioJobVersion": 3,
+      "promptRuntimeHash": "dab8bf459d4510f1c720090127f8207a3dcba46e4d735337bb38e041389425ef"
+    },
+    "priorStrength": 3,
+    "observationCount": 52,
+    "groups": [
+      {
+        "role": "analyze",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "n": 4,
+        "timeMs": {
+          "n": 4,
+          "mean": 13278.904534999994,
+          "min": 4958.974825000001,
+          "max": 30541.17138699998,
+          "p90": 30541.17138699998
+        },
+        "costRatio": {
+          "n": 4,
+          "mean": 0.6758620937872777,
+          "min": 0.2690748898678414,
+          "max": 1.5800693240901214,
+          "p90": 1.5800693240901214
+        }
+      },
+      {
+        "role": "component",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "n": 3,
+        "timeMs": {
+          "n": 3,
+          "mean": 1591.5889113333349,
+          "min": 1102.788132000016,
+          "max": 2246.379817000008,
+          "p90": 2246.379817000008
+        },
+        "costRatio": {
+          "n": 3,
+          "mean": 0.15718061674008812,
+          "min": 0.11929515418502203,
+          "max": 0.21744493392070485,
+          "p90": 0.21744493392070485
+        }
+      },
+      {
+        "role": "design",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "n": 3,
+        "timeMs": {
+          "n": 3,
+          "mean": 4984.456709333341,
+          "min": 3769.0784729999978,
+          "max": 7260.711430000025,
+          "p90": 7260.711430000025
+        },
+        "costRatio": {
+          "n": 3,
+          "mean": 0.27876656043018416,
+          "min": 0.24828193832599119,
+          "max": 0.2997356828193833,
+          "p90": 0.2997356828193833
+        }
+      },
+      {
+        "role": "implement",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "n": 2,
+        "timeMs": {
+          "n": 2,
+          "mean": 4873.459823,
+          "min": 3156.9252720000004,
+          "max": 6589.994374,
+          "p90": 6589.994374
+        },
+        "costRatio": {
+          "n": 2,
+          "mean": 0.4437009887149751,
+          "min": 0.29286343612334803,
+          "max": 0.5945385413066021,
+          "p90": 0.5945385413066021
+        }
+      },
+      {
+        "role": "integrate",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "n": 2,
+        "timeMs": {
+          "n": 2,
+          "mean": 8328.2974885,
+          "min": 6313.257654999994,
+          "max": 10343.337322000007,
+          "p90": 10343.337322000007
+        },
+        "costRatio": {
+          "n": 2,
+          "mean": 0.6862766270094456,
+          "min": 0.4107488986784141,
+          "max": 0.961804355340477,
+          "p90": 0.961804355340477
+        }
+      },
+      {
+        "role": "refactor",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "n": 12,
+        "timeMs": {
+          "n": 12,
+          "mean": 7651.95922366668,
+          "min": 4419.68130200007,
+          "max": 11813.346668999991,
+          "p90": 11190.624754000019
+        },
+        "costRatio": {
+          "n": 12,
+          "mean": 0.48239643238735463,
+          "min": 0.2479295154185022,
+          "max": 0.7984790874524715,
+          "p90": 0.7738301559792028
+        }
+      },
+      {
+        "role": "write-tests",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "modelRevision": "DeepSeek-V4.1-Flash-1017",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+        "n": 3,
+        "timeMs": {
+          "n": 3,
+          "mean": 9650.638030333348,
+          "min": 7916.166729999997,
+          "max": 12368.631206999999,
+          "p90": 12368.631206999999
+        },
+        "costRatio": {
+          "n": 3,
+          "mean": 0.6846737453765811,
+          "min": 0.5672246696035242,
+          "max": 0.9047701348081576,
+          "p90": 0.9047701348081576
+        }
+      },
+      {
+        "role": "analyze",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "n": 4,
+        "timeMs": {
+          "n": 4,
+          "mean": 43803.916858000004,
+          "min": 20417.56127300003,
+          "max": 98345.46605400002,
+          "p90": 98345.46605400002
+        },
+        "costRatio": {
+          "n": 4,
+          "mean": 0.611328996672831,
+          "min": 0.36134969325153377,
+          "max": 1.269263378385118,
+          "p90": 1.269263378385118
+        }
+      },
+      {
+        "role": "component",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "n": 3,
+        "timeMs": {
+          "n": 3,
+          "mean": 5869.353175666668,
+          "min": 4229.834725000022,
+          "max": 6881.4146789999795,
+          "p90": 6881.4146789999795
+        },
+        "costRatio": {
+          "n": 3,
+          "mean": 0.1537321063394683,
+          "min": 0.1149284253578732,
+          "max": 0.19519427402862985,
+          "p90": 0.19519427402862985
+        }
+      },
+      {
+        "role": "design",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "n": 3,
+        "timeMs": {
+          "n": 3,
+          "mean": 5519.358577999995,
+          "min": 4921.8940669999865,
+          "max": 6056.17121,
+          "p90": 6056.17121
+        },
+        "costRatio": {
+          "n": 3,
+          "mean": 0.32714416683265446,
+          "min": 0.22423312883435584,
+          "max": 0.529898758166675,
+          "p90": 0.529898758166675
+        }
+      },
+      {
+        "role": "implement",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "n": 1,
+        "timeMs": {
+          "n": 1,
+          "mean": 16005.591131000023,
+          "min": 16005.591131000023,
+          "max": 16005.591131000023,
+          "p90": 16005.591131000023
+        },
+        "costRatio": {
+          "n": 1,
+          "mean": 0.37515337423312883,
+          "min": 0.37515337423312883,
+          "max": 0.37515337423312883,
+          "p90": 0.37515337423312883
+        }
+      },
+      {
+        "role": "integrate",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "n": 6,
+        "timeMs": {
+          "n": 6,
+          "mean": 20396.037363166655,
+          "min": 14712.273599999957,
+          "max": 24744.802768000052,
+          "p90": 24744.802768000052
+        },
+        "costRatio": {
+          "n": 6,
+          "mean": 0.7798429994051611,
+          "min": 0.5440695296523518,
+          "max": 0.9459932929576055,
+          "p90": 0.9459932929576055
+        }
+      },
+      {
+        "role": "refactor",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "n": 2,
+        "timeMs": {
+          "n": 2,
+          "mean": 16309.48071699997,
+          "min": 13792.95160999999,
+          "max": 18826.00982399995,
+          "p90": 18826.00982399995
+        },
+        "costRatio": {
+          "n": 2,
+          "mean": 0.7220836865991721,
+          "min": 0.4983791332103137,
+          "max": 0.9457882399880305,
+          "p90": 0.9457882399880305
+        }
+      },
+      {
+        "role": "review",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "n": 2,
+        "timeMs": {
+          "n": 2,
+          "mean": 36985.39995849997,
+          "min": 8466.30667099997,
+          "max": 65504.49324599997,
+          "p90": 65504.49324599997
+        },
+        "costRatio": {
+          "n": 2,
+          "mean": 0.6299935165328412,
+          "min": 0.21195950326666999,
+          "max": 1.0480275297990125,
+          "p90": 1.0480275297990125
+        }
+      },
+      {
+        "role": "write-tests",
+        "provider": "deepseek",
+        "model": "deepseek-v4-pro",
+        "modelRevision": "DeepSeek-V4-Pro-0813",
+        "promptContract": "scenario-skill-v1",
+        "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+        "n": 2,
+        "timeMs": {
+          "n": 2,
+          "mean": 34756.073631999985,
+          "min": 28187.45888499997,
+          "max": 41324.688379,
+          "p90": 41324.688379
+        },
+        "costRatio": {
+          "n": 2,
+          "mean": 0.6868353783231084,
+          "min": 0.525920245398773,
+          "max": 0.8477505112474437,
+          "p90": 0.8477505112474437
+        }
+      }
+    ],
+    "snapshotHash": "b42ca7641abf97df8d2ca8a6ca75aa1b204679ca0f529a12e69f43a1122509de"
+  },
+  "predictions": [
+    {
+      "taskId": "lease-queue-train-v1",
+      "nodes": [
+        {
+          "role": "analyze",
+          "model": "deepseek-flash",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 14,
+          "costMicrounits": 3900,
+          "calibrationCount": 4,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "analyze",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 44,
+          "costMicrounits": 12214,
+          "calibrationCount": 4,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "design",
+          "model": "deepseek-flash",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 5,
+          "costMicrounits": 1608,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "design",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 6,
+          "costMicrounits": 6536,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "implement",
+          "model": "deepseek-flash",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 5,
+          "costMicrounits": 2560,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "implement",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 17,
+          "costMicrounits": 7495,
+          "calibrationCount": 1,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "component",
+          "model": "deepseek-flash",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 2,
+          "costMicrounits": 907,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "component",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 6,
+          "costMicrounits": 3071,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "write-tests",
+          "model": "deepseek-flash",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 10,
+          "costMicrounits": 3951,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "write-tests",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 35,
+          "costMicrounits": 13722,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "integrate",
+          "model": "deepseek-flash",
+          "sourceStudyId": "multitask-training-v1",
+          "durationSeconds": 9,
+          "costMicrounits": 3960,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "integrate",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "multitask-training-v1",
+          "durationSeconds": 21,
+          "costMicrounits": 15580,
+          "calibrationCount": 6,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "review",
+          "model": "deepseek-flash",
+          "sourceStudyId": null,
+          "durationSeconds": 10,
+          "costMicrounits": 5770,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        },
+        {
+          "role": "review",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "multitask-training-v1",
+          "durationSeconds": 37,
+          "costMicrounits": 12587,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "refactor",
+          "model": "deepseek-flash",
+          "sourceStudyId": "multitask-training-v1",
+          "durationSeconds": 8,
+          "costMicrounits": 2783,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "refactor",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "multitask-training-v1",
+          "durationSeconds": 17,
+          "costMicrounits": 14427,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "taskId": "wallet-ledger-train-v1",
+      "nodes": [
+        {
+          "role": "analyze",
+          "model": "deepseek-flash",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 14,
+          "costMicrounits": 3836,
+          "calibrationCount": 4,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "analyze",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 44,
+          "costMicrounits": 11958,
+          "calibrationCount": 4,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "design",
+          "model": "deepseek-flash",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 5,
+          "costMicrounits": 1582,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "design",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 6,
+          "costMicrounits": 6399,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "implement",
+          "model": "deepseek-flash",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 5,
+          "costMicrounits": 2518,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "implement",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 17,
+          "costMicrounits": 7338,
+          "calibrationCount": 1,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "component",
+          "model": "deepseek-flash",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 2,
+          "costMicrounits": 892,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "component",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 6,
+          "costMicrounits": 3007,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "write-tests",
+          "model": "deepseek-flash",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 10,
+          "costMicrounits": 3886,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "write-tests",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 35,
+          "costMicrounits": 13435,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "integrate",
+          "model": "deepseek-flash",
+          "sourceStudyId": "multitask-training-v1",
+          "durationSeconds": 9,
+          "costMicrounits": 3895,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "integrate",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "multitask-training-v1",
+          "durationSeconds": 21,
+          "costMicrounits": 15254,
+          "calibrationCount": 6,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "review",
+          "model": "deepseek-flash",
+          "sourceStudyId": null,
+          "durationSeconds": 10,
+          "costMicrounits": 5675,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        },
+        {
+          "role": "review",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "multitask-training-v1",
+          "durationSeconds": 37,
+          "costMicrounits": 12323,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "refactor",
+          "model": "deepseek-flash",
+          "sourceStudyId": "multitask-training-v1",
+          "durationSeconds": 8,
+          "costMicrounits": 2738,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "refactor",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "multitask-training-v1",
+          "durationSeconds": 17,
+          "costMicrounits": 14124,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "taskId": "ttl-cache-train-v1",
+      "nodes": [
+        {
+          "role": "analyze",
+          "model": "deepseek-flash",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 14,
+          "costMicrounits": 3911,
+          "calibrationCount": 4,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "analyze",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 44,
+          "costMicrounits": 12258,
+          "calibrationCount": 4,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "design",
+          "model": "deepseek-flash",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 5,
+          "costMicrounits": 1613,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "design",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 6,
+          "costMicrounits": 6560,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "implement",
+          "model": "deepseek-flash",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 5,
+          "costMicrounits": 2567,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "implement",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 17,
+          "costMicrounits": 7522,
+          "calibrationCount": 1,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "component",
+          "model": "deepseek-flash",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 2,
+          "costMicrounits": 909,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "component",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 6,
+          "costMicrounits": 3082,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "write-tests",
+          "model": "deepseek-flash",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 10,
+          "costMicrounits": 3962,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "write-tests",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "node-calibration-v1",
+          "durationSeconds": 35,
+          "costMicrounits": 13772,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "integrate",
+          "model": "deepseek-flash",
+          "sourceStudyId": "multitask-training-v1",
+          "durationSeconds": 9,
+          "costMicrounits": 3971,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "integrate",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "multitask-training-v1",
+          "durationSeconds": 21,
+          "costMicrounits": 15637,
+          "calibrationCount": 6,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "review",
+          "model": "deepseek-flash",
+          "sourceStudyId": null,
+          "durationSeconds": 10,
+          "costMicrounits": 5786,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        },
+        {
+          "role": "review",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "multitask-training-v1",
+          "durationSeconds": 37,
+          "costMicrounits": 12632,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "refactor",
+          "model": "deepseek-flash",
+          "sourceStudyId": "multitask-training-v1",
+          "durationSeconds": 8,
+          "costMicrounits": 2791,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "role": "refactor",
+          "model": "deepseek-v4-pro",
+          "sourceStudyId": "multitask-training-v1",
+          "durationSeconds": 17,
+          "costMicrounits": 14479,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    }
+  ],
+  "acquisition": {
+    "legacyKnownMicrounits": 349232,
+    "calibrationKnownMicrounits": 151165,
+    "totalKnownMicrounits": 500397,
+    "legacySelectedCostMicrounits": 188401,
+    "unresolvedCalibrationHoldMicrounits": 1352441
+  },
+  "artifactHash": "1109c9bb0076be2c6e812f0ff891188ca811152a7e174880b14bd5a497f1e58c"
+}
