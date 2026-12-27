@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { currentDagNode } from '../../execution/node-context.js'
 import { calculateCost, normalizeUsage, nonnegative, validatePrice } from '../../metrics/pricing.js'
 
 /** Deployment adapter boundary. The wrapped adapter must not hide retries or unbounded extra charges. */
@@ -12,8 +13,21 @@ export function createBudgetedAdapter(adapter, { collector, budget, attemptId, q
     if (!allowedModels.has(`${options.provider}/${options.model}`)) throw new Error('Model route is not allowed')
     if ((options.tools ?? []).some(t => !allowedTools.has(t.name))) throw new Error('Tool is not allowed')
   }
-  async function* stream(options, dispatch) {
+  const owner = () => {
+    const node = currentDagNode()
+    if (node && node.attemptId !== attemptId) throw new Error('DAG node belongs to a different attempt')
+    return node
+  }
+  const resolveOwner = captured => {
+    const active = owner()
+    if (captured && active && (captured.executionId !== active.executionId || captured.nodeId !== active.nodeId)) {
+      throw new Error('Model call belongs to a different DAG node')
+    }
+    return active ?? captured
+  }
+  async function* stream(options, dispatch, captured) {
     check(options)
+    const node = resolveOwner(captured)
     const combined = signal && options.signal ? AbortSignal.any([signal, options.signal]) : signal ?? options.signal
     const request = { ...structuredClone({ ...options, signal: undefined }), signal: combined }
     const quoted = quote(structuredClone({ ...request, signal: undefined }))
@@ -22,6 +36,13 @@ export function createBudgetedAdapter(adapter, { collector, budget, attemptId, q
     if (pricing.provider !== request.provider || pricing.model !== request.model) throw new Error('Pricing route mismatch')
     if (budget && pricing.currency !== budget.snapshot().currency) throw new Error('Budget currency mismatch')
     check(request)
+    let dagNode
+    if (node) {
+      let requestBytes = null
+      try { requestBytes = Buffer.byteLength(JSON.stringify({ system: request.system ?? null, messages: request.messages ?? [] })) }
+      catch { /* Byte count is optional evidence. */ }
+      dagNode = { schemaVersion: 1, ...node, requestBytes }
+    }
     const callId = `adapter/${randomUUID()}`
     if (budget) budget.reserve({ reservationId: callId, attemptId, upperBoundMicrounits })
     const start = performance.now()
@@ -48,7 +69,7 @@ export function createBudgetedAdapter(adapter, { collector, budget, attemptId, q
         collector.recordCall({ callId, provider: request.provider, model: request.model, modelRevision: pricing.modelRevision,
           requestId: null, status: combined?.aborted || aborted ? 'cancelled' : failed ? 'failed' : complete ? 'completed' : 'interrupted',
           kind: request.purpose ?? 'model', latencyMs: performance.now() - start, usage, pricing, billing: null,
-          source: 'guarded-adapter-stream-v1' })
+          source: 'guarded-adapter-stream-v1', ...(dagNode ? { dagNode } : {}) })
       } finally {
         if (budget) settlement = budget.settle({ reservationId: callId, settlementId: callId,
           actualMicrounits: actual, source: complete ? 'complete adapter usage and pinned tariff' : 'incomplete stream; reservation retained' })
@@ -57,16 +78,17 @@ export function createBudgetedAdapter(adapter, { collector, budget, attemptId, q
     }
   }
   return new Proxy(adapter, { get(target, property) {
-    if (property === 'stream') return options => stream(options, request => target.stream(request))
+    if (property === 'stream') return options => stream(options, request => target.stream(request), owner())
     if (property === 'prepareCall') return async (provider, model, preparationSignal) => {
       check({ provider, model, signal: preparationSignal })
+      const preparedOwner = owner()
       const prepared = await target.prepareCall(provider, model, preparationSignal)
       let used = false
       return { model: prepared.model, stream(options) {
         if (used) throw new Error('Prepared call already dispatched')
         used = true
         if (options.provider !== provider || options.model !== model) throw new Error('Prepared route changed')
-        return stream(options, request => prepared.stream(request))
+        return stream(options, request => prepared.stream(request), resolveOwner(preparedOwner))
       } }
     }
     const value = Reflect.get(target, property, target)

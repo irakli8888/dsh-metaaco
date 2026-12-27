@@ -30,6 +30,11 @@ test('whole attempt independently verifies TDD, stores metrics and advances only
   assert.equal(r.attempt.state, 'succeeded'); assert.deepEqual(starts, ['green', 'refactor'])
   assert.equal(r.attempt.evaluation.provenance.source, 'independent-node-evaluator')
   assert.equal(r.attempt.outcome.measured.observedCallCount, 2)
+  assert.deepEqual(r.attempt.outcome.calls.map(c => c.dagNode?.nodeId), ['green', 'refactor'])
+  const nodes = r.attempt.outcome.dagNodes
+  assert.equal(nodes.schemaVersion, 1)
+  assert.deepEqual(nodes.nodes.map(n => n.callIds.length), [1, 1])
+  assert.ok(nodes.nodes.every(n => n.wallTimeMs >= n.verificationWallTimeMs))
   assert.notEqual(r.feedback.sha256, f.feedback.sha256)
   assert.equal(r.attempt.outcome.measured.coverageComplete, false)
 })
@@ -45,6 +50,14 @@ test('failed GREEN with fully settled guarded calls retains complete cost', asyn
   assert.equal(r.attempt.state, 'failed')
   assert.equal(r.attempt.outcome.measured.coverageComplete, true)
   assert.equal(r.attempt.outcome.calculated.pricingComplete, true)
+  const [green, blocked] = r.attempt.outcome.dagNodes.nodes
+  assert.equal(green.state, 'failed')
+  assert.equal(green.costs[0].microunits, 3)
+  assert.equal(blocked.state, 'blocked')
+  assert.equal(blocked.wallTimeMs, null)
+  assert.equal(blocked.callIds.length, 0)
+  assert.equal(blocked.costs.length, 0)
+  assert.equal(blocked.costReason, 'no-observed-calls')
 })
 test('invalid RED stops before runtime creation and held-out outcomes never update feedback', async t => {
   const f = fixture(t), starts = []

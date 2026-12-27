@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { canonicalJson, fields, jsonObject, text } from '../contracts/bank.js'
+import { projectDagNodes } from './dag-nodes.js'
 import { validateBilling } from '../bank/accounting.js'
 import { calculateCost, normalizeUsage, tokenFields, nonnegative } from './pricing.js'
 export { calculateCost, normalizeUsage } from './pricing.js'
@@ -70,7 +71,21 @@ export class MetricsCollector {
   }
 
   recordCall(input) {
-    fields(input, ['callId', 'provider', 'model', 'modelRevision', 'requestId', 'status', 'kind', 'latencyMs', 'usage', 'pricing', 'billing', 'source'], 'ModelCallRecord')
+    const keys = ['callId', 'provider', 'model', 'modelRevision', 'requestId', 'status', 'kind', 'latencyMs', 'usage', 'pricing', 'billing', 'source']
+    if (Object.hasOwn(input, 'dagNode')) keys.push('dagNode')
+    fields(input, keys, 'ModelCallRecord')
+    if (Object.hasOwn(input, 'dagNode')) {
+      const owner = input.dagNode
+      fields(owner, ['schemaVersion', 'attemptId', 'executionId', 'nodeId', 'requestBytes'], 'DAG call ownership')
+      const events = this.#bank.getEvents(this.#attemptId)
+      const start = events.find(e => e.eventId === 'dag/start')
+      if (owner.schemaVersion !== 1 || owner.attemptId !== this.#attemptId || start?.payload.nodeAccountingVersion !== 1
+        || start.payload.executionId !== owner.executionId
+        || !events.some(e => e.kind === 'dag-task-v1' && e.payload.id === owner.nodeId && e.payload.state === 'running')) {
+        throw new Error('DAG call ownership does not match a started node')
+      }
+      if (owner.requestBytes !== null) nonnegative(owner.requestBytes, 'requestBytes')
+    }
     for (const key of ['callId', 'kind', 'source']) text(input[key], key)
     for (const key of ['provider', 'model', 'modelRevision', 'requestId']) if (input[key] !== null) text(input[key], key)
     if (!statuses.includes(input.status)) throw new Error('Unknown call status')
@@ -156,7 +171,8 @@ export class MetricsCollector {
       if (!Number.isFinite(r.durationMs) || r.durationMs < 0) throw new Error('Invalid test duration evidence')
       return n + r.durationMs
     }, 0)
-    return { schemaVersion: 1, measured: { wallTimeMs, spans, observedCallCount: calls.length, usage, knownUsage, coverageComplete,
+    const dagNodes = projectDagNodes(this.#bank, this.#attemptId, accounting.events, calls, coverageComplete)
+    return { schemaVersion: 1, ...(dagNodes ? { dagNodes } : {}), measured: { wallTimeMs, spans, observedCallCount: calls.length, usage, knownUsage, coverageComplete,
       testing: { observedRuns: testReports.length, runnerMsSum, reports: testReports } },
       calculated: { costs, pricingComplete: allCostsKnown, unpricedCallCount: calls.filter(c => c.calculatedCost.microunits === null).length },
       providerReportedBilling: [...billing.values()].sort((a, b) => a.callId.localeCompare(b.callId)),

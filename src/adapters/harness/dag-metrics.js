@@ -22,7 +22,10 @@ async function observeDag(ctx, options, execute) {
   const safely = fn => (...args) => { try { fn(...args) } catch (error) { fail(error) } }
   const record = (session, event, owner) => {
     const route = routeForEvent(session, event, owner)
-    collector.recordCall(harnessCallRecord(session.id, event, route))
+    const start = options.bank.getEvents(options.attemptId).find(e => e.eventId === 'dag/start')
+    collector.recordCall({ ...harnessCallRecord(session.id, event, route), dagNode: {
+      schemaVersion: 1, attemptId: options.attemptId, executionId: start.payload.executionId, nodeId: owner.taskId, requestBytes: null,
+    } })
   }
   const onAgent = (kind, run, info) => {
     if (!runs.has(run.id)) {

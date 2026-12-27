@@ -59,6 +59,8 @@ test('multi-run DAG observation scopes events, deduplicates settlements and reta
   f.collector.finish('completed')
   const metrics = f.collector.snapshot()
   assert.equal(metrics.measured.observedCallCount, 2)
+  assert.deepEqual(metrics.calls.map(c => c.dagNode?.nodeId).sort(), ['one', 'two'])
+  assert.deepEqual(metrics.dagNodes.unattributedCallIds, [])
   assert.equal(metrics.measured.knownUsage.inputTokens, 20)
   assert.equal(metrics.measured.usage.inputTokens, null)
   assert.equal(metrics.calculated.costs[0].knownMicrounits, 24)

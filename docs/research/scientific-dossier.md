@@ -718,3 +718,22 @@ $0.005090 → $0.003393 (−33.33%). В 57 наблюдениях с опыто�
 [Рабочий чек-лист проверки гипотезы](adaptive-node-forecasts-checklist.md)
 фиксирует выполненные этапы, H1a/H1b/H2, критерии сравнений и следующий шаг —
 явную привязку учёта API к узлам DAG. Чек-лист обновлять при смене статуса.
+
+### 2026-12-27 — учёт вызовов и времени по узлам DAG
+
+На базе `a22582e` в ветке `codex/adaptive-node-forecasts` (PR #31) реализован
+[контракт dag-node-accounting-v1](dag-node-accounting-v1.md). Guarded model
+calls получают явные attemptId/executionId/nodeId в metrics event,
+а новые snapshot содержат `dagNodes` с wall time, runtime/verification,
+токенами, затратами и неизвестными/неатрибутированными измерениями.
+`nodeForecasts` фиксирует существующие priors каждой выбранной альтернативы
+до dispatch в scenario decisions. Старые записи читаются без ретроатрибуции;
+ledger и независимый evaluator сохраняют свои контракты.
+
+RED подтверждён отсутствием node ownership и предсказаний до патча.
+GREEN/REFACTOR: 192 unit, 41 integration (1 skipped Docker), 38 Python;
+восемь synthetic учебных попыток через Harness/MetaACO подтвердили полную
+атрибуцию и равенство сумм по узлам и попыткам. Реальных API-вызовов 0.
+Полные веса и практическая эффективность H1a/H2 ещё не проверены.
+[Чек-лист](adaptive-node-forecasts-checklist.md) обновлён: раздел 3 завершён
+на offline/synthetic; следующий этап — калибровочный train-набор и priors.

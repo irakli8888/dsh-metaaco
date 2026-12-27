@@ -11,10 +11,18 @@ test('scenario uses explicit priors rather than API reservation as cost forecast
   assert.ok(job.forecasts['deepseek-flash'].costMicrounits<job.prices['deepseek-flash'].upperBoundMicrounits)
   assert.equal(job.skills.implement[0].costMicrounits,job.forecasts['deepseek-flash'].costMicrounits)
   job.policy.maxCostMicrounits=987446
-  const {plan,selection}=await planScenarioJob(job)
+  const {plan,selection,nodeForecasts}=await planScenarioJob(job)
   assert.ok(plan.tasks.length>=2)
   assert.ok(selection.initialization)
   assert.ok(selection.evaluations<=100)
+  assert.equal(nodeForecasts.schemaVersion,1)
+  assert.equal(nodeForecasts.nodes.reduce((n,row)=>n+row.costMicrounits,0),selection.estimatedCostMicrounits)
+  assert.deepEqual(nodeForecasts.nodes.map(row=>row.nodeId),plan.tasks.map(t=>t.id))
+  for(const row of nodeForecasts.nodes){
+    assert.equal(row.durationSeconds,selection.problem.durationEstimatesSeconds[row.nodeId])
+    assert.ok(row.tokenPrior.inputTokens>0)
+    assert.equal(row.promptContract,'scenario-skill-v1')
+  }
 })
 
 test('pre-execution failure produces complete zero-dispatch report without requiring a ledger',async()=>{

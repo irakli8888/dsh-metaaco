@@ -30,6 +30,22 @@ test('online training advances isolated seed histories and admits experience int
   assert.ok(result.rows.filter(r=>r.round>=2).every(r=>r.memorySeeds===1))
   assert.ok(result.rows.filter(r=>r.round>=2).every(r=>r.evidenceCount===r.round))
   assert.ok(calls>=24)
+  const exported=(await readFile(join(root,'run','bank-export.jsonl'),'utf8')).trim().split('\n').map(JSON.parse)
+  for(const a of exported.filter(r=>r.type==='attempt').map(r=>r.value)){
+   const metrics=a.outcome, nodes=metrics.dagNodes
+   const decision=JSON.parse(await readFile(join(root,'run','decisions',a.attemptId+'.json'),'utf8'))
+   assert.equal(decision.planned.nodeForecasts.schemaVersion,1)
+   assert.deepEqual(decision.planned.nodeForecasts.nodes.map(row=>row.nodeId),nodes.nodes.map(row=>row.nodeId))
+   assert.equal(nodes.coverageComplete,true)
+   assert.deepEqual(nodes.unattributedCallIds,[])
+   assert.equal(nodes.nodes.reduce((n,row)=>n+row.callIds.length,0),metrics.measured.observedCallCount)
+   assert.equal(nodes.nodes.reduce((n,row)=>n+row.costs[0].microunits,0),metrics.calculated.costs[0].microunits)
+   for(const row of nodes.nodes){
+    assert.ok(row.callIds.every(id=>metrics.calls.find(c=>c.callId===id).dagNode.nodeId===row.nodeId))
+    assert.ok(row.inputEnvelopeBytes>0)
+    assert.equal(row.promptDescriptorSha256,decision.planned.nodeForecasts.nodes.find(n=>n.nodeId===row.nodeId).promptDescriptorSha256)
+   }
+  }
   assert.equal(result.budget.heldMicrounits,0)
   assert.equal(result.rows.reduce((n,r)=>n+r.costs[0].microunits,0),result.budget.spentMicrounits)
   const frozen=JSON.parse(await readFile(join(root,'run','frozen-training-refs.json'),'utf8'))

@@ -1,4 +1,5 @@
 import {execFile} from 'node:child_process'
+import {createHash} from 'node:crypto'
 import {promisify} from 'node:util'
 import {mkdtemp,writeFile,rm} from 'node:fs/promises'
 import {join} from 'node:path'
@@ -47,6 +48,33 @@ export function prepareScenarioJob(scenario,{method='metaaco',seed=7}={}) {
     history:'empty; no stock observations',forecastSource:'uncalibrated equal 10-second duration and explicit input/output token priors; tariff bounds separate'}
 }
 
+// Pin the exact per-node forecast inputs before dispatch, including skipped
+// availability filtering. These are the existing priors, not measured costs.
+function pinNodeForecasts(job, plan, skills, selection) {
+  const nodes = plan.tasks.map(task => {
+    const matching = skills[task.id]?.filter(route => route.model.provider === task.model.provider
+      && route.model.model === task.model.model && route.prompt === task.prompt) ?? []
+    const choice = selection?.choices[task.id]
+    const route = choice ? skills[task.id][Number(choice.split('/').at(-1))] : matching.length === 1 ? matching[0] : null
+    let descriptor = null
+    try { descriptor = JSON.parse(task.prompt) } catch { /* Older custom prompts may have no descriptor. */ }
+    const prior = job.forecasts?.[task.model.model]
+    return {
+      nodeId: task.id, role: typeof descriptor?.skill === 'string' ? descriptor.skill : task.id,
+      promptContract: typeof descriptor?.kind === 'string' ? descriptor.kind : null,
+      promptDescriptorSha256: createHash('sha256').update(task.prompt).digest('hex'),
+      model: task.model, modelRevision: job.prices[task.model.model]?.pricing?.modelRevision ?? null,
+      durationSeconds: route?.seconds ?? null, costMicrounits: route?.costMicrounits ?? null,
+      tokenPrior: prior ? { inputTokens: prior.inputTokens ?? null, outputTokens: prior.outputTokens ?? null } : null,
+      reason: route ? null : 'no-unique-catalog-forecast',
+    }
+  })
+  return { schemaVersion: 1, scenarioJobVersion: job.schemaVersion, source: job.forecastSource ?? null,
+    taskContext: { descriptionBytes: Buffer.byteLength(job.scenario.request.description),
+      sourceBytes: Object.values(job.scenario.baseSnapshot.files).reduce((n, content) => n + Buffer.byteLength(content), 0) },
+    nodes }
+}
+
 export async function planScenarioJob(job,{signal,training=null}={}) {
   const unavailableModels=job.schemaVersion>=2&&job.policy.maxCostMicrounits!==null
     ? models.filter(model=>job.prices[model].upperBoundMicrounits>job.policy.maxCostMicrounits):[]
@@ -69,7 +97,7 @@ export async function planScenarioJob(job,{signal,training=null}={}) {
       const selection=JSON.parse(stdout)
       const byId=new Map(selection.problem.plan.tasks.map(task=>[task.id,task]))
       const plan=validateDag({...selection.problem.plan,tasks:selection.dispatchOrder.map(id=>byId.get(id))})
-      return {plan,selection,catalogFilter}
+      return {plan,selection,catalogFilter,nodeForecasts:pinNodeForecasts(job,plan,skills,selection)}
     }finally{await rm(dir,{recursive:true,force:true})}
   }
   const tasks=[]
@@ -82,7 +110,8 @@ export async function planScenarioJob(job,{signal,training=null}={}) {
     add('integrate','integrate',['design',...job.componentIds.map(id=>'implement-'+id)])
     add('refactor','refactor',['integrate'])
   }else{add('implement','implement');add('refactor','refactor',['implement'])}
-  return {plan:validateDag({version:3,execution:'dag',name:'scenario-'+job.method,description:'Task-aware scenario workflow',resources:job.resources,tasks}),selection:null,catalogFilter}
+  const plan=validateDag({version:3,execution:'dag',name:'scenario-'+job.method,description:'Task-aware scenario workflow',resources:job.resources,tasks})
+  return {plan,selection:null,catalogFilter,nodeForecasts:pinNodeForecasts(job,plan,skills,null)}
 }
 
 export async function runScenarioJob({job,out,evaluationDockerImage,createRuntime,key,fetchImpl,allowLlm=false,signal}) {
@@ -114,7 +143,7 @@ export async function runScenarioJob({job,out,evaluationDockerImage,createRuntim
     const route={id:'scenario-'+job.method,plan,wallTimeMs:plan.tasks.length*10000,costMicrounits:cost}
     let result
     if(direct) result=await runDirectAttempt({bank,attemptId,task:job.scenario,route,policy:job.policy,createRuntime:runtime,
-      evaluationDockerImage,allowLlm:true,signal,selection:{manifest:'scenario-v2',selectionWallTimeMs}})
+      evaluationDockerImage,allowLlm:true,signal,selection:{manifest:'scenario-v2',selectionWallTimeMs,nodeForecasts:planned.nodeForecasts}})
     else {
       const strategy=bank.register({schemaVersion:1,strategyId:route.id,version:1,provenance:{source:'scenario-v1'},
         workflow:{name:route.id,description:'Task-aware workflow',stages:[{title:'Code',agents:[{id:'coder',prompt:'Implement'}]}]}})
@@ -124,7 +153,7 @@ export async function runScenarioJob({job,out,evaluationDockerImage,createRuntim
         policy:job.policy,cutoff:'2000-01-01T00:00:00.000Z'})
       result=await runAdaptiveAttempt({...job.scenario,bank,attemptId,feedback,candidates:[candidate],
         bindings:[{schemaVersion:1,armId:armId(candidate),plan,greenTaskId:plan.tasks.find(t=>t.id==='refactor').dependsOn[0],refactorTaskId:'refactor'}],
-        templateSelection:planned.selection??{schemaVersion:1,method:job.method},componentTaskIds:plan.tasks.filter(t=>t.id.startsWith('implement-')).map(t=>t.id),
+        templateSelection:{...(planned.selection??{schemaVersion:1,method:job.method}),nodeForecasts:planned.nodeForecasts},componentTaskIds:plan.tasks.filter(t=>t.id.startsWith('implement-')).map(t=>t.id),
         guardedCallsOnly:true,createRuntime:runtime,evaluationDockerImage,allowLlm:true,signal})
     }
     const report={schemaVersion:2,method:job.method,state:result.attempt.state,selectionWallTimeMs,attempt:result.attempt,accounting:scenarioAccounting(bank,runtimeInvoked),
