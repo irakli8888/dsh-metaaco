@@ -737,3 +737,15 @@ GREEN/REFACTOR: 192 unit, 41 integration (1 skipped Docker), 38 Python;
 Полные веса и практическая эффективность H1a/H2 ещё не проверены.
 [Чек-лист](adaptive-node-forecasts-checklist.md) обновлён: раздел 3 завершён
 на offline/synthetic; следующий этап — калибровочный train-набор и priors.
+
+
+### 2026-12-27 — подготовка node-calibration-v1
+
+[Протокол](node-calibration-v1-protocol.md), база `a52493d`: закреплены 3
+train задачи, две model strata × два layout, обязательные дополнительные
+роли; 12 attempts, до 96 calls. Preview прогноз $1.229136, reserve floor
+$2.704882; владелец отдельно авторизовал $5 для Lenovo/WSL2. Синтетические
+исходы через Harness подтвердили составление 16 role/model priors из 32
+измерений одного train fixture, проверены cutoff, versions и fallback.
+Локально 196 unit, 42 integration (1 Docker skipped), 38 Python.
+Свежий реальный calibration bank ещё не получен; H1a и H2 открыты.

@@ -1,5 +1,6 @@
 import {execFile} from 'node:child_process'
 import {createHash} from 'node:crypto'
+import {analyzeTask} from '../analyzer/index.js'
 import {promisify} from 'node:util'
 import {mkdtemp,writeFile,rm} from 'node:fs/promises'
 import {join} from 'node:path'
@@ -7,7 +8,7 @@ import {tmpdir} from 'node:os'
 import {fileURLToPath} from 'node:url'
 import {StrategyBank} from '../bank/index.js'
 import {advanceFeedback} from '../feedback/index.js'
-import {armId} from '../selector/contracts.js'
+import {armId,hash} from '../selector/contracts.js'
 import {runAdaptiveAttempt} from '../orchestration/index.js'
 import {runDirectAttempt} from './direct-attempt.js'
 import {validateDag} from '../execution/contracts.js'
@@ -64,13 +65,17 @@ function pinNodeForecasts(job, plan, skills, selection) {
       promptContract: typeof descriptor?.kind === 'string' ? descriptor.kind : null,
       promptDescriptorSha256: createHash('sha256').update(task.prompt).digest('hex'),
       model: task.model, modelRevision: job.prices[task.model.model]?.pricing?.modelRevision ?? null,
+      tariffHash: job.prices[task.model.model]?.pricing ? hash(job.prices[task.model.model].pricing) : null,
+      parentCount: task.dependsOn.length, estimatedParentBytes: null,
+      estimatedParentBytesReason: 'Parent artifacts have not been generated',
       durationSeconds: route?.seconds ?? null, costMicrounits: route?.costMicrounits ?? null,
       tokenPrior: prior ? { inputTokens: prior.inputTokens ?? null, outputTokens: prior.outputTokens ?? null } : null,
       reason: route ? null : 'no-unique-catalog-forecast',
     }
   })
+  const analysis = analyzeTask(job.scenario.request)
   return { schemaVersion: 1, scenarioJobVersion: job.schemaVersion, source: job.forecastSource ?? null,
-    taskContext: { descriptionBytes: Buffer.byteLength(job.scenario.request.description),
+    taskContext: { classification: analysis.classification, stack: analysis.stack, descriptionBytes: Buffer.byteLength(job.scenario.request.description),
       sourceBytes: Object.values(job.scenario.baseSnapshot.files).reduce((n, content) => n + Buffer.byteLength(content), 0) },
     nodes }
 }
@@ -90,7 +95,7 @@ export async function planScenarioJob(job,{signal,training=null}={}) {
     try{
       const path=join(dir,'input.json')
       await writeFile(path,JSON.stringify({skills,resources:job.resources,budgetMicrounits:job.policy.maxCostMicrounits,
-        qualityEvidence:training?.qualityEvidence??[],componentDesignRequired:true,ensureFeasibleStart:job.schemaVersion>=2,
+        qualityEvidence:training?.qualityEvidence??[],requiredSkills:training?.requiredSkills??[],componentDesignRequired:true,ensureFeasibleStart:job.schemaVersion>=2,
         requiredLayout:training?.requiredLayout??null,requiredRoutes:training?.requiredRoutes??null,
         warmStartChoices:training?.warmStartChoices??[],exploreTraining:training?.exploreTraining===true}),{mode:0o600})
       const {stdout}=await promisify(execFile)('python3',['-B',fileURLToPath(new URL('../../python/skill_decisions.py',import.meta.url)),path,'--seed',String(job.seed)],{signal,timeout:30000,maxBuffer:4*1024*1024})
