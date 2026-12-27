@@ -749,3 +749,13 @@ $2.704882; владелец отдельно авторизовал $5 для Le
 измерений одного train fixture, проверены cutoff, versions и fallback.
 Локально 196 unit, 42 integration (1 Docker skipped), 38 Python.
 Свежий реальный calibration bank ещё не получен; H1a и H2 открыты.
+
+
+### 2026-12-27 — реальная серия node-calibration-v1 запущена
+
+[Реестр старта](node-calibration-v1-launch.md) и
+[хеши](data/node-calibration-v1-launch.json): Lenovo/WSL2, source
+`1fbbe76`, 264 файла сверены с архивом. На Lenovo до dispatch прошли
+5 Node tests (12 synthetic attempts/96 calls, все 16 role-model групп)
+и 38 Python, pinned Docker. Старт 13:43:44 UTC, cap $5. Результаты ещё
+не утверждены; активный protocol не меняется по промежуточным исходам.

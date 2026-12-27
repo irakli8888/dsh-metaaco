@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "protocol": "node-calibration-v1",
+  "sourceCommit": "1fbbe76766e643d1a3d4ac8744f501e1c0a37b88",
+  "authorizedBudgetMicrounits": 5000000,
+  "maximumAttempts": 12,
+  "maximumCalls": 96,
+  "dockerImage": "sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5",
+  "startedAt": "2026-12-27T13:43:44.115278+00:00",
+  "evidenceSha256": {
+    "source.tar": "55043cabf9dc48188a29c0e65becc7cfafff653d78f4a7bfb0bb2291bf8d95c6",
+    "preview.json": "fa24c022ace8b36861369939fa780bcbfc0d29d5851920500f5db75a549ed379",
+    "preflight-node.log": "49277b1046a022e8ce2e13775510bdcd59490ee7b167970477ede02f9354fd2b",
+    "preflight-python.log": "2bbab5e1d3607c2f45f26e280aeec4cd91223c5b1413ada954955ec0cb55dbfe"
+  }
+}
