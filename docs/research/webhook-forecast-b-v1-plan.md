@@ -218,6 +218,6 @@ least-observed, количество отличий от B0q, структуру
   [Preview](data/webhook-forecast-b1-v1-preview.json) выполнен
   через готовый oracle planner. B1 runner подключён: shared series ledger, отдельные arm/seed
   manifests, sealed node quality/cost/time learning и censored
-  matched endpoints. Следующий gate — full local synthetic
-  B1 и regression, затем Lenovo Docker preflight.
+  matched endpoints. Полная local regression source 1b66d98 завершилась успешно,
+  включая 48-attempt synthetic B1; следующий gate — Lenovo Docker preflight.
   Нового платного допуска нет.

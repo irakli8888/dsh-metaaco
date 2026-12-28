@@ -927,3 +927,18 @@ Synthetic reserve-stop 0 attempts и stop после 1 successful S/11
 (2 mocked calls) прошли; paid calls 0. Далее local full synthetic
 B1 и regression, затем новый Lenovo Docker preflight и только
 отдельно авторизованное paid execution. H2 не проверена.
+
+### 2026-12-28 — локальная регрессия B1 и подготовка Lenovo
+
+Source 1b66d9815906d61685f62ed0e2a81cab5026fcb2, local regression:
+212 unit, 49/50 integration (одна Docker skip), 41 Python,
+evidence verification и diff passed. Synthetic B1 48 attempted,
+47 successful, 1 deliberately failed GREEN, с подтверждённой
+arm/seed isolation, learning from failed и reconciliation общего
+ledger; paid calls 0. Source опубликован в PR. Архив SHA-256
+861dc70dd37e9afbe42dd847118ac3a7af988202c1fc160ddf8ee143a6d5a1f3
+передан на Lenovo в
+/home/irakli/agent-lab/webhook-forecast-b1-v1.EifWn37R/:
+312 файлов совпали с архивом. [B1 protocol](webhook-forecast-b1-v1-protocol.md)
+фиксирует новый gate full synthetic Docker; H2 и новый budget
+пока не проверены/не одобрены.

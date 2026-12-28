@@ -111,9 +111,23 @@ cap $2.704882: одна успешная попытка S/11, 2 calls, зате�
 по reserve floor, учёт полный. Unit tests B1 и совместимости A
 прошли, default launcher preview воспроизвёл 48/312/$1.200864.
 
-Выполняется полная local regression с 48-attempt synthetic B1.
-После подтверждения — pinned source/archive и полный synthetic
-Docker на Lenovo. Платный launcher с explicit execute, свежим
+Полная local regression source 1b66d9815906d61685f62ed0e2a81cab5026fcb2
+завершена успешно: 212 unit, 49/50 integration (одна Docker skill
+command integration пропущена без TEST_EVALUATION_IMAGE), 41 Python,
+data verification и diff passed. Full synthetic B1 48/48 attempts,
+47 success + один намеренный failed GREEN (A1/seed 7/round 0),
+изолированные истории, корректный learning from failed, все
+затраты по общему ledger и held=0; это техническая проверка с
+mocked API. B1 integration занял 48.65 с локально.
+
+Проверенный Git archive SHA-256
+861dc70dd37e9afbe42dd847118ac3a7af988202c1fc160ddf8ee143a6d5a1f3
+развёрнут в отдельном Lenovo/WSL2 каталоге
+/home/irakli/agent-lab/webhook-forecast-b1-v1.EifWn37R/.
+312 source files побайтово сверены с архивом, Node v24.22.1,
+Python 3.14.4, Docker 29.1.3 и старые dependencies доступны.
+Следующий gate — полный synthetic B1 через pinned Docker,
+включая пропущенную локальную проверку. Платный launcher с explicit execute, свежим
 output, source provenance, отдельным budget cap и WSL2 guard
 доступен в examples/run-webhook-forecast-b1.js; до отдельного
 согласования B1 оплачиваемые вызовы запрещены.

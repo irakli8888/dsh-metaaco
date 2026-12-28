@@ -230,8 +230,9 @@ synthetic monolith/components с evaluator и ledger. Исторический p
 A2/A3 не изменили маршруты (0/10), при известном качестве все 40 ячеек
 совпали с structural initialization. [B0p завершён](webhook-forecast-b0p-v1-results.md):
 78/80 exact MetaACO, 75/80 exact initialization, ни одного over-budget
-route. Следующий gate — исполняемый structural control и exploration
-preflight до paid B1.
+route. Structural control и exploration preflight завершены;
+[B1 runner](webhook-forecast-b1-v1-protocol.md) прошёл full local synthetic
+48 attempts и regression. Следующий gate — Lenovo Docker preflight.
 
 Основной controlled same-task benchmark — Webhook v3 с одинаковой
 публичной спецификацией. Для независимого frozen transfer нужны новые
