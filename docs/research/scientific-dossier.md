@@ -942,3 +942,15 @@ ledger; paid calls 0. Source опубликован в PR. Архив SHA-256
 312 файлов совпали с архивом. [B1 protocol](webhook-forecast-b1-v1-protocol.md)
 фиксирует новый gate full synthetic Docker; H2 и новый budget
 пока не проверены/не одобрены.
+
+### 2026-12-28 — B1 Lenovo preflight завершён
+
+B1 source 1b66d9815906d61685f62ed0e2a81cab5026fcb2,
+Lenovo/WSL2, 09:04:41–09:07:09 UTC, exit 0, 21 Node/41 Python
+passed, без skips. Full synthetic 48 attempts (47 success, 1
+deliberate failure), pinned Docker и общий учёт; SHA-256 evidence
+проверены. [Preflight evidence](data/webhook-forecast-b1-v1-preflight.json).
+Original protocol/cold-start preview 48 attempts, 312 possible calls,
+144 cold-start calls/$1.200864 прогноз, reserve floor $2.704882.
+Подготовка завершена, paid B1 требует новый budget approval.
+Real outcomes пока отсутствуют.

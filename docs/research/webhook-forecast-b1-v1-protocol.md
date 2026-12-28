@@ -131,3 +131,17 @@ Python 3.14.4, Docker 29.1.3 и старые dependencies доступны.
 output, source provenance, отдельным budget cap и WSL2 guard
 доступен в examples/run-webhook-forecast-b1.js; до отдельного
 согласования B1 оплачиваемые вызовы запрещены.
+
+### Подтверждённый Lenovo preflight
+
+28 декабря 2026 09:04:41–09:07:09 UTC, exit 0, 21/21 Node и
+41/41 Python, в том числе ранее пропущенный локально Docker test.
+Полные 48 synthetic attempts, одна намеренная GREEN failure и
+47 successes, общий ledger и isolated arm/seed histories проверены
+на pinned Docker. Хеши архивов/preview/logs совпали с контрольными;
+[машиночитаемое подтверждение](data/webhook-forecast-b1-v1-preflight.json).
+Первичный preview сохранил исходный текст статуса до реализации
+runner; числовые параметры и source commit подтверждены фактическим
+preflight. Новых paid calls 0. Следующий шаг — только при отдельном
+разрешении владельца на B1 и согласованном cap, из этого проверенного
+архива, с оригинальной матрицей и stop rules.

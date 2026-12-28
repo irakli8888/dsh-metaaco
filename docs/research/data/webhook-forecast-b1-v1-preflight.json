@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "protocol": "webhook-forecast-b1-v1",
+  "sourceCommit": "1b66d9815906d61685f62ed0e2a81cab5026fcb2",
+  "sourceFilesVerified": 312,
+  "remoteDirectory": "/home/irakli/agent-lab/webhook-forecast-b1-v1.EifWn37R/",
+  "startedAt": "2026-12-28T09:04:41Z",
+  "endedAt": "2026-12-28T09:07:09Z",
+  "exitStatus": 0,
+  "environment": {
+    "node": "v24.22.1",
+    "python": "3.14.4",
+    "docker": "29.1.3",
+    "dockerImage": "sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5",
+    "cordis": "4.0.5",
+    "dsh-workflow-ptc": "0.2.1-rc.2",
+    "dsh-agent": "0.2.1-rc.2"
+  },
+  "nodePassed": 21,
+  "pythonPassed": 41,
+  "syntheticAttempts": 48,
+  "syntheticSuccesses": 47,
+  "intentionalGreenFailure": 1,
+  "paidCalls": 0,
+  "maximumAttempts": 48,
+  "maximumPotentialCalls": 312,
+  "coldStartPlannedCalls": 144,
+  "coldStartForecastCostMicrounits": 1200864,
+  "proposedBudgetMicrounits": 5000000,
+  "conservativeReserveFloorMicrounits": 2704882,
+  "evidenceSha256": {
+    "source.tar": "861dc70dd37e9afbe42dd847118ac3a7af988202c1fc160ddf8ee143a6d5a1f3",
+    "preview.json": "44af9c3c42ac7d73b5c56644593643337b639fbc7d279e63d0cb6414a8706e53",
+    "environment.log": "5b5fc5f12ebfd81d206d3849378e4ff1d55d0d19c95c2756d35bd2388d3796ec",
+    "preflight-node.log": "6063a4c3f0d88c0740290517d601936795a885220042955abe9b3989e2e6a6bb",
+    "preflight-python.log": "4c78590087682fcb95fbe0e1a180a98ff058046a0c6c30e079e0e4d2c3e6f8da"
+  }
+}
