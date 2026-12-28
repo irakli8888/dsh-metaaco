@@ -1,0 +1,25 @@
+{
+  "schemaVersion":1,
+  "protocol":"webhook-frozen-b2-v1",
+  "sourceCommit":"811c035a853bb9b869ddc39ba7167389ee97fb64",
+  "sourceFilesVerified":327,
+  "remoteDirectory":"/home/irakli/agent-lab/webhook-frozen-b2-v1.PwREXQ5b/",
+  "startedAt":"2026-12-28T12:54:46Z",
+  "endedAt":"2026-12-28T12:56:06Z",
+  "exitStatus":0,
+  "dockerImage":"sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5",
+  "nodePassed":13,
+  "pythonPassed":41,
+  "syntheticAttempts":27,
+  "syntheticCalls":135,
+  "paidCalls":0,
+  "authorizedBudgetMicrounits":5000000,
+  "previewHash":"272d1ede6778a341a444d08f09033158cdbaeef3b0ed4623b5206de45ca82a27",
+  "evidenceSha256":{
+    "source.tar":"bae483108843422052f1e9cd921b13eb381089f10f4bbef9fc30327f0105fd97",
+    "preview.json":"e378a173fda79dc3768d7849b8bbb04a0dece345af6ce79ab1c26e791a393444",
+    "environment.log":"5b5fc5f12ebfd81d206d3849378e4ff1d55d0d19c95c2756d35bd2388d3796ec",
+    "preflight-node.log":"aff16a6b455947785b2f991e8516f123c6965d8bfbfe249b65a11d798a8e4ec9",
+    "preflight-python.log":"d4068187ac071100ed7365ea17e0a2ccdbbbeb66fd486e82479280528b46306d"
+  }
+}

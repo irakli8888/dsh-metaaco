@@ -128,3 +128,14 @@ A/B1 train evidence, proposed cap $5, reserve floor $2.704882.
 Explicit execute требует отдельно подтверждённый $5 и Lenovo WSL2.
 Платных B2 calls 0. Следующий gate — тот же committed source
 через pinned Docker на Lenovo.
+
+### Подтверждённый Lenovo preflight
+
+28 декабря 2026, 12:54:46–12:56:06 UTC, source
+811c035a853bb9b869ddc39ba7167389ee97fb64,
+327 source files совпали с архивом. Exit 0: 13 Node и 41 Python,
+без skips, включая 27 full synthetic actions/135 mocked calls,
+direct and DAG shared ledger. [Evidence](data/webhook-frozen-b2-v1-preflight.json).
+Frozen previewHash и все preflight hashes проверены.
+Владелец отдельно разрешил cap $5 для real B2; запускать только
+этот проверенный source на Lenovo. Предыдущие бюджеты не переносятся.

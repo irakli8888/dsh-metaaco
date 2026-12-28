@@ -988,3 +988,14 @@ B2 synthetic 27 attempts/135 calls, 21 verified full TDD,
 6 direct acceptance with TDD inconclusive; общий ledger,
 held=0. [B2 plan](webhook-frozen-b2-v1-plan.md), launcher preview
 checked, paid calls 0. Следующий gate Lenovo Docker.
+
+### 2026-12-28 — B2 Lenovo preflight
+
+[Проверка](data/webhook-frozen-b2-v1-preflight.json), source
+811c035a853bb9b869ddc39ba7167389ee97fb64, 327 files exact archive,
+exit 0, 13 Node/41 Python, 27 synthetic grouped executions,
+135 mocked calls, pinned Docker. Frozen preview 60 choices,
+9 distinct actions, 27 planned attempts, decision hash
+272d1ede6778a341a444d08f09033158cdbaeef3b0ed4623b5206de45ca82a27.
+Владелец отдельно авторизовал cap $5 для B2; real B2 только Lenovo,
+single series ledger, reserve floor $2.704882.
