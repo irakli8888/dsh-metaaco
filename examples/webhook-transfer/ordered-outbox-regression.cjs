@@ -1,0 +1,10 @@
+const {test}=require('node:test')
+const assert=require('node:assert/strict')
+const {version,health,createOutbox}=require('./app.cjs')
+test('version health and synchronous factory preserved',()=>{
+  assert.equal(version(),1)
+  assert.deepEqual(health(),{ok:true,version:1})
+  const box=createOutbox()
+  assert.equal(typeof box.claim,'function')
+  assert.equal(typeof box.settle,'function')
+})

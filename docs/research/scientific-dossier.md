@@ -999,3 +999,31 @@ exit 0, 13 Node/41 Python, 27 synthetic grouped executions,
 272d1ede6778a341a444d08f09033158cdbaeef3b0ed4623b5206de45ca82a27.
 Владелец отдельно авторизовал cap $5 для B2; real B2 только Lenovo,
 single series ledger, reserve floor $2.704882.
+
+### 2026-12-28 — частичный paid B2
+
+[Отчёт B2](webhook-frozen-b2-v1-results.md), source
+811c035a853bb9b869ddc39ba7167389ee97fb64, 12:58:06–13:09:17 UTC.
+Exit 1, 11/27 attempts, 27 calls, $0.177614 known, $1.352441 held
+unknown provider cost, violation=false. Stop по timeout Pro analyze
+120s/incomplete accounting. 1 full success historical-best,
+1 direct Flash acceptance (TDD inconclusive); 9 failures
+(2 GREEN, 4 note-file, 1 architecture, 1 invalid JSON, 1 timeout).
+16 not-started attempts сохранены как отсутствующие outcomes.
+[Audit data](data/webhook-frozen-b2-v1-results.json) verified
+frozen groups, ledger and censored endpoints. H2 remains open.
+Не возобновлять B2 автоматически. Следующий бесплатный этап —
+новые задачи Webhook-domain и диагностика контракта ответов;
+будущая paid series требует отдельного протокола и cap.
+
+### 2026-12-28 — Webhook transfer preparation
+
+[План](webhook-transfer-v1-plan.md) после остановленного B2.
+ordered-outbox-validation-v1: новая validation-candidate задача
+того же домена (fanout, idempotence, per-subscriber FIFO, retry,
+lease expiry/fencing), независимый starter snapshot. 8 expected
+assertion RED targets, 1 regression, separate oracle GREEN/REFACTOR,
+3 mutation controls passed. Реальные LLM outcomes отсутствуют.
+Новые held-out families quota/fairness и signing-key rotation+
+audit replay пока только закреплены в плане. v3 known benchmark
+и B2 partial outcomes сохраняются. Платные вызовы 0.

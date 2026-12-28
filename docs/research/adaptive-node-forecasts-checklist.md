@@ -234,8 +234,10 @@ route. Structural control и exploration preflight завершены;
 [B1 runner](webhook-forecast-b1-v1-protocol.md) прошёл full local synthetic
 48 attempts и regression. Lenovo Docker preflight и paid B1 завершены. [Результат B1](webhook-forecast-b1-v1-results.md):
 27/48 success, $0.765041, H2 причинно не установлена.
-Текущий gate — [B2 frozen baseline](webhook-frozen-b2-v1-plan.md),
-проверка grouped runner и shared direct budget.
+B2 [частично завершён](webhook-frozen-b2-v1-results.md): 11/27 attempts,
+$0.177614 known + $1.352441 held unknown, stop по provider timeout.
+Текущий gate — [Webhook transfer preparation](webhook-transfer-v1-plan.md)
+и отдельная диагностика response contract; новый paid cap не авторизован.
 
 Основной controlled same-task benchmark — Webhook v3 с одинаковой
 публичной спецификацией. Для независимого frozen transfer нужны новые

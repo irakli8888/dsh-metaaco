@@ -1,0 +1,1374 @@
+{
+  "schemaVersion": 1,
+  "protocol": "webhook-frozen-b2-v1",
+  "launch": {
+    "schemaVersion": 1,
+    "protocol": "webhook-frozen-b2-v1",
+    "sourceCommit": "811c035a853bb9b869ddc39ba7167389ee97fb64",
+    "authorizedBudgetMicrounits": 5000000,
+    "maximumAttempts": 27,
+    "maximumPotentialCalls": 135,
+    "fixedForecastCostMicrounits": 1781937,
+    "previewHash": "272d1ede6778a341a444d08f09033158cdbaeef3b0ed4623b5206de45ca82a27",
+    "conservativeReserveFloorMicrounits": 2704882,
+    "dockerImage": "sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5",
+    "startedAt": "2026-12-28T12:58:06.669816+00:00",
+    "evidenceSha256": {
+      "source.tar": "bae483108843422052f1e9cd921b13eb381089f10f4bbef9fc30327f0105fd97",
+      "preview.json": "e378a173fda79dc3768d7849b8bbb04a0dece345af6ce79ab1c26e791a393444",
+      "environment.log": "5b5fc5f12ebfd81d206d3849378e4ff1d55d0d19c95c2756d35bd2388d3796ec",
+      "preflight-node.log": "aff16a6b455947785b2f991e8516f123c6965d8bfbfe249b65a11d798a8e4ec9",
+      "preflight-python.log": "d4068187ac071100ed7365ea17e0a2ccdbbbeb66fd486e82479280528b46306d"
+    }
+  },
+  "endedAt": "2026-12-28T13:09:17Z",
+  "exitStatus": 1,
+  "evidenceSha256": {
+    "paid-launch.json": "c0289efff4f9c986405810ccd2136dcf6243555b79950dd79d534e9fd8047083",
+    "paid-exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "paid-ended": "5231442aa480f3bb7ac0635cbc57a311534600ab744d96adc09cf0b94516fe01",
+    "study/manifest.json": "db50cfad9af50d0b8a484fcf809c563d6ecc87a7452505d5ec894c9ddddbec7a",
+    "study/summary.json": "0911f6dfde3c9bdbaa173615656e09daff5c6d5ab4a74f9fd625e8b701f030c9",
+    "study/bank-export.jsonl": "3c8ce1ee7abdf909e070f6e0fb54246226867866a092592f91c4285b61813fa5",
+    "study/journal.jsonl": "ebff78af15f078c3567c81b2b54e15f6a655aa7b7b8d53521517add543f3ce2e"
+  },
+  "outcome": {
+    "finished": false,
+    "stopReason": "B2 infrastructure/accounting failure; series stopped",
+    "attempts": 11,
+    "fullSuccesses": 1,
+    "directAcceptance": 1,
+    "calls": 27,
+    "knownCostMicrounits": 177614,
+    "heldMicrounits": 1352441,
+    "remainingMicrounits": 3469945,
+    "unresolved": [
+      {
+        "attemptId": "b2-492ae32e437c578fbffb084e-r1",
+        "heldMicrounits": 1352441,
+        "reason": "incomplete-stream-unknown-cost"
+      }
+    ],
+    "violated": false
+  },
+  "metrics": {
+    "independentExecutions": 11,
+    "plannedExecutions": 27,
+    "groups": [
+      {
+        "executionHash": "4946dfcddc60abedf498ba8a7f35110ee35b5d986635a6733fc1c53afcd7b7a4",
+        "members": [
+          {
+            "seed": 7,
+            "mode": "random"
+          }
+        ],
+        "primaryMetric": "full-tdd",
+        "observedAttempts": 1,
+        "primarySuccesses": 0,
+        "fullSuccesses": 0,
+        "acceptancePassed": 0,
+        "firstSuccessAttempt": null,
+        "censored": true,
+        "costToFirstOrCensorMicrounits": 31785,
+        "timeToFirstOrCensorMs": 56626.663466,
+        "totalCostMicrounits": 31785,
+        "knownCostMicrounits": 31785,
+        "modelCalls": 6
+      },
+      {
+        "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+        "members": [
+          {
+            "seed": 7,
+            "mode": "fixed"
+          },
+          {
+            "seed": 7,
+            "mode": "cheapest"
+          },
+          {
+            "seed": 7,
+            "mode": "contextual-bandit"
+          },
+          {
+            "seed": 7,
+            "mode": "metaaco-without-bank"
+          },
+          {
+            "seed": 7,
+            "mode": "metaaco-with-bank"
+          },
+          {
+            "seed": 7,
+            "mode": "structural-only"
+          },
+          {
+            "seed": 7,
+            "mode": "calibrated-with-bank"
+          },
+          {
+            "seed": 7,
+            "mode": "updated-with-bank"
+          },
+          {
+            "seed": 11,
+            "mode": "fixed"
+          },
+          {
+            "seed": 11,
+            "mode": "cheapest"
+          },
+          {
+            "seed": 11,
+            "mode": "contextual-bandit"
+          },
+          {
+            "seed": 11,
+            "mode": "metaaco-without-bank"
+          },
+          {
+            "seed": 11,
+            "mode": "metaaco-with-bank"
+          },
+          {
+            "seed": 11,
+            "mode": "structural-only"
+          },
+          {
+            "seed": 11,
+            "mode": "calibrated-with-bank"
+          },
+          {
+            "seed": 11,
+            "mode": "updated-with-bank"
+          },
+          {
+            "seed": 19,
+            "mode": "fixed"
+          },
+          {
+            "seed": 19,
+            "mode": "cheapest"
+          },
+          {
+            "seed": 19,
+            "mode": "contextual-bandit"
+          },
+          {
+            "seed": 19,
+            "mode": "metaaco-without-bank"
+          },
+          {
+            "seed": 19,
+            "mode": "metaaco-with-bank"
+          },
+          {
+            "seed": 19,
+            "mode": "structural-only"
+          },
+          {
+            "seed": 19,
+            "mode": "calibrated-with-bank"
+          },
+          {
+            "seed": 19,
+            "mode": "updated-with-bank"
+          },
+          {
+            "seed": 23,
+            "mode": "fixed"
+          },
+          {
+            "seed": 23,
+            "mode": "cheapest"
+          },
+          {
+            "seed": 23,
+            "mode": "contextual-bandit"
+          },
+          {
+            "seed": 23,
+            "mode": "metaaco-without-bank"
+          },
+          {
+            "seed": 23,
+            "mode": "metaaco-with-bank"
+          },
+          {
+            "seed": 23,
+            "mode": "structural-only"
+          },
+          {
+            "seed": 23,
+            "mode": "calibrated-with-bank"
+          },
+          {
+            "seed": 23,
+            "mode": "updated-with-bank"
+          },
+          {
+            "seed": 31,
+            "mode": "fixed"
+          },
+          {
+            "seed": 31,
+            "mode": "cheapest"
+          },
+          {
+            "seed": 31,
+            "mode": "contextual-bandit"
+          },
+          {
+            "seed": 31,
+            "mode": "metaaco-without-bank"
+          },
+          {
+            "seed": 31,
+            "mode": "metaaco-with-bank"
+          },
+          {
+            "seed": 31,
+            "mode": "structural-only"
+          },
+          {
+            "seed": 31,
+            "mode": "calibrated-with-bank"
+          },
+          {
+            "seed": 31,
+            "mode": "updated-with-bank"
+          }
+        ],
+        "primaryMetric": "full-tdd",
+        "observedAttempts": 1,
+        "primarySuccesses": 0,
+        "fullSuccesses": 0,
+        "acceptancePassed": 0,
+        "firstSuccessAttempt": null,
+        "censored": true,
+        "costToFirstOrCensorMicrounits": 3232,
+        "timeToFirstOrCensorMs": 15658.896409000008,
+        "totalCostMicrounits": 3232,
+        "knownCostMicrounits": 3232,
+        "modelCalls": 1
+      },
+      {
+        "executionHash": "ca5926f4459ee33eaa3444a724ed2178bf1aa27836da0a381105af8d573f9f93",
+        "members": [
+          {
+            "seed": 7,
+            "mode": "historical-best"
+          },
+          {
+            "seed": 11,
+            "mode": "historical-best"
+          },
+          {
+            "seed": 19,
+            "mode": "historical-best"
+          },
+          {
+            "seed": 23,
+            "mode": "historical-best"
+          },
+          {
+            "seed": 31,
+            "mode": "historical-best"
+          }
+        ],
+        "primaryMetric": "full-tdd",
+        "observedAttempts": 1,
+        "primarySuccesses": 1,
+        "fullSuccesses": 1,
+        "acceptancePassed": 1,
+        "firstSuccessAttempt": 1,
+        "censored": false,
+        "costToFirstOrCensorMicrounits": 9845,
+        "timeToFirstOrCensorMs": 25748.38852800001,
+        "totalCostMicrounits": 9845,
+        "knownCostMicrounits": 9845,
+        "modelCalls": 3
+      },
+      {
+        "executionHash": "435848a8a4e35df889b0614bb62ebb8dcf324cff1817163fb6b0950d4adf94c6",
+        "members": [
+          {
+            "seed": 7,
+            "mode": "direct-flash"
+          },
+          {
+            "seed": 11,
+            "mode": "direct-flash"
+          },
+          {
+            "seed": 19,
+            "mode": "direct-flash"
+          },
+          {
+            "seed": 23,
+            "mode": "direct-flash"
+          },
+          {
+            "seed": 31,
+            "mode": "direct-flash"
+          }
+        ],
+        "primaryMetric": "acceptance",
+        "observedAttempts": 1,
+        "primarySuccesses": 1,
+        "fullSuccesses": 0,
+        "acceptancePassed": 1,
+        "firstSuccessAttempt": 1,
+        "censored": false,
+        "costToFirstOrCensorMicrounits": 3536,
+        "timeToFirstOrCensorMs": 8447.26933000004,
+        "totalCostMicrounits": 3536,
+        "knownCostMicrounits": 3536,
+        "modelCalls": 1
+      },
+      {
+        "executionHash": "97ab321c63cf2a58413f789103c56c2ce3987b17c5c41aaa5e3219f1de4fe9cc",
+        "members": [
+          {
+            "seed": 7,
+            "mode": "direct-pro"
+          },
+          {
+            "seed": 11,
+            "mode": "direct-pro"
+          },
+          {
+            "seed": 19,
+            "mode": "direct-pro"
+          },
+          {
+            "seed": 23,
+            "mode": "direct-pro"
+          },
+          {
+            "seed": 31,
+            "mode": "direct-pro"
+          }
+        ],
+        "primaryMetric": "acceptance",
+        "observedAttempts": 1,
+        "primarySuccesses": 0,
+        "fullSuccesses": 0,
+        "acceptancePassed": 0,
+        "firstSuccessAttempt": null,
+        "censored": true,
+        "costToFirstOrCensorMicrounits": 10909,
+        "timeToFirstOrCensorMs": 35079.613826,
+        "totalCostMicrounits": 10909,
+        "knownCostMicrounits": 10909,
+        "modelCalls": 1
+      },
+      {
+        "executionHash": "4d9c9569cdfca29125886c39a932ee6cad1be2d800ec34dbaddc6538e9d9df52",
+        "members": [
+          {
+            "seed": 11,
+            "mode": "random"
+          }
+        ],
+        "primaryMetric": "full-tdd",
+        "observedAttempts": 1,
+        "primarySuccesses": 0,
+        "fullSuccesses": 0,
+        "acceptancePassed": 0,
+        "firstSuccessAttempt": null,
+        "censored": true,
+        "costToFirstOrCensorMicrounits": 4790,
+        "timeToFirstOrCensorMs": 11915.076220999996,
+        "totalCostMicrounits": 4790,
+        "knownCostMicrounits": 4790,
+        "modelCalls": 1
+      },
+      {
+        "executionHash": "e7f64e76b7600b42a151d4b9ca276d1305a9397cc9e21623b1fdd977b365240a",
+        "members": [
+          {
+            "seed": 19,
+            "mode": "random"
+          }
+        ],
+        "primaryMetric": "full-tdd",
+        "observedAttempts": 1,
+        "primarySuccesses": 0,
+        "fullSuccesses": 0,
+        "acceptancePassed": 0,
+        "firstSuccessAttempt": null,
+        "censored": true,
+        "costToFirstOrCensorMicrounits": 8333,
+        "timeToFirstOrCensorMs": 45392.414802000014,
+        "totalCostMicrounits": 8333,
+        "knownCostMicrounits": 8333,
+        "modelCalls": 1
+      },
+      {
+        "executionHash": "492ae32e437c578fbffb084ed0c202331011b586e7001cf9fa4fb534cb5e0bfb",
+        "members": [
+          {
+            "seed": 23,
+            "mode": "random"
+          }
+        ],
+        "primaryMetric": "full-tdd",
+        "observedAttempts": 2,
+        "primarySuccesses": 0,
+        "fullSuccesses": 0,
+        "acceptancePassed": 0,
+        "firstSuccessAttempt": null,
+        "censored": true,
+        "costToFirstOrCensorMicrounits": null,
+        "timeToFirstOrCensorMs": 264832.262633,
+        "totalCostMicrounits": null,
+        "knownCostMicrounits": 43283,
+        "modelCalls": 5
+      },
+      {
+        "executionHash": "9c3c51173dacd4f2a8580f4d446a67bfb9c2192dd61d88225ec38a0a6f5e62c3",
+        "members": [
+          {
+            "seed": 31,
+            "mode": "random"
+          }
+        ],
+        "primaryMetric": "full-tdd",
+        "observedAttempts": 2,
+        "primarySuccesses": 0,
+        "fullSuccesses": 0,
+        "acceptancePassed": 0,
+        "firstSuccessAttempt": null,
+        "censored": true,
+        "costToFirstOrCensorMicrounits": 61901,
+        "timeToFirstOrCensorMs": 206261.28943199996,
+        "totalCostMicrounits": 61901,
+        "knownCostMicrounits": 61901,
+        "modelCalls": 8
+      }
+    ]
+  },
+  "rows": [
+    {
+      "attemptId": "b2-97ab321c63cf2a58413f7891-r0",
+      "repeat": 0,
+      "executionHash": "97ab321c63cf2a58413f789103c56c2ce3987b17c5c41aaa5e3219f1de4fe9cc",
+      "direct": true,
+      "state": "failed",
+      "acceptancePassed": false,
+      "verifiedSuccess": false,
+      "correctness": null,
+      "tddCompliance": null,
+      "totalWallTimeMs": 35079.613826,
+      "costMicrounits": 10909,
+      "knownCostMicrounits": 10909,
+      "modelCalls": 1,
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ]
+      ],
+      "models": [
+        {
+          "model": "deepseek-v4-pro",
+          "status": "completed",
+          "costMicrounits": 10909,
+          "latencyMs": 32742.97095
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "implement",
+          "category": "independent-green-gate"
+        }
+      ],
+      "coverageComplete": true
+    },
+    {
+      "attemptId": "b2-4946dfcddc60abedf498ba8a-r0",
+      "repeat": 0,
+      "executionHash": "4946dfcddc60abedf498ba8a7f35110ee35b5d986635a6733fc1c53afcd7b7a4",
+      "direct": false,
+      "state": "failed",
+      "acceptancePassed": false,
+      "verifiedSuccess": false,
+      "correctness": null,
+      "tddCompliance": null,
+      "totalWallTimeMs": 56626.663466,
+      "costMicrounits": 31785,
+      "knownCostMicrounits": 31785,
+      "modelCalls": 6,
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ]
+      ],
+      "models": [
+        {
+          "model": "deepseek-flash",
+          "status": "completed",
+          "costMicrounits": 2367,
+          "latencyMs": 15064.161257
+        },
+        {
+          "model": "deepseek-flash",
+          "status": "completed",
+          "costMicrounits": 1866,
+          "latencyMs": 8001.83971
+        },
+        {
+          "model": "deepseek-v4-pro",
+          "status": "completed",
+          "costMicrounits": 8963,
+          "latencyMs": 16656.901736999993
+        },
+        {
+          "model": "deepseek-flash",
+          "status": "completed",
+          "costMicrounits": 3751,
+          "latencyMs": 6039.948171000011
+        },
+        {
+          "model": "deepseek-v4-pro",
+          "status": "completed",
+          "costMicrounits": 10320,
+          "latencyMs": 23065.197244000003
+        },
+        {
+          "model": "deepseek-flash",
+          "status": "completed",
+          "costMicrounits": 4518,
+          "latencyMs": 8676.790236999994
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "write-tests",
+          "category": "note-file-contract"
+        }
+      ],
+      "coverageComplete": true
+    },
+    {
+      "attemptId": "b2-4d9c9569cdfca29125886c39-r0",
+      "repeat": 0,
+      "executionHash": "4d9c9569cdfca29125886c39a932ee6cad1be2d800ec34dbaddc6538e9d9df52",
+      "direct": false,
+      "state": "failed",
+      "acceptancePassed": false,
+      "verifiedSuccess": false,
+      "correctness": null,
+      "tddCompliance": null,
+      "totalWallTimeMs": 11915.076220999996,
+      "costMicrounits": 4790,
+      "knownCostMicrounits": 4790,
+      "modelCalls": 1,
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ]
+      ],
+      "models": [
+        {
+          "model": "deepseek-flash",
+          "status": "completed",
+          "costMicrounits": 4790,
+          "latencyMs": 10663.63798700001
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "analyze",
+          "category": "note-file-contract"
+        }
+      ],
+      "coverageComplete": true
+    },
+    {
+      "attemptId": "b2-ca5926f4459ee33eaa3444a7-r0",
+      "repeat": 0,
+      "executionHash": "ca5926f4459ee33eaa3444a724ed2178bf1aa27836da0a381105af8d573f9f93",
+      "direct": false,
+      "state": "succeeded",
+      "acceptancePassed": true,
+      "verifiedSuccess": true,
+      "correctness": "passed",
+      "tddCompliance": "passed",
+      "totalWallTimeMs": 25748.38852800001,
+      "costMicrounits": 9845,
+      "knownCostMicrounits": 9845,
+      "modelCalls": 3,
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "models": [
+        {
+          "model": "deepseek-flash",
+          "status": "completed",
+          "costMicrounits": 3432,
+          "latencyMs": 6429.843456000002
+        },
+        {
+          "model": "deepseek-flash",
+          "status": "completed",
+          "costMicrounits": 1551,
+          "latencyMs": 2367.393993999998
+        },
+        {
+          "model": "deepseek-flash",
+          "status": "completed",
+          "costMicrounits": 4862,
+          "latencyMs": 13673.591289999997
+        }
+      ],
+      "failures": [],
+      "coverageComplete": true
+    },
+    {
+      "attemptId": "b2-9c3c51173dacd4f2a8580f4d-r0",
+      "repeat": 0,
+      "executionHash": "9c3c51173dacd4f2a8580f4d446a67bfb9c2192dd61d88225ec38a0a6f5e62c3",
+      "direct": false,
+      "state": "failed",
+      "acceptancePassed": false,
+      "verifiedSuccess": false,
+      "correctness": null,
+      "tddCompliance": null,
+      "totalWallTimeMs": 97173.46984399999,
+      "costMicrounits": 26010,
+      "knownCostMicrounits": 26010,
+      "modelCalls": 2,
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "design",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ]
+      ],
+      "models": [
+        {
+          "model": "deepseek-v4-pro",
+          "status": "completed",
+          "costMicrounits": 18466,
+          "latencyMs": 87981.05775700002
+        },
+        {
+          "model": "deepseek-v4-pro",
+          "status": "completed",
+          "costMicrounits": 7544,
+          "latencyMs": 7745.454955000023
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "design",
+          "category": "architecture-ownership"
+        }
+      ],
+      "coverageComplete": true
+    },
+    {
+      "attemptId": "b2-6c90eb4ad95c35ed58354c52-r0",
+      "repeat": 0,
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "direct": false,
+      "state": "failed",
+      "acceptancePassed": false,
+      "verifiedSuccess": false,
+      "correctness": "failed",
+      "tddCompliance": "failed",
+      "totalWallTimeMs": 15658.896409000008,
+      "costMicrounits": 3232,
+      "knownCostMicrounits": 3232,
+      "modelCalls": 1,
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "models": [
+        {
+          "model": "deepseek-flash",
+          "status": "completed",
+          "costMicrounits": 3232,
+          "latencyMs": 13624.011832999997
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "implement",
+          "category": "independent-green-gate"
+        }
+      ],
+      "coverageComplete": true
+    },
+    {
+      "attemptId": "b2-e7f64e76b7600b42a151d4b9-r0",
+      "repeat": 0,
+      "executionHash": "e7f64e76b7600b42a151d4b9ca276d1305a9397cc9e21623b1fdd977b365240a",
+      "direct": false,
+      "state": "failed",
+      "acceptancePassed": false,
+      "verifiedSuccess": false,
+      "correctness": null,
+      "tddCompliance": null,
+      "totalWallTimeMs": 45392.414802000014,
+      "costMicrounits": 8333,
+      "knownCostMicrounits": 8333,
+      "modelCalls": 1,
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ]
+      ],
+      "models": [
+        {
+          "model": "deepseek-v4-pro",
+          "status": "completed",
+          "costMicrounits": 8333,
+          "latencyMs": 44184.70251600002
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "analyze",
+          "category": "invalid-json"
+        }
+      ],
+      "coverageComplete": true
+    },
+    {
+      "attemptId": "b2-435848a8a4e35df889b0614b-r0",
+      "repeat": 0,
+      "executionHash": "435848a8a4e35df889b0614bb62ebb8dcf324cff1817163fb6b0950d4adf94c6",
+      "direct": true,
+      "state": "inconclusive",
+      "acceptancePassed": true,
+      "verifiedSuccess": false,
+      "correctness": "passed",
+      "tddCompliance": "inconclusive",
+      "totalWallTimeMs": 8447.26933000004,
+      "costMicrounits": 3536,
+      "knownCostMicrounits": 3536,
+      "modelCalls": 1,
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ]
+      ],
+      "models": [
+        {
+          "model": "deepseek-flash",
+          "status": "completed",
+          "costMicrounits": 3536,
+          "latencyMs": 6511.5278049999615
+        }
+      ],
+      "failures": [],
+      "coverageComplete": true
+    },
+    {
+      "attemptId": "b2-492ae32e437c578fbffb084e-r0",
+      "repeat": 0,
+      "executionHash": "492ae32e437c578fbffb084ed0c202331011b586e7001cf9fa4fb534cb5e0bfb",
+      "direct": false,
+      "state": "failed",
+      "acceptancePassed": false,
+      "verifiedSuccess": false,
+      "correctness": null,
+      "tddCompliance": null,
+      "totalWallTimeMs": 143649.88662399998,
+      "costMicrounits": 43283,
+      "knownCostMicrounits": 43283,
+      "modelCalls": 4,
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "design",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ]
+      ],
+      "models": [
+        {
+          "model": "deepseek-v4-pro",
+          "status": "completed",
+          "costMicrounits": 16348,
+          "latencyMs": 89072.693118
+        },
+        {
+          "model": "deepseek-v4-pro",
+          "status": "completed",
+          "costMicrounits": 7258,
+          "latencyMs": 8969.843714000017
+        },
+        {
+          "model": "deepseek-flash",
+          "status": "completed",
+          "costMicrounits": 3910,
+          "latencyMs": 16420.96683500003
+        },
+        {
+          "model": "deepseek-v4-pro",
+          "status": "completed",
+          "costMicrounits": 15767,
+          "latencyMs": 43853.75980399997
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "write-tests",
+          "category": "note-file-contract"
+        }
+      ],
+      "coverageComplete": true
+    },
+    {
+      "attemptId": "b2-9c3c51173dacd4f2a8580f4d-r1",
+      "repeat": 1,
+      "executionHash": "9c3c51173dacd4f2a8580f4d446a67bfb9c2192dd61d88225ec38a0a6f5e62c3",
+      "direct": false,
+      "state": "failed",
+      "acceptancePassed": false,
+      "verifiedSuccess": false,
+      "correctness": null,
+      "tddCompliance": null,
+      "totalWallTimeMs": 109087.81958799995,
+      "costMicrounits": 35891,
+      "knownCostMicrounits": 35891,
+      "modelCalls": 6,
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "design",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ]
+      ],
+      "models": [
+        {
+          "model": "deepseek-v4-pro",
+          "status": "completed",
+          "costMicrounits": 15354,
+          "latencyMs": 75068.73506700003
+        },
+        {
+          "model": "deepseek-v4-pro",
+          "status": "completed",
+          "costMicrounits": 6927,
+          "latencyMs": 8466.843813000014
+        },
+        {
+          "model": "deepseek-flash",
+          "status": "completed",
+          "costMicrounits": 2045,
+          "latencyMs": 7815.139287999948
+        },
+        {
+          "model": "deepseek-v4-pro",
+          "status": "completed",
+          "costMicrounits": 4077,
+          "latencyMs": 10628.804505000007
+        },
+        {
+          "model": "deepseek-flash",
+          "status": "completed",
+          "costMicrounits": 2001,
+          "latencyMs": 7983.396920999978
+        },
+        {
+          "model": "deepseek-flash",
+          "status": "completed",
+          "costMicrounits": 5487,
+          "latencyMs": 12735.013443000033
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "write-tests",
+          "category": "note-file-contract"
+        }
+      ],
+      "coverageComplete": true
+    },
+    {
+      "attemptId": "b2-492ae32e437c578fbffb084e-r1",
+      "repeat": 1,
+      "executionHash": "492ae32e437c578fbffb084ed0c202331011b586e7001cf9fa4fb534cb5e0bfb",
+      "direct": false,
+      "state": "failed",
+      "acceptancePassed": false,
+      "verifiedSuccess": false,
+      "correctness": null,
+      "tddCompliance": null,
+      "totalWallTimeMs": 121182.376009,
+      "costMicrounits": null,
+      "knownCostMicrounits": 0,
+      "modelCalls": 1,
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "design",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ]
+      ],
+      "models": [
+        {
+          "model": "deepseek-v4-pro",
+          "status": "failed",
+          "costMicrounits": null,
+          "latencyMs": 120015.64022599999
+        }
+      ],
+      "failures": [
+        {
+          "nodeId": "analyze",
+          "category": "provider-timeout"
+        }
+      ],
+      "coverageComplete": false
+    }
+  ]
+}

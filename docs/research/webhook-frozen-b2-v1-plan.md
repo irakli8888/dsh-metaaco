@@ -139,3 +139,13 @@ direct and DAG shared ledger. [Evidence](data/webhook-frozen-b2-v1-preflight.jso
 Frozen previewHash и все preflight hashes проверены.
 Владелец отдельно разрешил cap $5 для real B2; запускать только
 этот проверенный source на Lenovo. Предыдущие бюджеты не переносятся.
+
+### Итог реальной попытки
+
+[B2 partial results](webhook-frozen-b2-v1-results.md): 11/27
+attempts, 27 calls, $0.177614 known cost, $1.352441 unresolved hold,
+stop on 120s timeout. Исходы всех девяти actions сохранены,
+незапущенные 16 attempts не считаются failed. Полное сравнение
+не завершено. Не продолжать B2 автоматически. Следующий
+бесплатный этап — independently specified Webhook-domain
+validation/test tasks и диагностика response contract.
