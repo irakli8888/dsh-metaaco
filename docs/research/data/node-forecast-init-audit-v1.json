@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "kind": "post-hoc-initialization-audit",
+  "paidCalls": 0,
+  "referenceCatalogHash": "bd43dee60fa7320a31e358cf5131f5f1b11a38d136a0b9818c873ba0e3b6af45",
+  "rows": [
+    {
+      "mode": "fixed",
+      "seed": 7,
+      "initialScore": 43200520,
+      "initialMakespanSeconds": 20,
+      "finalScore": 43200520,
+      "exactScore": 43200520,
+      "improvedBeyondInitialization": false
+    },
+    {
+      "mode": "fixed",
+      "seed": 11,
+      "initialScore": 43200520,
+      "initialMakespanSeconds": 20,
+      "finalScore": 43200520,
+      "exactScore": 43200520,
+      "improvedBeyondInitialization": false
+    },
+    {
+      "mode": "fixed",
+      "seed": 19,
+      "initialScore": 43200520,
+      "initialMakespanSeconds": 20,
+      "finalScore": 43200520,
+      "exactScore": 43200520,
+      "improvedBeyondInitialization": false
+    },
+    {
+      "mode": "fixed",
+      "seed": 23,
+      "initialScore": 43200520,
+      "initialMakespanSeconds": 20,
+      "finalScore": 43200520,
+      "exactScore": 43200520,
+      "improvedBeyondInitialization": false
+    },
+    {
+      "mode": "fixed",
+      "seed": 31,
+      "initialScore": 43200520,
+      "initialMakespanSeconds": 20,
+      "finalScore": 43200520,
+      "exactScore": 43200520,
+      "improvedBeyondInitialization": false
+    },
+    {
+      "mode": "frozen",
+      "seed": 7,
+      "initialScore": 43200513,
+      "initialMakespanSeconds": 13,
+      "finalScore": 43200513,
+      "exactScore": 43200513,
+      "improvedBeyondInitialization": false
+    },
+    {
+      "mode": "frozen",
+      "seed": 11,
+      "initialScore": 43200513,
+      "initialMakespanSeconds": 13,
+      "finalScore": 43200513,
+      "exactScore": 43200513,
+      "improvedBeyondInitialization": false
+    },
+    {
+      "mode": "frozen",
+      "seed": 19,
+      "initialScore": 43200513,
+      "initialMakespanSeconds": 13,
+      "finalScore": 43200513,
+      "exactScore": 43200513,
+      "improvedBeyondInitialization": false
+    },
+    {
+      "mode": "frozen",
+      "seed": 23,
+      "initialScore": 43200513,
+      "initialMakespanSeconds": 13,
+      "finalScore": 43200513,
+      "exactScore": 43200513,
+      "improvedBeyondInitialization": false
+    },
+    {
+      "mode": "frozen",
+      "seed": 31,
+      "initialScore": 43200513,
+      "initialMakespanSeconds": 13,
+      "finalScore": 43200513,
+      "exactScore": 43200513,
+      "improvedBeyondInitialization": false
+    }
+  ],
+  "artifactHash": "dc9ac8f39ab903cf79636e476005d1b61df53ee4a129f1f9d8281fe6182c1778"
+}

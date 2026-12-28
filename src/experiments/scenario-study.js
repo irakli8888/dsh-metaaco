@@ -17,6 +17,7 @@ import {createDeepSeekAdapter} from '../adapters/harness/deepseek.js'
 import {responseContractFor} from './scenario-response.js'
 import {calculateCost} from '../metrics/pricing.js'
 import {skillDescriptor,createScenarioRuntime} from './scenario-runtime.js'
+import {applyNodeForecastPolicy} from './node-forecast-policy.js'
 
 export const SCENARIO_METHODS=['direct-flash','direct-pro','fixed','components','metaaco']
 export const SCENARIO_LIMITS={maxTokens:8192,totalOutputTokens:32768,maxInputBytes:262144,requestTimeoutMs:120000}
@@ -50,8 +51,8 @@ export function prepareScenarioJob(scenario,{method='metaaco',seed=7}={}) {
 }
 
 // Pin the exact per-node forecast inputs before dispatch, including skipped
-// availability filtering. These are the existing priors, not measured costs.
-function pinNodeForecasts(job, plan, skills, selection) {
+// availability filtering. All fields here are forecasts, pinned before execution.
+function pinNodeForecasts(job, plan, skills, selection, applied = null) {
   const nodes = plan.tasks.map(task => {
     const matching = skills[task.id]?.filter(route => route.model.provider === task.model.provider
       && route.model.model === task.model.model && route.prompt === task.prompt) ?? []
@@ -60,6 +61,7 @@ function pinNodeForecasts(job, plan, skills, selection) {
     let descriptor = null
     try { descriptor = JSON.parse(task.prompt) } catch { /* Older custom prompts may have no descriptor. */ }
     const prior = job.forecasts?.[task.model.model]
+    const forecast = applied && choice ? applied.forecasts[task.id][Number(choice.split('/').at(-1))] : null
     return {
       nodeId: task.id, role: typeof descriptor?.skill === 'string' ? descriptor.skill : task.id,
       promptContract: typeof descriptor?.kind === 'string' ? descriptor.kind : null,
@@ -71,25 +73,31 @@ function pinNodeForecasts(job, plan, skills, selection) {
       durationSeconds: route?.seconds ?? null, costMicrounits: route?.costMicrounits ?? null,
       tokenPrior: prior ? { inputTokens: prior.inputTokens ?? null, outputTokens: prior.outputTokens ?? null } : null,
       reason: route ? null : 'no-unique-catalog-forecast',
+      ...(forecast ? { fixedDurationSeconds: forecast.fixedDurationSeconds, fixedCostMicrounits: forecast.fixedCostMicrounits,
+        calibrationCount: forecast.calibrationCount, adaptiveObservationCount: forecast.adaptiveObservationCount,
+        priorSources: forecast.priorSources, forecastReason: forecast.forecastReason } : {}),
     }
   })
   const analysis = analyzeTask(job.scenario.request)
-  return { schemaVersion: 1, scenarioJobVersion: job.schemaVersion, source: job.forecastSource ?? null,
+  return { schemaVersion: 1, scenarioJobVersion: job.schemaVersion, source: applied ? 'adaptive-node-forecasts-v1' : job.forecastSource ?? null,
     taskContext: { classification: analysis.classification, stack: analysis.stack, descriptionBytes: Buffer.byteLength(job.scenario.request.description),
       sourceBytes: Object.values(job.scenario.baseSnapshot.files).reduce((n, content) => n + Buffer.byteLength(content), 0) },
     nodes }
 }
 
-export async function planScenarioJob(job,{signal,training=null}={}) {
+export async function planScenarioJob(job,{signal,training=null,nodeForecastPolicy=null}={}) {
+  if(nodeForecastPolicy)nodeForecastPolicy=structuredClone(nodeForecastPolicy)
   const unavailableModels=job.schemaVersion>=2&&job.policy.maxCostMicrounits!==null
     ? models.filter(model=>job.prices[model].upperBoundMicrounits>job.policy.maxCostMicrounits):[]
-  const skills=Object.fromEntries(Object.entries(job.skills).map(([skill,routes])=>[skill,
+  let skills=Object.fromEntries(Object.entries(job.skills).map(([skill,routes])=>[skill,
     routes.filter(route=>!unavailableModels.includes(route.model.model))]))
   const catalogFilter={reason:'Per-call reservation exceeds attempt budget; not a quality prediction',unavailableModels}
   if((job.method==='direct-pro'&&unavailableModels.includes(models[1]))||(job.method==='direct-flash'&&unavailableModels.includes(models[0]))||
     (!job.method.startsWith('direct-')&&Object.values(skills).some(routes=>!routes.length))){
     throw Error('No dispatchable model: per-call reservation exceeds attempt budget')
   }
+  const applied=nodeForecastPolicy?await applyNodeForecastPolicy(job,skills,nodeForecastPolicy):null
+  if(applied)skills=applied.skills
   if(job.method==='metaaco') {
     const dir=await mkdtemp(join(tmpdir(),'scenario-plan-'))
     try{
@@ -102,7 +110,8 @@ export async function planScenarioJob(job,{signal,training=null}={}) {
       const selection=JSON.parse(stdout)
       const byId=new Map(selection.problem.plan.tasks.map(task=>[task.id,task]))
       const plan=validateDag({...selection.problem.plan,tasks:selection.dispatchOrder.map(id=>byId.get(id))})
-      return {plan,selection,catalogFilter,nodeForecasts:pinNodeForecasts(job,plan,skills,selection)}
+      return {plan,selection,catalogFilter,nodeForecasts:pinNodeForecasts(job,plan,skills,selection,applied),
+        ...(applied?{nodeForecastPolicy,forecastCatalog:applied.catalog}:{})}
     }finally{await rm(dir,{recursive:true,force:true})}
   }
   const tasks=[]
@@ -119,16 +128,17 @@ export async function planScenarioJob(job,{signal,training=null}={}) {
   return {plan,selection:null,catalogFilter,nodeForecasts:pinNodeForecasts(job,plan,skills,null)}
 }
 
-export async function runScenarioJob({job,out,evaluationDockerImage,createRuntime,key,fetchImpl,allowLlm=false,signal}) {
+export async function runScenarioJob({job,out,evaluationDockerImage,createRuntime,key,fetchImpl,allowLlm=false,signal,nodeForecastPolicy=null}) {
   if(allowLlm!==true)throw Error('Explicit allowLlm: true required')
   signal?.throwIfAborted()
+  if(nodeForecastPolicy&&nodeForecastPolicy.mode!=='frozen')throw Error('Single scenario job requires frozen node forecasts')
   const {mkdir}=await import('node:fs/promises')
   await mkdir(out,{mode:0o700})
   await writeFile(join(out,'job.json'),JSON.stringify(job,null,2),{flag:'wx',mode:0o600})
   const start=performance.now()
   let planned,bank,selectionWallTimeMs=null,runtimeInvoked=false
   try{
-    try{planned=await planScenarioJob(job,{signal})}catch(error){
+    try{planned=await planScenarioJob(job,{signal,nodeForecastPolicy})}catch(error){
       await writeFile(join(out,'planning-error.json'),JSON.stringify({schemaVersion:1,state:signal?.aborted?'cancelled':'failed',message:error.message},null,2),{mode:0o600})
       throw error
     }
@@ -144,8 +154,8 @@ export async function runScenarioJob({job,out,evaluationDockerImage,createRuntim
     }
     const direct=job.method.startsWith('direct-')
     const plan=planned.plan
-    const cost=plan.tasks.reduce((sum,t)=>sum+(job.forecasts?.[t.model.model]?.costMicrounits??job.prices[t.model.model].upperBoundMicrounits),0)
-    const route={id:'scenario-'+job.method,plan,wallTimeMs:plan.tasks.length*10000,costMicrounits:cost}
+    const cost=planned.nodeForecastPolicy?planned.selection.estimatedCostMicrounits:plan.tasks.reduce((sum,t)=>sum+(job.forecasts?.[t.model.model]?.costMicrounits??job.prices[t.model.model].upperBoundMicrounits),0)
+    const route={id:'scenario-'+job.method,plan,wallTimeMs:planned.nodeForecastPolicy?planned.selection.makespanSeconds*1000:plan.tasks.length*10000,costMicrounits:cost}
     let result
     if(direct) result=await runDirectAttempt({bank,attemptId,task:job.scenario,route,policy:job.policy,createRuntime:runtime,
       evaluationDockerImage,allowLlm:true,signal,selection:{manifest:'scenario-v2',selectionWallTimeMs,nodeForecasts:planned.nodeForecasts}})
@@ -153,12 +163,12 @@ export async function runScenarioJob({job,out,evaluationDockerImage,createRuntim
       const strategy=bank.register({schemaVersion:1,strategyId:route.id,version:1,provenance:{source:'scenario-v1'},
         workflow:{name:route.id,description:'Task-aware workflow',stages:[{title:'Code',agents:[{id:'coder',prompt:'Implement'}]}]}})
       const candidate={schemaVersion:1,strategy,route:{models:job.policy.allowedModels,tools:[],maxConcurrency:2,tdd:true},taskTypes:[],
-        estimates:{wallTimeMs:route.wallTimeMs,costMicrounits:cost,quality:null,currency:'USD',source:job.forecastSource}}
+        estimates:{wallTimeMs:route.wallTimeMs,costMicrounits:cost,quality:null,currency:'USD',source:planned.nodeForecasts.source}}
       const feedback=advanceFeedback(bank,{manifest:{schemaVersion:1,experimentId:route.id,mode:'frozen',splits:{train:[],validation:[],test:[job.scenario.request.taskId]}},
         policy:job.policy,cutoff:'2000-01-01T00:00:00.000Z'})
       result=await runAdaptiveAttempt({...job.scenario,bank,attemptId,feedback,candidates:[candidate],
         bindings:[{schemaVersion:1,armId:armId(candidate),plan,greenTaskId:plan.tasks.find(t=>t.id==='refactor').dependsOn[0],refactorTaskId:'refactor'}],
-        templateSelection:{...(planned.selection??{schemaVersion:1,method:job.method}),nodeForecasts:planned.nodeForecasts},componentTaskIds:plan.tasks.filter(t=>t.id.startsWith('implement-')).map(t=>t.id),
+        templateSelection:{...(planned.selection??{schemaVersion:1,method:job.method}),nodeForecasts:planned.nodeForecasts,...(planned.nodeForecastPolicy?{nodeForecastPolicy:planned.nodeForecastPolicy,forecastCatalog:planned.forecastCatalog}:{})},componentTaskIds:plan.tasks.filter(t=>t.id.startsWith('implement-')).map(t=>t.id),
         guardedCallsOnly:true,createRuntime:runtime,evaluationDockerImage,allowLlm:true,signal})
     }
     const report={schemaVersion:2,method:job.method,state:result.attempt.state,selectionWallTimeMs,attempt:result.attempt,accounting:scenarioAccounting(bank,runtimeInvoked),

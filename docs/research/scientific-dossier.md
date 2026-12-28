@@ -797,3 +797,26 @@ review/Flash имеет фиксированный fallback. $0 новых API �
 Повтор построения дал идентичный файл, существующий predictor прочёл
 snapshot. H1a/H2 и online runtime integration предстоят; исходный v1
 calibration audit сохраняется partial, legacy source явно обозначен.
+
+
+### 2026-12-28 — opt-in runtime adaptive-node-forecasts-v1
+
+[Контракт/проверка](adaptive-node-forecasts-runtime-v1.md), база `7ceab40`.
+Начальный candidate из 52 измерений подключён к фактическому decoder:
+time/cost priors всех вариантов + adaptive sealed same-seed observations,
+fixed fallback, unchanged quality/time objective и hard reservation;
+decision/policy/history hashes до dispatch. Synthetic Harness показал
+обновление на success/failed GREEN, блокировку утечки seed, same-seed
+cross-task transfer, frozen run; в контролируемом fixture slow Flash
+Implement изменил выбор на Pro с одинаковым solver input, кроме истории.
+На трёх train задачах frozen preview 13 vs 20 секунд для того же маршрута,
+то есть прогнозное изменение, не измерение API.
+
+Offline [сравнение поиска](data/node-forecast-search-v1.json): 2,268 routes,
+32,076 route/priority evaluations, exact score достигнут MetaACO 5/5
+fixed и 5/5 frozen при 100 local evaluations, random 1/5 и 0/5.
+[Post-hoc init audit](data/node-forecast-init-audit-v1.json) выявил, что
+exact score уже достигался initial structural candidate в 10/10 случаях.
+Эти данные не доказывают отдельный вклад ACO сверх structural heuristic.
+Нет новых paid calls. H1a/H2 требуют отдельного исследования A/B;
+раздел 5 чек-листа закрыт с указанием границ offline проверки.

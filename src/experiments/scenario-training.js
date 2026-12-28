@@ -9,6 +9,7 @@ import {prepareScenarioJob,planScenarioJob} from './scenario-study.js'
 import {createScenarioRuntime} from './scenario-runtime.js'
 import {routeIdentity} from './skill-search.js'
 import {NODE_CALIBRATION_ID,calibrationIntervention,calibrationCompatibility,buildCalibrationArtifact} from './node-calibration.js'
+import {ADAPTIVE_NODE_FORECAST_ID,createNodeForecastPolicy} from './node-forecast-policy.js'
 
 export function buildTrainingEvidence(records,decisions,taskId){
  const stats=new Map(),observedAttemptIds=[]
@@ -34,12 +35,14 @@ export function trainingIntervention(round,seed,seeds){
 
 /** One shared transactional series ledger; seed-specific train IDs isolate feedback. */
 export async function runScenarioTraining({tasks,seeds=[7,11],rounds=4,out,budgetMicrounits,evaluationDockerImage,
- key,fetchImpl,allowLlm=false,signal,provenance={},createRuntime,protocol='multitask-training-v1'}){
+ key,fetchImpl,allowLlm=false,signal,provenance={},createRuntime,protocol='multitask-training-v1',nodePriorArtifact=null}){
  if(allowLlm!==true)throw Error('Explicit allowLlm: true required')
  signal?.throwIfAborted()
- const calibration=protocol===NODE_CALIBRATION_ID
- if(protocol!=='multitask-training-v1'&&!calibration)throw Error('Unknown training protocol')
+ const calibration=protocol===NODE_CALIBRATION_ID,adaptiveForecast=protocol===ADAPTIVE_NODE_FORECAST_ID
+ if(protocol!=='multitask-training-v1'&&!calibration&&!adaptiveForecast)throw Error('Unknown training protocol')
  if(calibration&&(rounds!==2||JSON.stringify(seeds)!=='[7,11]'))throw Error('Calibration requires two fixed model strata and two layouts')
+ if(adaptiveForecast)createNodeForecastPolicy(nodePriorArtifact)
+ else if(nodePriorArtifact!==null)throw Error('Node prior requires adaptive forecast protocol')
  const compatibility=calibration?await calibrationCompatibility():null
  if(!isAbsolute(out)||!Number.isSafeInteger(budgetMicrounits)||budgetMicrounits<=0||!Number.isInteger(rounds)||rounds<1||rounds>4||
    !Array.isArray(seeds)||!seeds.length||seeds.length>2||new Set(seeds).size!==seeds.length||!tasks.length||tasks.some(t=>t.split!=='train')||new Set(tasks.map(t=>t.request.taskId)).size!==tasks.length)throw Error('Invalid training series')
@@ -50,8 +53,9 @@ export async function runScenarioTraining({tasks,seeds=[7,11],rounds=4,out,budge
  await mkdir(out,{mode:0o700});await mkdir(join(out,'decisions'),{mode:0o700})
  const config={schemaVersion:1,id:protocol,tasks,seeds,rounds,budgetMicrounits,reserveFloor,evaluationDockerImage:evaluationDockerImage??null,provenance,
   ...(calibration?{compatibility}:{}),
-  learning:calibration?'Fixed calibration strata; no learned outcome enters selection':'Task-scoped Beta(1,1) route quality; round 0/1 stratified layout/model interventions, round 2/3 unrestricted MetaACO with observed warm seed',
-  splits:{train:tasks.map(t=>t.request.taskId),validation:[],test:[]},scope:calibration?'Calibration train only; independent tasks held out for later evaluation.':'Training only. Pilots excluded; no cross-task transfer or held-out evaluation.'}
+  ...(adaptiveForecast?{nodePriorArtifact}:{}),
+  learning:calibration?'Fixed calibration strata; no learned outcome enters selection':adaptiveForecast?'Frozen initial node priors plus prior same-seed train node measurements; task-scoped Beta quality':'Task-scoped Beta(1,1) route quality; round 0/1 stratified layout/model interventions, round 2/3 unrestricted MetaACO with observed warm seed',
+  splits:{train:tasks.map(t=>t.request.taskId),validation:[],test:[]},scope:calibration?'Calibration train only; independent tasks held out for later evaluation.':adaptiveForecast?'Adaptive node forecasts in train only; no held-out outcomes.':'Training only. Pilots excluded; no cross-task transfer or held-out evaluation.'}
  await writeFile(join(out,'manifest.json'),JSON.stringify({...config,configHash:hash(config),startedAt:new Date().toISOString()},null,2),{flag:'wx',mode:0o600})
  const bank=new StrategyBank({dataDir:join(out,'bank')}),journal=await open(join(out,'journal.jsonl'),'wx',0o600)
  const log=async row=>{await journal.writeFile(JSON.stringify(row)+'\n');await journal.sync()}
@@ -84,17 +88,19 @@ export async function runScenarioTraining({tasks,seeds=[7,11],rounds=4,out,budge
     const selectionEvidence=calibration?{observedAttemptIds:evidence.observedAttemptIds,qualityEvidence:[],warmStartChoices:[]}:evidence
     const job=prepareScenarioJob(task,{method:'metaaco',seed:seededIndex(seed,`${task.request.taskId}/${round}`,0xffffffff)})
     job.policy=cell.policy
+    const nodeForecastPolicy=adaptiveForecast?createNodeForecastPolicy(nodePriorArtifact,{mode:'adaptive',bank,feedback:cell.feedback,decisions,seed}):null
     await log({type:'start',attemptId,taskId:task.request.taskId,seed,round,history:cell.feedback,observedAttemptIds:evidence.observedAttemptIds,intervention})
-    const start=performance.now(),planned=await planScenarioJob(job,{signal,training:{...selectionEvidence,...intervention,exploreTraining:!calibration&&round<2}})
+    const start=performance.now(),planned=await planScenarioJob(job,{signal,nodeForecastPolicy,training:{...selectionEvidence,...intervention,exploreTraining:!calibration&&round<2}})
     const plan=planned.plan,route=JSON.parse(routeIdentity(plan)),routeId='learn-'+hash(route).slice(0,24)
-    const cost=plan.tasks.reduce((n,t)=>n+job.forecasts[t.model.model].costMicrounits,0)
+    const cost=adaptiveForecast?planned.selection.estimatedCostMicrounits:plan.tasks.reduce((n,t)=>n+job.forecasts[t.model.model].costMicrounits,0)
     const decision={attemptId,taskId:request.taskId,logicalTaskId:task.request.taskId,seed,round,history:cell.feedback,...selectionEvidence,intervention,
-      ...(calibration?{protocol}:{}),
+      ...((calibration||adaptiveForecast)?{protocol}:{}),
       route,choices:planned.selection.choices,costMicrounits:cost,planned,selectionWallTimeMs:performance.now()-start}
+    if(adaptiveForecast)decision.decisionHash=hash(decision)
     await writeFile(join(out,'decisions',attemptId+'.json'),JSON.stringify(decision,null,2),{flag:'wx',mode:0o600});decisions.set(attemptId,decision)
     const strategy=bank.register({schemaVersion:1,strategyId:routeId,version:1,provenance:{source:protocol},workflow:{name:routeId,description:'Learned skill graph',stages:[{title:'Code',agents:[{id:'coder',prompt:'Implement'}]}]}})
     const candidate={schemaVersion:1,strategy,route:{models:[...new Set(plan.tasks.map(t=>`${t.model.provider}/${t.model.model}`))],tools:[],maxConcurrency:2,tdd:true},taskTypes:[],
-      estimates:{wallTimeMs:plan.tasks.length*10000,costMicrounits:cost,quality:null,currency:'USD',source:job.forecastSource}}
+      estimates:{wallTimeMs:adaptiveForecast?planned.selection.makespanSeconds*1000:plan.tasks.length*10000,costMicrounits:cost,quality:null,currency:'USD',source:adaptiveForecast?planned.nodeForecasts.source:job.forecastSource}}
     const result=await runAdaptiveAttempt({bank,attemptId,request,baseSnapshot:task.baseSnapshot,feedback:cell.feedback,candidates:[candidate],
       bindings:[{schemaVersion:1,armId:armId(candidate),plan,greenTaskId:plan.tasks.find(t=>t.id==='refactor').dependsOn[0],refactorTaskId:'refactor'}],
       templateSelection:{schemaVersion:1,trainingDecision:decision},componentTaskIds:plan.tasks.filter(t=>t.id.startsWith('implement-')).map(t=>t.id),
@@ -103,11 +109,12 @@ export async function runScenarioTraining({tasks,seeds=[7,11],rounds=4,out,budge
     const a=result.attempt
     rows.push({attemptId,taskId:task.request.taskId,seed,round,routeId,state:a.state,correctness:a.evaluation?.correctness??null,tddCompliance:a.evaluation?.tddCompliance??null,
       historyCount:evidence.observedAttemptIds.length,evidenceCount:selectionEvidence.qualityEvidence.reduce((n,r)=>n+r.attempts,0),memorySeeds:planned.selection.initialization?.memorySeeds??0,
+      ...(adaptiveForecast?{nodeForecastPolicyHash:nodeForecastPolicy.policyHash,adaptiveObservations:nodeForecastPolicy.history.observations.length,forecastMakespanSeconds:planned.selection.makespanSeconds,forecastCostMicrounits:cost}:{}),
       intervention,feedbackBefore:cell.feedback,feedbackAfter:result.feedback,modelCalls:a.outcome?.measured?.observedCallCount??0,costs:a.outcome?.calculated?.costs??[],totalWallTimeMs:performance.now()-start})
     await log({type:'result',row:rows.at(-1)});cell.feedback=result.feedback;await checkpoint()
     if(result.feedbackError)throw Error('Feedback update failed: '+result.feedbackError)
     const events=JSON.stringify(bank.getEvents(attemptId).filter(e=>e.kind==='orchestration-error-v1'||e.kind==='dag-finish-v1'))
-    if(/DeepSeek HTTP (401|402|403|429)|Baseline regression gate|Expected RED gate|spawn.*ENOENT|Cannot connect to the Docker daemon/.test(events)||!a.outcome?.measured?.coverageComplete||(calibration&&!a.outcome?.dagNodes?.coverageComplete))throw Error('Infrastructure/accounting failure; series stopped')
+    if(/DeepSeek HTTP (401|402|403|429)|Baseline regression gate|Expected RED gate|spawn.*ENOENT|Cannot connect to the Docker daemon/.test(events)||!a.outcome?.measured?.coverageComplete||((calibration||adaptiveForecast)&&!a.outcome?.dagNodes?.coverageComplete))throw Error('Infrastructure/accounting failure; series stopped')
    }
   }
   await writeFile(join(out,'frozen-training-refs.json'),JSON.stringify(Object.fromEntries([...cells].map(([seed,c])=>[seed,{feedback:c.feedback,manifest:c.manifest}])),null,2),{flag:'wx',mode:0o600})
@@ -120,6 +127,10 @@ export async function runScenarioTraining({tasks,seeds=[7,11],rounds=4,out,budge
     feedbackRefs:Object.fromEntries([...cells].map(([seed,cell])=>[seed,cell.feedback])),provenance,
     budget:bank.getBudget(seriesBudget.budgetId)})
    await writeFile(join(out,'node-calibration.json'),JSON.stringify(artifact,null,2),{flag:'wx',mode:0o600})
+  }
+  if(adaptiveForecast){
+   const policies=Object.fromEntries([...cells].map(([seed,cell])=>[seed,createNodeForecastPolicy(nodePriorArtifact,{mode:'adaptive',bank,feedback:cell.feedback,decisions,seed})]))
+   await writeFile(join(out,'node-forecast-history-final.json'),JSON.stringify(policies,null,2),{flag:'wx',mode:0o600})
   }
   await checkpoint();await log({type:'completed',count:rows.length,reason})
   return {rows,budget:bank.getBudget(seriesBudget.budgetId),stopReason:reason}

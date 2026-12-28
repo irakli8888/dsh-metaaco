@@ -89,6 +89,44 @@ export function predictNodeForecast(snapshot, fixed, compatibility, observations
   }
 }
 
+/** One attempt's measured time and relative cost, using the pinned fixed baseline. */
+export function extractNodeCalibrationObservations(attempt, d) {
+  const observations = [], exclusions = []
+  const forecast = d.planned.nodeForecasts
+  const outcome = attempt.outcome
+  for (const planned of forecast.nodes) {
+    const omit = reason => exclusions.push({ attemptId: attempt.attemptId, nodeId: planned.nodeId, reason })
+    const node = outcome?.dagNodes?.nodes.find(row => row.nodeId === planned.nodeId)
+    if (!node || !['completed', 'failed'].includes(node.state) || !(node.wallTimeMs > 0) || !node.callIds.length) {
+      omit(node?.state ?? 'no-node-measurement'); continue
+    }
+    const calls = node.callIds.map(id => outcome.calls.find(call => call.callId === id))
+    if (node.promptDescriptorSha256 !== planned.promptDescriptorSha256 || canonicalJson(node.model) !== canonicalJson(planned.model)
+      || calls.some(call => !call || call.status !== 'completed' || call.dagNode?.attemptId !== attempt.attemptId
+        || call.dagNode.nodeId !== node.nodeId || call.dagNode.executionId !== outcome.dagNodes.executionId
+        || call.provider !== planned.model.provider || call.model !== planned.model.model
+        || call.modelRevision !== planned.modelRevision || !call.pricing)) {
+      omit('incompatible-or-incomplete-call'); continue
+    }
+    const prices = new Set(calls.map(call => hash(call.pricing)))
+    if (prices.size !== 1 || !prices.has(planned.tariffHash) || !planned.promptContract) { omit('incompatible-pricing-or-prompt'); continue }
+    const fullCost = outcome.dagNodes.coverageComplete && outcome.measured.coverageComplete
+      && node.costs.length === 1 && node.costs[0].currency === 'USD' ? node.costs[0].microunits : null
+    const fixedCost = planned.fixedCostMicrounits ?? planned.costMicrounits
+    const costRatio = fullCost !== null && fixedCost > 0 ? fullCost / fixedCost : null
+    observations.push({
+      attemptId: attempt.attemptId, taskId: d.logicalTaskId, nodeId: node.nodeId, state: node.state,
+      role: planned.role, provider: planned.model.provider, model: planned.model.model, modelRevision: planned.modelRevision,
+      promptContract: planned.promptContract, tariffHash: [...prices][0],
+      timeMs: node.wallTimeMs, costRatio, costMicrounits: fullCost,
+      plannedCostMicrounits: fixedCost, requestBytes: calls.map(call => call.dagNode.requestBytes),
+      taskContext: forecast.taskContext, parentCount: node.dependsOn.length,
+    })
+    if (costRatio === null) omit('no-complete-node-cost')
+  }
+  return { observations, exclusions }
+}
+
 /** Extract the new durable node accounting; missing evidence is never guessed. */
 export function buildCalibrationArtifact({ attempts, decisions, taskIds, cutoff, compatibility, expectedAttempts,
   feedbackRefs, provenance, budget }) {
@@ -103,38 +141,10 @@ export function buildCalibrationArtifact({ attempts, decisions, taskIds, cutoff,
       throw new Error('Calibration attempt is outside the sealed train set')
     }
     attemptIds.push(attempt.attemptId)
-    const forecast = d.planned.nodeForecasts
-    if (forecast.scenarioJobVersion !== compatibility.scenarioJobVersion) throw new Error('Incompatible scenario version')
-    const outcome = attempt.outcome
-    for (const planned of forecast.nodes) {
-      const omit = reason => exclusions.push({ attemptId: attempt.attemptId, nodeId: planned.nodeId, reason })
-      const node = outcome?.dagNodes?.nodes.find(row => row.nodeId === planned.nodeId)
-      if (!node || !['completed', 'failed'].includes(node.state) || !(node.wallTimeMs > 0) || !node.callIds.length) {
-        omit(node?.state ?? 'no-node-measurement'); continue
-      }
-      const calls = node.callIds.map(id => outcome.calls.find(call => call.callId === id))
-      if (node.promptDescriptorSha256 !== planned.promptDescriptorSha256 || canonicalJson(node.model) !== canonicalJson(planned.model)
-        || calls.some(call => !call || call.status !== 'completed' || call.dagNode?.attemptId !== attempt.attemptId
-          || call.dagNode.nodeId !== node.nodeId || call.dagNode.executionId !== outcome.dagNodes.executionId
-          || call.provider !== planned.model.provider || call.model !== planned.model.model
-          || call.modelRevision !== planned.modelRevision || !call.pricing)) {
-        omit('incompatible-or-incomplete-call'); continue
-      }
-      const prices = new Set(calls.map(call => hash(call.pricing)))
-      if (prices.size !== 1 || !prices.has(planned.tariffHash) || !planned.promptContract) { omit('incompatible-pricing-or-prompt'); continue }
-      const fullCost = outcome.dagNodes.coverageComplete && outcome.measured.coverageComplete
-        && node.costs.length === 1 && node.costs[0].currency === 'USD' ? node.costs[0].microunits : null
-      const costRatio = fullCost !== null && planned.costMicrounits > 0 ? fullCost / planned.costMicrounits : null
-      observations.push({
-        attemptId: attempt.attemptId, taskId: d.logicalTaskId, nodeId: node.nodeId, state: node.state,
-        role: planned.role, provider: planned.model.provider, model: planned.model.model, modelRevision: planned.modelRevision,
-        promptContract: planned.promptContract, tariffHash: [...prices][0],
-        timeMs: node.wallTimeMs, costRatio, costMicrounits: fullCost,
-        plannedCostMicrounits: planned.costMicrounits, requestBytes: calls.map(call => call.dagNode.requestBytes),
-        taskContext: forecast.taskContext, parentCount: node.dependsOn.length,
-      })
-      if (costRatio === null) omit('no-complete-node-cost')
-    }
+    if (d.planned.nodeForecasts.scenarioJobVersion !== compatibility.scenarioJobVersion) throw new Error('Incompatible scenario version')
+    const measured = extractNodeCalibrationObservations(attempt, d)
+    observations.push(...measured.observations)
+    exclusions.push(...measured.exclusions)
   }
   const calibration = summarizeNodeCalibration(observations, compatibility)
   const coverage = roles.flatMap(role => models.map(model => {
