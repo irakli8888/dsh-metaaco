@@ -20,6 +20,7 @@ import {skillDescriptor,createScenarioRuntime} from './scenario-runtime.js'
 import {applyNodeForecastPolicy} from './node-forecast-policy.js'
 
 export const SCENARIO_METHODS=['direct-flash','direct-pro','fixed','components','metaaco']
+export const STRUCTURAL_INIT_ONLY = 'structural-init-only-v1'
 export const SCENARIO_LIMITS={maxTokens:8192,totalOutputTokens:32768,maxInputBytes:262144,requestTimeoutMs:120000}
 const models=['deepseek-flash','deepseek-v4-pro']
 
@@ -85,7 +86,13 @@ function pinNodeForecasts(job, plan, skills, selection, applied = null) {
     nodes }
 }
 
-export async function planScenarioJob(job,{signal,training=null,nodeForecastPolicy=null}={}) {
+export async function planScenarioJob(job,{signal,training=null,nodeForecastPolicy=null,searchMode=null}={}) {
+  if(searchMode!==null){
+    if(searchMode!==STRUCTURAL_INIT_ONLY)throw Error('Unknown scenario search mode')
+    if(job.method!=='metaaco'||job.schemaVersion<2||training?.exploreTraining||training?.warmStartChoices?.length){
+      throw Error('Structural-only control requires a MetaACO job without exploration or memory seeds')
+    }
+  }
   if(nodeForecastPolicy)nodeForecastPolicy=structuredClone(nodeForecastPolicy)
   const unavailableModels=job.schemaVersion>=2&&job.policy.maxCostMicrounits!==null
     ? models.filter(model=>job.prices[model].upperBoundMicrounits>job.policy.maxCostMicrounits):[]
@@ -105,7 +112,8 @@ export async function planScenarioJob(job,{signal,training=null,nodeForecastPoli
       await writeFile(path,JSON.stringify({skills,resources:job.resources,budgetMicrounits:job.policy.maxCostMicrounits,
         qualityEvidence:training?.qualityEvidence??[],requiredSkills:training?.requiredSkills??[],componentDesignRequired:true,ensureFeasibleStart:job.schemaVersion>=2,
         requiredLayout:training?.requiredLayout??null,requiredRoutes:training?.requiredRoutes??null,
-        warmStartChoices:training?.warmStartChoices??[],exploreTraining:training?.exploreTraining===true}),{mode:0o600})
+        warmStartChoices:training?.warmStartChoices??[],exploreTraining:training?.exploreTraining===true,
+        ...(searchMode?{searchMode}:{})}),{mode:0o600})
       const {stdout}=await promisify(execFile)('python3',['-B',fileURLToPath(new URL('../../python/skill_decisions.py',import.meta.url)),path,'--seed',String(job.seed)],{signal,timeout:30000,maxBuffer:4*1024*1024})
       const selection=JSON.parse(stdout)
       const byId=new Map(selection.problem.plan.tasks.map(task=>[task.id,task]))
@@ -128,7 +136,7 @@ export async function planScenarioJob(job,{signal,training=null,nodeForecastPoli
   return {plan,selection:null,catalogFilter,nodeForecasts:pinNodeForecasts(job,plan,skills,null)}
 }
 
-export async function runScenarioJob({job,out,evaluationDockerImage,createRuntime,key,fetchImpl,allowLlm=false,signal,nodeForecastPolicy=null}) {
+export async function runScenarioJob({job,out,evaluationDockerImage,createRuntime,key,fetchImpl,allowLlm=false,signal,nodeForecastPolicy=null,searchMode=null}) {
   if(allowLlm!==true)throw Error('Explicit allowLlm: true required')
   signal?.throwIfAborted()
   if(nodeForecastPolicy&&nodeForecastPolicy.mode!=='frozen')throw Error('Single scenario job requires frozen node forecasts')
@@ -138,7 +146,7 @@ export async function runScenarioJob({job,out,evaluationDockerImage,createRuntim
   const start=performance.now()
   let planned,bank,selectionWallTimeMs=null,runtimeInvoked=false
   try{
-    try{planned=await planScenarioJob(job,{signal,nodeForecastPolicy})}catch(error){
+    try{planned=await planScenarioJob(job,{signal,nodeForecastPolicy,searchMode})}catch(error){
       await writeFile(join(out,'planning-error.json'),JSON.stringify({schemaVersion:1,state:signal?.aborted?'cancelled':'failed',message:error.message},null,2),{mode:0o600})
       throw error
     }
@@ -154,8 +162,8 @@ export async function runScenarioJob({job,out,evaluationDockerImage,createRuntim
     }
     const direct=job.method.startsWith('direct-')
     const plan=planned.plan
-    const cost=planned.nodeForecastPolicy?planned.selection.estimatedCostMicrounits:plan.tasks.reduce((sum,t)=>sum+(job.forecasts?.[t.model.model]?.costMicrounits??job.prices[t.model.model].upperBoundMicrounits),0)
-    const route={id:'scenario-'+job.method,plan,wallTimeMs:planned.nodeForecastPolicy?planned.selection.makespanSeconds*1000:plan.tasks.length*10000,costMicrounits:cost}
+    const cost=(planned.nodeForecastPolicy||searchMode)?planned.selection.estimatedCostMicrounits:plan.tasks.reduce((sum,t)=>sum+(job.forecasts?.[t.model.model]?.costMicrounits??job.prices[t.model.model].upperBoundMicrounits),0)
+    const route={id:'scenario-'+(searchMode??job.method),plan,wallTimeMs:(planned.nodeForecastPolicy||searchMode)?planned.selection.makespanSeconds*1000:plan.tasks.length*10000,costMicrounits:cost}
     let result
     if(direct) result=await runDirectAttempt({bank,attemptId,task:job.scenario,route,policy:job.policy,createRuntime:runtime,
       evaluationDockerImage,allowLlm:true,signal,selection:{manifest:'scenario-v2',selectionWallTimeMs,nodeForecasts:planned.nodeForecasts}})
@@ -171,13 +179,13 @@ export async function runScenarioJob({job,out,evaluationDockerImage,createRuntim
         templateSelection:{...(planned.selection??{schemaVersion:1,method:job.method}),nodeForecasts:planned.nodeForecasts,...(planned.nodeForecastPolicy?{nodeForecastPolicy:planned.nodeForecastPolicy,forecastCatalog:planned.forecastCatalog}:{})},componentTaskIds:plan.tasks.filter(t=>t.id.startsWith('implement-')).map(t=>t.id),
         guardedCallsOnly:true,createRuntime:runtime,evaluationDockerImage,allowLlm:true,signal})
     }
-    const report={schemaVersion:2,method:job.method,state:result.attempt.state,selectionWallTimeMs,attempt:result.attempt,accounting:scenarioAccounting(bank,runtimeInvoked),
+    const report={schemaVersion:2,method:job.method,...(searchMode?{searchMode}:{}),state:result.attempt.state,selectionWallTimeMs,attempt:result.attempt,accounting:scenarioAccounting(bank,runtimeInvoked),
       acceptancePassed:['succeeded','inconclusive'].includes(result.attempt.state)&&result.attempt.evaluation?.provenance?.source==='independent-node-evaluator'&&result.attempt.evaluation.correctness==='passed'}
     await writeFile(join(out,'report.json'),JSON.stringify(report,null,2),{mode:0o600})
     return report
   }catch(error){
     await writeFile(join(out,'run-error.json'),JSON.stringify({schemaVersion:1,state:signal?.aborted?'cancelled':'failed',message:error.message},null,2),{mode:0o600})
-    const report={schemaVersion:2,method:job.method,state:signal?.aborted?'cancelled':'failed',
+    const report={schemaVersion:2,method:job.method,...(searchMode?{searchMode}:{}),state:signal?.aborted?'cancelled':'failed',
       selectionWallTimeMs:selectionWallTimeMs??performance.now()-start,totalWallTimeMs:performance.now()-start,attempt:bank?.getAttempt('scenario-attempt')??null,
       acceptancePassed:false,error:{phase:planned?'execution':'planning',message:error.message},
       accounting:scenarioAccounting(bank,runtimeInvoked)}

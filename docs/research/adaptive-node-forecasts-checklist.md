@@ -185,7 +185,7 @@ policy, same-seed Feedback, полный offline reference (2,268 маршрут
 
 ## 6. Эксперимент A — улучшились ли сами прогнозы?
 
-**A завершён; текущий шаг — бесплатная диагностика B0/B0q/B0p выбора маршрута.**
+**A и B0/B0q/B0p завершены; текущий шаг — подготовка контрольных методов B1.**
 [Результаты A](webhook-forecast-a-v1-results.md) и [план B](webhook-forecast-b-v1-plan.md).
 [Закреплённый протокол A](webhook-forecast-a-v1-protocol.md).
 [Уточнение плана](webhook-focused-research-decision.md). Явный вызов
@@ -228,8 +228,10 @@ synthetic monolith/components с evaluator и ledger. Исторический p
 
 [План B](webhook-forecast-b-v1-plan.md): B0 и B0q завершены offline.
 A2/A3 не изменили маршруты (0/10), при известном качестве все 40 ячеек
-совпали с structural initialization. B0p проверяет exact Pareto/cost gate
-до подготовки paid B1.
+совпали с structural initialization. [B0p завершён](webhook-forecast-b0p-v1-results.md):
+78/80 exact MetaACO, 75/80 exact initialization, ни одного over-budget
+route. Следующий gate — исполняемый structural control и exploration
+preflight до paid B1.
 
 Основной controlled same-task benchmark — Webhook v3 с одинаковой
 публичной спецификацией. Для независимого frozen transfer нужны новые
@@ -309,4 +311,4 @@ baseline включить structural-initialization-only, чтобы измер�
 `src/experiments/scenario-training.js`, `src/experiments/scenario-runtime.js`,
 `src/adapters/harness/budget.js`, `src/execution/index.js`, `src/feedback/index.js`,
 `python/skill_decisions.py`. При новом сеансе начать с состояния актуальной ветки,
-этого чек-листа, протокола и досье. Продолжить по B0p и плану B в разделе 7 после завершённого A; оценка неопределённости из раздела 4 остаётся открытой. [Решение владельца](webhook-focused-research-decision.md) имеет приоритет для выбора workload.
+этого чек-листа, протокола и досье. Продолжить по плану B в разделе 7 после завершённых A и B0p; оценка неопределённости из раздела 4 остаётся открытой. [Решение владельца](webhook-focused-research-decision.md) имеет приоритет для выбора workload.

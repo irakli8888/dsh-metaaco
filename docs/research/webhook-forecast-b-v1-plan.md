@@ -154,3 +154,69 @@ python3 -B docs/research/data/webhook-forecast-b-v1-frontier.py \
   /tmp/webhook-b0p-input.json docs/research/data/webhook-forecast-b-v1-replay.json \
   docs/research/data/webhook-forecast-b-v1-quality-replay.json /tmp/webhook-b0p.json
 ```
+
+## Завершение B0p и решение о следующем gate
+
+[Результаты B0p](webhook-forecast-b0p-v1-results.md). 513216 local
+evaluations, 78/80 exact MetaACO, 75/80 exact structural initialization.
+4/80 улучшений score (все A1/empty, три exact), 0/36288 over-budget;
+в 15/16 ячеек единственная Pareto point при верхнем quality rank.
+Менять cost/time веса ради отличающегося маршрута оснований нет.
+B1 остаётся проверкой фактических outcomes того же Webhook v3:
+приоритет — сопоставимый structural-only control (S) и исследование
+качества на новых попытках. Прежнюю least-observed exploration сначала
+проверить бесплатно на том же каталоге и общей A history, сохраняя
+её отдельным diagnostic mode от exploitation. B1 следует сравнивать
+по success/cost/time-to-success.
+Если условия с одинаковыми route identities будут исполняться
+независимо в B1, расхождения качества считать outcome sampling,
+не причинным эффектом выбора маршрута.
+
+### Контроль S и B0e (до B1 dispatch)
+
+Режим structural-init-only-v1 должен исполнять ровно одну оценку
+первого production structural start, без warm seeds и exploration.
+Та же objective, каталог, per-call guard, SSGS, Harness, evaluator
+и учёт. Обычный MetaACO сохраняет 100 evaluations и все свои
+колонии. Проверяем на синтетической контрастной задаче, где дорогой
+вариант короче, что S вернёт structural start и настоящий поиск
+может улучшить его. Проверяем S на всей матрице B0/B0q: его score,
+choices, makespan и прогнозная цена должны совпасть с первым trace
+обычного MetaACO в каждой из 80 ячеек.
+
+B0e — дополнительная бесплатная диагностика прежней least-observed
+policy на 40 matched B0q каталогах с той же frozen A quality
+evidence, solver seed, cap, 100 evaluations; единственное явное
+изменение — exploreTraining=true. Фиксируем выбранный route,
+число прошлых исходов выбранного route, objective winner до
+least-observed, количество отличий от B0q, структуру и модели.
+Не использовать B0e как измеренное улучшение качества или как
+основание выбирать платный победитель до нового протокола.
+
+### Итог контрольных проверок и матрицы B1
+
+- [B0s](data/webhook-forecast-b-v1-structural-replay.json): 80/80
+  score/choices/price/makespan совпали с первым trace обычного
+  MetaACO. Новый исполняемый S обрабатывает ровно один candidate
+  через штатный decoder/SSGS callback, без запуска ColonyManager.
+  RED/GREEN проверили различие на synthetic catalog и отсутствие
+  вызова search_decisions. Реальный Harness и независимый evaluator
+  с synthetic API подтвердили успешное execution S (2 calls,
+  полный TDD, held=0).
+- [B0e](data/webhook-forecast-b-v1-exploration-replay.json): все 40
+  выбранных маршрутов имели 0 прошлых наблюдений в своём seed.
+  20/40 отличались от B0q (все при seed 7 / известный успешный
+  Flash mono). 9 уникальных routes, 30 × 2 nodes, 8 × 3 nodes,
+  2 × 4 nodes. При seed 11 Flash mono уже был unseen, поэтому
+  все 20 cells сохранили этот route. Это diversity, не доказательство
+  преимущества экспериментального качества.
+- [Матрица B1](webhook-forecast-b1-v1-protocol.md) зафиксирована
+  для шести modes, двух seed, четырёх rounds, 48 попыток/312
+  потенциальных вызовов; preview cold-start — 144 calls,
+  $1.200864 прогнозируемого API cost, proposed cap $5, reserve
+  floor $2.704882. Реальные adaptive/free round routes ещё неизвестны.
+  [Preview](data/webhook-forecast-b1-v1-preview.json) выполнен
+  через готовый oracle planner. Следующий implementation gate —
+  shared series ledger + отдельные arm/seed manifests + sealed
+  node quality/cost/time learning, synthetic full B1, Lenovo
+  Docker preflight. Нового платного допуска нет.

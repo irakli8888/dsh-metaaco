@@ -882,3 +882,32 @@ same-seed known quality): все 40 выбрали two-node Flash monolith,
 пространства маршрутов и cost/time Pareto (B0p), затем B1
 pre-registration и baseline integration; не запускать paid B1
 без нового бюджета и разрешения.
+
+### 2026-12-28 — exact Webhook B0p
+
+[Отчёт](webhook-forecast-b0p-v1-results.md), source 7644cce, offline
+exit 0. 16 forecast/quality cells × 2268 routes × feasible
+topological priorities = 513216 score evaluations; 0/36288 over-budget
+routes. Среди 80 paired planners MetaACO достиг exact 78/80,
+structural start 75/80. Лишь 4 улучшения score (A1/Flash-only
+history/empty quality), из них 3 exact. 40/40 при known quality
+совпали с exact structural start. 15/16 cells имели единственную
+Pareto point в лучшем quality rank. Цена прогнозировалась
+$0.005888–$0.203067, cap $5 был не связующим. H2 открыт;
+[план B](webhook-forecast-b-v1-plan.md) продолжен отдельным
+исполняемым structural-init-only control и диагностикой exploration.
+
+### 2026-12-28 — B0s/B0e и матрица B1
+
+B0s: 80/80 совпадений structural-only control с первым score/route
+trace; новый опциональный режим оценивает один candidate без
+ColonyManager, прежний MetaACO неизменён. B0e: 40/40 выбранных routes
+unseen в своём seed, 20/40 изменений относительно B0q, 9 уникальных
+маршрутов. Это controlled exploration без новых API outcomes.
+[Протокол B1](webhook-forecast-b1-v1-protocol.md) предварительно
+закрепляет 6 arms (A0/A1/A2/A3/S/E), 2 seed, 4 rounds. Crossed
+model/layout в двух initial rounds, только E explores в round 2.
+[Preview](data/webhook-forecast-b1-v1-preview.json): 48 attempts,
+312 max calls, cold-start 144 calls/$1.200864. Runner с sealed
+per-arm learning и series ledger остаётся следующим implementation
+gate; отдельного разрешения для B1 нет. Платные вызовы 0.

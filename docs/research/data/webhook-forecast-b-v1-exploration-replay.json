@@ -1,0 +1,3951 @@
+{
+  "schemaVersion": 1,
+  "protocol": "webhook-forecast-b0e-v1",
+  "paidCalls": 0,
+  "source": "post-A train replay",
+  "qualityEvidence": "same-seed frozen A route evidence",
+  "priorArtifactHash": "1109c9bb0076be2c6e812f0ff891188ca811152a7e174880b14bd5a497f1e58c",
+  "auditHash": "de69348d9ce644a06ee48dca5f5fc62603b76fca075da7384a9a54f57ac314c7",
+  "seedHistories": [
+    7,
+    11
+  ],
+  "solverSeeds": [
+    7,
+    11,
+    19,
+    23,
+    31
+  ],
+  "rows": [
+    {
+      "historySeed": 7,
+      "solverSeed": 7,
+      "arm": "A0",
+      "historyObservations": 0,
+      "inputHash": "3ffb3399dc8522faeef0ab5a2f69e6d1e0bf0784877f210d2811a28d58e7b773",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 20,
+      "estimatedCostMicrounits": 28920,
+      "score": 43200520,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 37,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857954,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857954,
+        "estimatedMakespanSeconds": 20,
+        "estimatedCostMicrounits": 12714
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        null,
+        null
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 7,
+      "arm": "A1",
+      "historyObservations": 19,
+      "inputHash": "2bbdc632223f14ad877244aba0edc765771fd432fc69dd2054e200173cf0b654",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 20,
+      "estimatedCostMicrounits": 45126,
+      "score": 43200520,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 39,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857962,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857962,
+        "estimatedMakespanSeconds": 28,
+        "estimatedCostMicrounits": 10866
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 22563,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 22563,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        }
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 7,
+      "arm": "A2",
+      "historyObservations": 0,
+      "inputHash": "a77782f1b00019e8b1a0bb66bb47aa705ff9a064e57ac3b6f96d22322d34f2d5",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 18,
+      "estimatedCostMicrounits": 7660,
+      "score": 43200518,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 37,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857947,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857947,
+        "estimatedMakespanSeconds": 13,
+        "estimatedCostMicrounits": 5888
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "design",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 1772,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 2821,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 8,
+          "costMicrounits": 3067,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 7,
+      "arm": "A3",
+      "historyObservations": 19,
+      "inputHash": "5b91073732bb9f9c871cd8e3c7b2a8ceefe31d5744b315f4126f2219a3e9898d",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 31,
+      "estimatedCostMicrounits": 8997,
+      "score": 43200531,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 37,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857959,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857959,
+        "estimatedMakespanSeconds": 25,
+        "estimatedCostMicrounits": 7452
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "design",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 6,
+          "costMicrounits": 1545,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 2,
+          "reason": null
+        },
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 11,
+          "costMicrounits": 3147,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 3,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 14,
+          "costMicrounits": 4305,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 11,
+      "arm": "A0",
+      "historyObservations": 0,
+      "inputHash": "3ffb3399dc8522faeef0ab5a2f69e6d1e0bf0784877f210d2811a28d58e7b773",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 20,
+      "estimatedCostMicrounits": 28920,
+      "score": 43200520,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 44,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857954,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857954,
+        "estimatedMakespanSeconds": 20,
+        "estimatedCostMicrounits": 12714
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        null,
+        null
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 11,
+      "arm": "A1",
+      "historyObservations": 19,
+      "inputHash": "2bbdc632223f14ad877244aba0edc765771fd432fc69dd2054e200173cf0b654",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 25,
+      "estimatedCostMicrounits": 28513,
+      "score": 43200525,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 47,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857962,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857962,
+        "estimatedMakespanSeconds": 28,
+        "estimatedCostMicrounits": 10866
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 22563,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 15,
+          "costMicrounits": 5950,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 3,
+          "reason": "no-matching-calibration-observations"
+        }
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 11,
+      "arm": "A2",
+      "historyObservations": 0,
+      "inputHash": "a77782f1b00019e8b1a0bb66bb47aa705ff9a064e57ac3b6f96d22322d34f2d5",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 18,
+      "estimatedCostMicrounits": 7660,
+      "score": 43200518,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 48,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857947,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857947,
+        "estimatedMakespanSeconds": 13,
+        "estimatedCostMicrounits": 5888
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "design",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 1772,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 2821,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 8,
+          "costMicrounits": 3067,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 11,
+      "arm": "A3",
+      "historyObservations": 19,
+      "inputHash": "5b91073732bb9f9c871cd8e3c7b2a8ceefe31d5744b315f4126f2219a3e9898d",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 31,
+      "estimatedCostMicrounits": 8997,
+      "score": 43200531,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 43,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857959,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857959,
+        "estimatedMakespanSeconds": 25,
+        "estimatedCostMicrounits": 7452
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "design",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 6,
+          "costMicrounits": 1545,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 2,
+          "reason": null
+        },
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 11,
+          "costMicrounits": 3147,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 3,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 14,
+          "costMicrounits": 4305,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 19,
+      "arm": "A0",
+      "historyObservations": 0,
+      "inputHash": "3ffb3399dc8522faeef0ab5a2f69e6d1e0bf0784877f210d2811a28d58e7b773",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 20,
+      "estimatedCostMicrounits": 28920,
+      "score": 43200520,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 42,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857954,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857954,
+        "estimatedMakespanSeconds": 20,
+        "estimatedCostMicrounits": 12714
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        null,
+        null
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 19,
+      "arm": "A1",
+      "historyObservations": 19,
+      "inputHash": "2bbdc632223f14ad877244aba0edc765771fd432fc69dd2054e200173cf0b654",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 20,
+      "estimatedCostMicrounits": 45126,
+      "score": 43200520,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 42,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857962,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857962,
+        "estimatedMakespanSeconds": 28,
+        "estimatedCostMicrounits": 10866
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 22563,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 22563,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        }
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 19,
+      "arm": "A2",
+      "historyObservations": 0,
+      "inputHash": "a77782f1b00019e8b1a0bb66bb47aa705ff9a064e57ac3b6f96d22322d34f2d5",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 18,
+      "estimatedCostMicrounits": 7660,
+      "score": 43200518,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 45,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857947,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857947,
+        "estimatedMakespanSeconds": 13,
+        "estimatedCostMicrounits": 5888
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "design",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 1772,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 2821,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 8,
+          "costMicrounits": 3067,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 19,
+      "arm": "A3",
+      "historyObservations": 19,
+      "inputHash": "5b91073732bb9f9c871cd8e3c7b2a8ceefe31d5744b315f4126f2219a3e9898d",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "design",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 31,
+      "estimatedCostMicrounits": 14833,
+      "score": 43200531,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 39,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857959,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857959,
+        "estimatedMakespanSeconds": 25,
+        "estimatedCostMicrounits": 7452
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "design",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "durationSeconds": 6,
+          "costMicrounits": 7381,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 11,
+          "costMicrounits": 3147,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 3,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 14,
+          "costMicrounits": 4305,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 23,
+      "arm": "A0",
+      "historyObservations": 0,
+      "inputHash": "3ffb3399dc8522faeef0ab5a2f69e6d1e0bf0784877f210d2811a28d58e7b773",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ]
+      ],
+      "estimatedMakespanSeconds": 30,
+      "estimatedCostMicrounits": 57840,
+      "score": 43200530,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 35,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857954,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857954,
+        "estimatedMakespanSeconds": 20,
+        "estimatedCostMicrounits": 12714
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 23,
+      "arm": "A1",
+      "historyObservations": 19,
+      "inputHash": "2bbdc632223f14ad877244aba0edc765771fd432fc69dd2054e200173cf0b654",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ]
+      ],
+      "estimatedMakespanSeconds": 32,
+      "estimatedCostMicrounits": 73216,
+      "score": 43200532,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 39,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857962,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857962,
+        "estimatedMakespanSeconds": 28,
+        "estimatedCostMicrounits": 10866
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "write-tests",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 12,
+          "costMicrounits": 5527,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 1,
+          "reason": "no-matching-calibration-observations"
+        },
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 22563,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        },
+        {
+          "id": "integrate",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 22563,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 22563,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        }
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 23,
+      "arm": "A2",
+      "historyObservations": 0,
+      "inputHash": "a77782f1b00019e8b1a0bb66bb47aa705ff9a064e57ac3b6f96d22322d34f2d5",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 27,
+      "estimatedCostMicrounits": 20885,
+      "score": 43200527,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 41,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857947,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857947,
+        "estimatedMakespanSeconds": 13,
+        "estimatedCostMicrounits": 5888
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "design",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 1772,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 2821,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "durationSeconds": 17,
+          "costMicrounits": 16292,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 23,
+      "arm": "A3",
+      "historyObservations": 19,
+      "inputHash": "5b91073732bb9f9c871cd8e3c7b2a8ceefe31d5744b315f4126f2219a3e9898d",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 34,
+      "estimatedCostMicrounits": 20984,
+      "score": 43200534,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 41,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857959,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857959,
+        "estimatedMakespanSeconds": 25,
+        "estimatedCostMicrounits": 7452
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "design",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 6,
+          "costMicrounits": 1545,
+          "calibrationCount": 3,
+          "adaptiveObservationCount": 2,
+          "reason": null
+        },
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 11,
+          "costMicrounits": 3147,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 3,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "durationSeconds": 17,
+          "costMicrounits": 16292,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 31,
+      "arm": "A0",
+      "historyObservations": 0,
+      "inputHash": "3ffb3399dc8522faeef0ab5a2f69e6d1e0bf0784877f210d2811a28d58e7b773",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 20,
+      "estimatedCostMicrounits": 28920,
+      "score": 43200520,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 38,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857954,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857954,
+        "estimatedMakespanSeconds": 20,
+        "estimatedCostMicrounits": 12714
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        null,
+        null
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 31,
+      "arm": "A1",
+      "historyObservations": 19,
+      "inputHash": "2bbdc632223f14ad877244aba0edc765771fd432fc69dd2054e200173cf0b654",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 25,
+      "estimatedCostMicrounits": 28513,
+      "score": 43200525,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 38,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857962,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857962,
+        "estimatedMakespanSeconds": 28,
+        "estimatedCostMicrounits": 10866
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 22563,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 15,
+          "costMicrounits": 5950,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 3,
+          "reason": "no-matching-calibration-observations"
+        }
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 31,
+      "arm": "A2",
+      "historyObservations": 0,
+      "inputHash": "a77782f1b00019e8b1a0bb66bb47aa705ff9a064e57ac3b6f96d22322d34f2d5",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 25,
+      "estimatedCostMicrounits": 11532,
+      "score": 43200525,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 44,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857947,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857947,
+        "estimatedMakespanSeconds": 13,
+        "estimatedCostMicrounits": 5888
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "durationSeconds": 17,
+          "costMicrounits": 8465,
+          "calibrationCount": 1,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 8,
+          "costMicrounits": 3067,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 31,
+      "arm": "A3",
+      "historyObservations": 19,
+      "inputHash": "5b91073732bb9f9c871cd8e3c7b2a8ceefe31d5744b315f4126f2219a3e9898d",
+      "qualityEvidenceHash": "cf562fbfa6fdc25b1e89b4a158815ea108f8b5aaed7885a8ac6f6f0392602cfb",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 31,
+      "estimatedCostMicrounits": 12770,
+      "score": 43200531,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 39,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 28857959,
+          "observedAttempts": 1
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 28857959,
+        "estimatedMakespanSeconds": 25,
+        "estimatedCostMicrounits": 7452
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "durationSeconds": 17,
+          "costMicrounits": 8465,
+          "calibrationCount": 1,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 14,
+          "costMicrounits": 4305,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 3,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 7,
+      "arm": "A0",
+      "historyObservations": 0,
+      "inputHash": "3ffb3399dc8522faeef0ab5a2f69e6d1e0bf0784877f210d2811a28d58e7b773",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 20,
+      "estimatedCostMicrounits": 12714,
+      "score": 43200520,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 37,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200520,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200520,
+        "estimatedMakespanSeconds": 20,
+        "estimatedCostMicrounits": 12714
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        null,
+        null
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 7,
+      "arm": "A1",
+      "historyObservations": 16,
+      "inputHash": "ee625d22c782c84439eafb3ab2979cf2ef83dab7c55d88dcd6fe47844e232780",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 20,
+      "estimatedCostMicrounits": 12714,
+      "score": 43200520,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 37,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200520,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200520,
+        "estimatedMakespanSeconds": 20,
+        "estimatedCostMicrounits": 12714
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 6357,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 6357,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        }
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 7,
+      "arm": "A2",
+      "historyObservations": 0,
+      "inputHash": "a77782f1b00019e8b1a0bb66bb47aa705ff9a064e57ac3b6f96d22322d34f2d5",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 13,
+      "estimatedCostMicrounits": 5888,
+      "score": 43200513,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 37,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200513,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200513,
+        "estimatedMakespanSeconds": 13,
+        "estimatedCostMicrounits": 5888
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 2821,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 8,
+          "costMicrounits": 3067,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 7,
+      "arm": "A3",
+      "historyObservations": 16,
+      "inputHash": "3e1fa03aa21ee19eb5b1b1ada54f7c40cbd47c3b1765614145aff5bac24cdb7e",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 13,
+      "estimatedCostMicrounits": 5888,
+      "score": 43200513,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 37,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200513,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200513,
+        "estimatedMakespanSeconds": 13,
+        "estimatedCostMicrounits": 5888
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 2821,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 8,
+          "costMicrounits": 3067,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 11,
+      "arm": "A0",
+      "historyObservations": 0,
+      "inputHash": "3ffb3399dc8522faeef0ab5a2f69e6d1e0bf0784877f210d2811a28d58e7b773",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 20,
+      "estimatedCostMicrounits": 12714,
+      "score": 43200520,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 44,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200520,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200520,
+        "estimatedMakespanSeconds": 20,
+        "estimatedCostMicrounits": 12714
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        null,
+        null
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 11,
+      "arm": "A1",
+      "historyObservations": 16,
+      "inputHash": "ee625d22c782c84439eafb3ab2979cf2ef83dab7c55d88dcd6fe47844e232780",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 20,
+      "estimatedCostMicrounits": 12714,
+      "score": 43200520,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 41,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200520,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200520,
+        "estimatedMakespanSeconds": 20,
+        "estimatedCostMicrounits": 12714
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 6357,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 6357,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        }
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 11,
+      "arm": "A2",
+      "historyObservations": 0,
+      "inputHash": "a77782f1b00019e8b1a0bb66bb47aa705ff9a064e57ac3b6f96d22322d34f2d5",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 13,
+      "estimatedCostMicrounits": 5888,
+      "score": 43200513,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 47,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200513,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200513,
+        "estimatedMakespanSeconds": 13,
+        "estimatedCostMicrounits": 5888
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 2821,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 8,
+          "costMicrounits": 3067,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 11,
+      "arm": "A3",
+      "historyObservations": 16,
+      "inputHash": "3e1fa03aa21ee19eb5b1b1ada54f7c40cbd47c3b1765614145aff5bac24cdb7e",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 13,
+      "estimatedCostMicrounits": 5888,
+      "score": 43200513,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 47,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200513,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200513,
+        "estimatedMakespanSeconds": 13,
+        "estimatedCostMicrounits": 5888
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 2821,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 8,
+          "costMicrounits": 3067,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 19,
+      "arm": "A0",
+      "historyObservations": 0,
+      "inputHash": "3ffb3399dc8522faeef0ab5a2f69e6d1e0bf0784877f210d2811a28d58e7b773",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 20,
+      "estimatedCostMicrounits": 12714,
+      "score": 43200520,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 43,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200520,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200520,
+        "estimatedMakespanSeconds": 20,
+        "estimatedCostMicrounits": 12714
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        null,
+        null
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 19,
+      "arm": "A1",
+      "historyObservations": 16,
+      "inputHash": "ee625d22c782c84439eafb3ab2979cf2ef83dab7c55d88dcd6fe47844e232780",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 20,
+      "estimatedCostMicrounits": 12714,
+      "score": 43200520,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 45,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200520,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200520,
+        "estimatedMakespanSeconds": 20,
+        "estimatedCostMicrounits": 12714
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 6357,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 6357,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        }
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 19,
+      "arm": "A2",
+      "historyObservations": 0,
+      "inputHash": "a77782f1b00019e8b1a0bb66bb47aa705ff9a064e57ac3b6f96d22322d34f2d5",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 13,
+      "estimatedCostMicrounits": 5888,
+      "score": 43200513,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 46,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200513,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200513,
+        "estimatedMakespanSeconds": 13,
+        "estimatedCostMicrounits": 5888
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 2821,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 8,
+          "costMicrounits": 3067,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 19,
+      "arm": "A3",
+      "historyObservations": 16,
+      "inputHash": "3e1fa03aa21ee19eb5b1b1ada54f7c40cbd47c3b1765614145aff5bac24cdb7e",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 13,
+      "estimatedCostMicrounits": 5888,
+      "score": 43200513,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 46,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200513,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200513,
+        "estimatedMakespanSeconds": 13,
+        "estimatedCostMicrounits": 5888
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 2821,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 8,
+          "costMicrounits": 3067,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 23,
+      "arm": "A0",
+      "historyObservations": 0,
+      "inputHash": "3ffb3399dc8522faeef0ab5a2f69e6d1e0bf0784877f210d2811a28d58e7b773",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 20,
+      "estimatedCostMicrounits": 12714,
+      "score": 43200520,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 37,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200520,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200520,
+        "estimatedMakespanSeconds": 20,
+        "estimatedCostMicrounits": 12714
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        null,
+        null
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 23,
+      "arm": "A1",
+      "historyObservations": 16,
+      "inputHash": "ee625d22c782c84439eafb3ab2979cf2ef83dab7c55d88dcd6fe47844e232780",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 20,
+      "estimatedCostMicrounits": 12714,
+      "score": 43200520,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 39,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200520,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200520,
+        "estimatedMakespanSeconds": 20,
+        "estimatedCostMicrounits": 12714
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 6357,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 6357,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        }
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 23,
+      "arm": "A2",
+      "historyObservations": 0,
+      "inputHash": "a77782f1b00019e8b1a0bb66bb47aa705ff9a064e57ac3b6f96d22322d34f2d5",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 13,
+      "estimatedCostMicrounits": 5888,
+      "score": 43200513,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 42,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200513,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200513,
+        "estimatedMakespanSeconds": 13,
+        "estimatedCostMicrounits": 5888
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 2821,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 8,
+          "costMicrounits": 3067,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 23,
+      "arm": "A3",
+      "historyObservations": 16,
+      "inputHash": "3e1fa03aa21ee19eb5b1b1ada54f7c40cbd47c3b1765614145aff5bac24cdb7e",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 13,
+      "estimatedCostMicrounits": 5888,
+      "score": 43200513,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 42,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200513,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200513,
+        "estimatedMakespanSeconds": 13,
+        "estimatedCostMicrounits": 5888
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 2821,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 8,
+          "costMicrounits": 3067,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 31,
+      "arm": "A0",
+      "historyObservations": 0,
+      "inputHash": "3ffb3399dc8522faeef0ab5a2f69e6d1e0bf0784877f210d2811a28d58e7b773",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 20,
+      "estimatedCostMicrounits": 12714,
+      "score": 43200520,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 38,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200520,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200520,
+        "estimatedMakespanSeconds": 20,
+        "estimatedCostMicrounits": 12714
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        null,
+        null
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 31,
+      "arm": "A1",
+      "historyObservations": 16,
+      "inputHash": "ee625d22c782c84439eafb3ab2979cf2ef83dab7c55d88dcd6fe47844e232780",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 20,
+      "estimatedCostMicrounits": 12714,
+      "score": 43200520,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 39,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200520,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200520,
+        "estimatedMakespanSeconds": 20,
+        "estimatedCostMicrounits": 12714
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 6357,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 10,
+          "costMicrounits": 6357,
+          "calibrationCount": 0,
+          "adaptiveObservationCount": 0,
+          "reason": "no-matching-calibration-observations"
+        }
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 31,
+      "arm": "A2",
+      "historyObservations": 0,
+      "inputHash": "a77782f1b00019e8b1a0bb66bb47aa705ff9a064e57ac3b6f96d22322d34f2d5",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 13,
+      "estimatedCostMicrounits": 5888,
+      "score": 43200513,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 44,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200513,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200513,
+        "estimatedMakespanSeconds": 13,
+        "estimatedCostMicrounits": 5888
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 2821,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 8,
+          "costMicrounits": 3067,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 31,
+      "arm": "A3",
+      "historyObservations": 16,
+      "inputHash": "3e1fa03aa21ee19eb5b1b1ada54f7c40cbd47c3b1765614145aff5bac24cdb7e",
+      "qualityEvidenceHash": "024e9300f6ef0d6466d19678302e404423220bbdc5e9be67961cf3de08d568d9",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "estimatedMakespanSeconds": 13,
+      "estimatedCostMicrounits": 5888,
+      "score": 43200513,
+      "exploration": {
+        "schemaVersion": 1,
+        "policy": "least-observed-route",
+        "distinctFeasibleRoutes": 45,
+        "selectedObservedAttempts": 0,
+        "optimizerWinner": {
+          "choices": {
+            "layout": "monolith",
+            "implement": "implement/0",
+            "refactor": "refactor/0",
+            "design": "design/skip",
+            "integrate": "integrate/0",
+            "analyze": "analyze/skip",
+            "review": "review/skip",
+            "write-tests": "write-tests/skip",
+            "implement-a": "implement-a/0",
+            "implement-b": "implement-b/0",
+            "implement-c": "implement-c/0"
+          },
+          "score": 43200513,
+          "observedAttempts": 0
+        }
+      },
+      "initialization": {
+        "choices": {
+          "layout": "monolith",
+          "implement": "implement/0",
+          "refactor": "refactor/0",
+          "design": "design/skip",
+          "integrate": "integrate/0",
+          "analyze": "analyze/skip",
+          "review": "review/skip",
+          "write-tests": "write-tests/skip",
+          "implement-a": "implement-a/0",
+          "implement-b": "implement-b/0",
+          "implement-c": "implement-c/0"
+        },
+        "score": 43200513,
+        "estimatedMakespanSeconds": 13,
+        "estimatedCostMicrounits": 5888
+      },
+      "improvedBeyondInitialization": false,
+      "evaluations": 100,
+      "selectedForecasts": [
+        {
+          "id": "implement",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 5,
+          "costMicrounits": 2821,
+          "calibrationCount": 2,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "durationSeconds": 8,
+          "costMicrounits": 3067,
+          "calibrationCount": 12,
+          "adaptiveObservationCount": 0,
+          "reason": null
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "historySeed": 7,
+      "solverSeed": 7,
+      "changed": {
+        "A1": true,
+        "A2": true,
+        "A3": true
+      }
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 11,
+      "changed": {
+        "A1": false,
+        "A2": true,
+        "A3": true
+      }
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 19,
+      "changed": {
+        "A1": true,
+        "A2": true,
+        "A3": true
+      }
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 23,
+      "changed": {
+        "A1": true,
+        "A2": true,
+        "A3": true
+      }
+    },
+    {
+      "historySeed": 7,
+      "solverSeed": 31,
+      "changed": {
+        "A1": false,
+        "A2": false,
+        "A3": false
+      }
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 7,
+      "changed": {
+        "A1": false,
+        "A2": false,
+        "A3": false
+      }
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 11,
+      "changed": {
+        "A1": false,
+        "A2": false,
+        "A3": false
+      }
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 19,
+      "changed": {
+        "A1": false,
+        "A2": false,
+        "A3": false
+      }
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 23,
+      "changed": {
+        "A1": false,
+        "A2": false,
+        "A3": false
+      }
+    },
+    {
+      "historySeed": 11,
+      "solverSeed": 31,
+      "changed": {
+        "A1": false,
+        "A2": false,
+        "A3": false
+      }
+    }
+  ],
+  "artifactHash": "947262003069c1b555008aa680fae8bdd2de755c420b7904b56f06b3d118794e"
+}

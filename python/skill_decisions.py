@@ -82,7 +82,7 @@ def search_decisions(groups, evaluate, *, seed=42, max_evaluations=100, initial_
 
 
 def search_workflow(groups, build_candidate, budget_microunits, *, quality_evidence=(),
-                    explore_training=False, training_evidence=(), **search_options):
+                    explore_training=False, training_evidence=(), search_mode=None, **search_options):
     """Score decoded DAGs by forecast makespan after a hard cost gate."""
     from metaaco_dag import integer, validate_problem
     from vendor.rcpsp.core import (RcpspInstance, SerialScheduleGenerator,
@@ -169,7 +169,14 @@ def search_workflow(groups, build_candidate, budget_microunits, *, quality_evide
                                                        if key != 'problem'}})
         return row.get('objective')
 
-    result = search_decisions(groups, evaluate, **search_options)
+    if search_mode == 'structural-init-only-v1':
+        choices = search_options['initial_choices']
+        score = evaluate(choices)
+        if score is None:
+            raise ValueError('No feasible structural initialization')
+        result = {'choices': choices, 'score': score, 'evaluations': 1}
+    else:
+        result = search_decisions(groups, evaluate, **search_options)
     winner = tuple(result['choices'].items())
     selected = evaluated[winner]
     if explore_training:
@@ -193,8 +200,13 @@ def search_workflow(groups, build_candidate, budget_microunits, *, quality_evide
 
 def plan_skill_graph(catalog, resources, budget_microunits, *, required_skills=(),
                     component_design_required=False, ensure_feasible_start=False, required_layout=None,
-                    required_routes=None, warm_start_choices=(), **options):
+                    required_routes=None, warm_start_choices=(), search_mode=None, **options):
     """Build workflow DAGs lazily from skill routes and optional branches."""
+    if search_mode is not None:
+        if search_mode != 'structural-init-only-v1':
+            raise ValueError('Unknown search mode')
+        if not ensure_feasible_start or warm_start_choices or options.get('explore_training'):
+            raise ValueError('Structural-only control requires a structural start without exploration or memory seeds')
     required = {'implement', 'refactor'}
     optional = {'analyze', 'design', 'write-tests', 'review'}
     import re
@@ -298,8 +310,9 @@ def plan_skill_graph(catalog, resources, budget_microunits, *, required_skills=(
     options['initial_candidates'] = memory
     if initialization is not None and warm_start_choices:
         initialization['memorySeeds'] = len(memory)
-    result = search_workflow(groups, build, budget_microunits, **options)
-    return {**result, **({'initialization': initialization} if initialization is not None else {})}
+    result = search_workflow(groups, build, budget_microunits, search_mode=search_mode, **options)
+    return {**result, **({'initialization': initialization} if initialization is not None else {}),
+            **({'searchMode': search_mode} if search_mode is not None else {})}
 
 
 if __name__ == '__main__':
@@ -319,5 +332,6 @@ if __name__ == '__main__':
                                      ensure_feasible_start=spec.get('ensureFeasibleStart') is True,
                                      required_layout=spec.get('requiredLayout'), required_routes=spec.get('requiredRoutes'),
                                      warm_start_choices=spec.get('warmStartChoices', []),
+                                     search_mode=spec.get('searchMode'),
                                      training_evidence=spec.get('trainingEvidence', []),
                                      explore_training=spec.get('exploreTraining') is True, seed=args.seed)))

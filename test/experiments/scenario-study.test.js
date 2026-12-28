@@ -53,3 +53,22 @@ test('Pro under a dollar reports a pre-dispatch budget block, not code failure',
     assert.equal(report.accounting.spentMicrounits,0)
   }finally{await rm(root,{recursive:true,force:true})}
 })
+
+test('structural-only control evaluates exactly the ordinary MetaACO start', async () => {
+  const job = prepareScenarioJob(await webhookScenario({version:3}))
+  job.policy.maxCostMicrounits = 5000000
+  job.skills = Object.fromEntries(['implement','refactor'].map(id => [id, job.skills[id].map((route,index) =>
+    ({...route,seconds:index===0?30:1}))]))
+  const full = await planScenarioJob(job)
+  const control = await planScenarioJob(job, {searchMode:'structural-init-only-v1'})
+  assert.equal(control.selection.searchMode,'structural-init-only-v1')
+  assert.equal(control.selection.evaluations,1)
+  assert.equal(control.selection.trace.evaluations.length,1)
+  assert.deepEqual(control.selection.choices,full.selection.trace.evaluations[0].choices)
+  assert.equal(control.selection.score,full.selection.trace.evaluations[0].objective)
+  assert.equal(control.selection.estimatedCostMicrounits,full.selection.trace.evaluations[0].estimatedCostMicrounits)
+  assert.ok(full.selection.score<control.selection.score)
+  assert.equal(control.nodeForecasts.nodes.reduce((total,node)=>total+node.costMicrounits,0),control.selection.estimatedCostMicrounits)
+  await assert.rejects(planScenarioJob(job,{searchMode:'structural-init-only-v1',training:{exploreTraining:true}}),/structural/i)
+  await assert.rejects(planScenarioJob(job,{searchMode:'unknown'}),/search mode/i)
+})

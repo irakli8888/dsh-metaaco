@@ -20,6 +20,9 @@ const empty = summarizeNodeCalibration([], compatibility)
 const task = await webhookForecastTrainTask()
 const seeds = [7, 11, 19, 23, 31]
 const withQuality = process.argv.includes('--quality')
+const explore = process.argv.includes('--explore')
+const structural = process.argv.includes('--structural')
+if (explore && (!withQuality || structural)) throw Error('Exploration requires quality evidence and the full solver')
 const frontierArg = process.argv.indexOf('--frontier-input')
 const frontierCatalogs = {}
 const rows = []
@@ -59,12 +62,14 @@ for (const historySeed of [7, 11]) {
       frontierCatalogs[historySeed + '/' + arm] = {historySeed,arm,inputHash,skills:job.skills,
         resources:job.resources,budgetMicrounits:job.policy.maxCostMicrounits,qualityEvidence}
     }
-    const planned = await planScenarioJob(job, {training:{qualityEvidence}})
+    const planned = await planScenarioJob(job, {training:{qualityEvidence,exploreTraining:explore},
+      ...(structural?{searchMode:'structural-init-only-v1'}:{})})
     const first = planned.selection.trace.evaluations[0]
-    if (planned.selection.evaluations !== 100 || first.rejected !== null) throw Error('Unexpected solver initialization/budget')
+    if (planned.selection.evaluations !== (structural?1:100) || first.rejected !== null) throw Error('Unexpected solver initialization/budget')
     rows.push({historySeed,solverSeed,arm,historyObservations:['A1','A3'].includes(arm)?past.length:0,inputHash,qualityEvidenceHash:hash(qualityEvidence),
       route:JSON.parse(routeIdentity(planned.plan)),estimatedMakespanSeconds:planned.selection.makespanSeconds,
       estimatedCostMicrounits:planned.selection.estimatedCostMicrounits,score:planned.selection.score,
+      ...(explore?{exploration:planned.selection.exploration}:{}),
       initialization:{choices:first.choices,score:first.objective,estimatedMakespanSeconds:first.makespanSeconds,
         estimatedCostMicrounits:first.estimatedCostMicrounits},
       improvedBeyondInitialization:planned.selection.score<first.objective,
@@ -79,7 +84,7 @@ for (const historySeed of [7,11]) for (const solverSeed of seeds) {
   comparisons.push({historySeed,solverSeed,changed:Object.fromEntries(cells.filter(r=>r.arm!=='A0')
     .map(r=>[r.arm,canonicalJson(r.route)!==canonicalJson(base.route)]))})
 }
-const payload = {schemaVersion:1, protocol:withQuality?'webhook-forecast-b0q-v1':'webhook-forecast-b0-v1', paidCalls:0,
+const payload = {schemaVersion:1, protocol:structural?'webhook-forecast-b0s-v1':explore?'webhook-forecast-b0e-v1':withQuality?'webhook-forecast-b0q-v1':'webhook-forecast-b0-v1', paidCalls:0,
   source:'post-A train replay', qualityEvidence:withQuality?'same-seed frozen A route evidence':'empty', priorArtifactHash:candidate.artifactHash,
   auditHash:hash(audit), seedHistories:[7,11],solverSeeds:seeds,rows,comparisons}
 await writeFile(resolve(process.argv[2]),JSON.stringify({...payload,artifactHash:hash(payload)},null,2)+'\n',{flag:'wx'})
@@ -87,7 +92,7 @@ console.log(JSON.stringify({cells:rows.length,changes:Object.fromEntries(['A1','
   improvedBeyondInitialization:rows.filter(row=>row.improvedBeyondInitialization).length}))
 
 if (frontierArg !== -1) {
-  if (!withQuality || !process.argv[frontierArg+1]) throw Error('Frontier input requires --quality and an output path')
+  if (!withQuality || explore || structural || !process.argv[frontierArg+1]) throw Error('Frontier input requires --quality and an output path')
   await writeFile(resolve(process.argv[frontierArg+1]), JSON.stringify({schemaVersion:1,
     protocol:'webhook-forecast-b0p-v1',auditHash:hash(audit),catalogs:frontierCatalogs},null,2)+'\n',{flag:'wx'})
 }

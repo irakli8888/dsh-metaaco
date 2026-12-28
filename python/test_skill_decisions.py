@@ -192,6 +192,21 @@ class SkillDecisionTests(unittest.TestCase):
 
 
 class FeasibleInitializationTests(unittest.TestCase):
+    def test_structural_control_uses_decoder_without_colony_search(self):
+        from skill_decisions import plan_skill_graph
+        from test_metaaco_dag import problem
+        from unittest.mock import patch
+        def route(cost, seconds):
+            return {'model': {'provider': 'offline', 'model': str(cost)}, 'seconds': seconds,
+                    'costMicrounits': cost, 'prompt': 'Implement'}
+        catalog = {skill: [route(1, 30), route(2, 1)] for skill in ['implement', 'refactor']}
+        with patch('skill_decisions.search_decisions', side_effect=AssertionError('control must not start colonies')):
+            result = plan_skill_graph(catalog, problem()['plan']['resources'], 100,
+                                      ensure_feasible_start=True, search_mode='structural-init-only-v1')
+        self.assertEqual(result['evaluations'], 1)
+        self.assertEqual(result['makespanSeconds'], 60)
+        self.assertEqual(result['estimatedCostMicrounits'], 2)
+
     def test_sparse_feasible_catalog_seed_is_evaluated_inside_metaaco_budget(self):
         from skill_decisions import plan_skill_graph
         from test_metaaco_dag import problem

@@ -1,0 +1,98 @@
+# Webhook B1-v1 — план контролируемой online диагностики
+
+28 декабря 2026, база B0p: [точные результаты](webhook-forecast-b0p-v1-results.md).
+Это заранее определённая матрица для реализации runner и бесплатного
+preflight. Платные вызовы требуют завершения реализации, проверки
+артефактов, отдельного бюджета и авторизации.
+
+## Стратегии и механизм
+
+Цель — сравнить до independently verified success на том же v3.
+Выделяем влияние прогнозов, поиска и exploration. Шесть условий:
+
+| Arm | Прогноз | Выбор |
+|---|---|---|
+| A0 | fixed | MetaACO 100 evaluations |
+| A1 | fixed + own past outcomes | MetaACO 100 evaluations |
+| A2 | frozen legacy prior | MetaACO 100 evaluations |
+| A3 | legacy prior + own past outcomes | MetaACO 100 evaluations |
+| S | fixed | structural-init-only-v1, 1 evaluation |
+| E | legacy prior + own past outcomes | MetaACO, least-observed в раунде 2 |
+
+A0/A1/A2/A3/S не используют least-observed в unrestricted rounds
+и не используют warm seeds: сравниваем текущую objective по одинаковой
+information policy. E отличается от A3 только exploration в раунде 2.
+Вероятность успеха оценивается одинаковым route-level Beta(1,1)
+по собственному arm/seed Bank, с independent evaluator. У всех
+одинаковая hard feasibility, quality rank first → predicted makespan;
+стоимость — gate. S получает то же initial candidate и те же
+прогнозы A0, без запуска colonies. Его оценка может отличаться
+от winner full search.
+
+## Матрица и границы
+
+Известный Webhook v3, отдельный train wrapper
+webhook-retry-v3-forecast-b1-train-v1; исходная спецификация,
+base snapshot, test spec 12 target + 2 regression, typed response
+contract, тарифы и лимиты A сохраняются. Исходы A не входят в
+initial quality history B1. Legacy prior и сила 3 для A2/A3/E
+зафиксированы; A1 начинает с совместимого пустого prior. В
+A1/A3/E только предыдущие свои B1 outcomes соответствующего arm/seed
+допускаются к обновлению (исходы failed с полным accounting допустимы).
+Планируются 2 seeds (7, 11), четыре rounds в каждой из шести arms:
+
+| Round | Seed 7 | Seed 11 |
+|---|---|---|
+| 0 | monolith Flash | monolith Pro |
+| 1 | components Pro | components Flash |
+| 2 | unrestricted catalog, только E explores | то же |
+| 3 | unrestricted exploitation | то же |
+
+Оба initial routes фиксируют все active nodes/model, optional
+roles исключены. Model/layout crossed по seed, чтобы оба seed
+получили начальный опыт обеих моделей. Внутри каждого раунда
+общий deterministic shuffle arm/seed, solver seed одинаков во всех
+arms одного round/seed. API sampling независим. Max 48 попыток,
+312 потенциальных вызовов (12 × (2+6+9+9)); реальное число может
+быть меньше. Общий ledger, отдельные истории, одинаковые $5
+**предлагаемого** общего cap в preview и per-call hold floor $2.704882;
+новый cap B1 не авторизован, preview не подтверждает достаточность
+остатка. Повтор/резюмирование paid автоматически запрещены.
+
+## Endpoint и интерпретация
+
+Primary — доля arm/seed histories с подтверждённым full acceptance
+и TDD success до конца 4 попыток. Secondary — суммарные measured
+time и рассчитанная цена до первого success включительно;
+если success отсутствует, censor at last observed attempt с
+сохранением затрат, incomplete/unknown расходами и stop reason.
+Отдельно считаются полные затраты накопления опыта за 4 попытки,
+число вызовов, distinct routes, overhead и acceptance vs full TDD.
+Primary failure count, no-success и all-failed histories не
+исключаются. Descriptive hypothesis: среди пар с подтверждённым
+success у обеих сторон, уменьшение cost-to-success ≥10% при
+равной или большей observed success coverage; сравнения
+A2/A0, A1/A0, A3/A2, A0/S и E/A3. При censored pairs сравнение
+цен отдельно, без импутации. Время анализировать отдельно.
+Два seed и один known task — диагностический пилот; статистический
+вывод об обобщении, вывод о baseline superiority и H2 across tasks
+требуют независимых задач и большей выборки. Полные семь baseline
+и direct Flash/Pro с отдельной acceptance/TDD шкалой — следующие
+обязательные comparisons; B1 не заменяет их.
+
+## Состояние реализации
+
+[Offline preview](data/webhook-forecast-b1-v1-preview.json) из
+examples/preview-webhook-forecast-b1.js, paidCalls=0. 48 планов,
+144 calls в cold-start preview, рассчитанный forecast cost $1.200864;
+312 — максимум для потенциальных unrestricted routes, а не план
+будущей стоимости. Task hashes совпадают с A.
+
+S реализован как опциональный режим одноразовой оценки штатного
+structural start без ColonyManager, исходный MetaACO не изменён.
+На 80/80 B0/B0q ячейках результат S точно совпал с начальным
+candidate. 10 targeted Node tests (включая synthetic end-to-end
+workflow), 16 Python skill decision tests и 3 B1 matrix tests
+прошли. Полная регрессия выполняется. B1 execution runner с
+arm/seed isolation и online policies ещё предстоит подключить;
+до этого нет executable paid launch.

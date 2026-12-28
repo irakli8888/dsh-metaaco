@@ -9,7 +9,9 @@ import {webhookReferenceFiles} from '../fixtures/webhook-reference.js'
 import {prepareScenarioJob,runScenarioTrial,SCENARIO_METHODS} from '../../src/experiments/scenario-study.js'
 
 // Real Harness/evaluator, synthetic model output; no network or credentials.
-for(const method of SCENARIO_METHODS)test(`typed response ${method} restores pinned files and passes independent tests`,async()=>{
+for(const control of [...SCENARIO_METHODS,'structural-init-only-v1'])test(`typed response ${control} restores pinned files and passes independent tests`,async()=>{
+  const searchMode=control==='structural-init-only-v1'?control:null
+  const method=searchMode?'metaaco':control
   const scenario=await webhookScenario({version:3})
   const job=prepareScenarioJob(scenario,{method});job.policy.maxCostMicrounits=2000000
   const root=await mkdtemp(join(tmpdir(),'scenario-response-integration-'))
@@ -18,7 +20,7 @@ for(const method of SCENARIO_METHODS)test(`typed response ${method} restores pin
     {id:'c',files:['worker.cjs','signature.cjs'],contract:'Export runOnce and signature helper'}]
   let calls=0
   try{
-    const report=await runScenarioTrial({job,out:join(root,'run'),evaluationDockerImage:process.env.TEST_EVALUATION_IMAGE,key:'synthetic-test-only',allowLlm:true,fetchImpl:async(_url,options)=>{
+    const report=await runScenarioTrial({job,searchMode,out:join(root,'run'),evaluationDockerImage:process.env.TEST_EVALUATION_IMAGE,key:'synthetic-test-only',allowLlm:true,fetchImpl:async(_url,options)=>{
       calls++
       const body=JSON.parse(options.body),prompt=body.messages[0].content
       assert.equal(body.max_tokens,8192)
@@ -38,6 +40,14 @@ for(const method of SCENARIO_METHODS)test(`typed response ${method} restores pin
         choices:[{message:{content:JSON.stringify(reply)},finish_reason:'stop'}]})}
     }})
     assert.equal(report.acceptancePassed,true,JSON.stringify(report))
+    if(searchMode){
+      const manifest=JSON.parse(await readFile(join(root,'run','manifest.json'),'utf8'))
+      assert.equal(manifest.planned.selection.searchMode,searchMode)
+      assert.equal(manifest.planned.selection.evaluations,1)
+      assert.equal(report.searchMode,searchMode)
+      assert.equal(report.attempt.evaluation.status,'success')
+      assert.equal(report.accounting.heldMicrounits,0)
+    }
     assert.equal(calls,method==='components'?6:method.startsWith('direct-')?1:2)
     const bank=new StrategyBank({dataDir:join(root,'run','bank')})
     try{

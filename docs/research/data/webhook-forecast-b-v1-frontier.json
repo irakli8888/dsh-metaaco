@@ -1,0 +1,1638 @@
+{
+  "schemaVersion": 1,
+  "protocol": "webhook-forecast-b0p-v1",
+  "paidCalls": 0,
+  "auditHash": "de69348d9ce644a06ee48dca5f5fc62603b76fca075da7384a9a54f57ac314c7",
+  "replayHashes": {
+    "empty": "57e5a73bee024c0956720bb720c73165ce1608a0dae5b8022e96f5ebe8f54f62",
+    "known": "e5bc6225c3520698d1dc08e997ef4bfc6155b5ede3dec6b817e9d4291da8b3fc"
+  },
+  "results": {
+    "7/A0/empty": {
+      "catalogHash": "3ffb3399dc8522faeef0ab5a2f69e6d1e0bf0784877f210d2811a28d58e7b773",
+      "rawAssignments": 10368,
+      "structurallyRejectedAssignments": 1728,
+      "uniqueRoutes": 2268,
+      "routePriorityEvaluations": 32076,
+      "feasibleRoutes": 2268,
+      "overBudgetRoutes": 0,
+      "minForecastRouteCostMicrounits": 12714,
+      "maxForecastRouteCostMicrounits": 203067,
+      "highestQualityRank": 500,
+      "qualityRanks": {
+        "500": 2268
+      },
+      "highestRankRoutes": 2268,
+      "highestRankPareto": [
+        {
+          "makespanSeconds": 20,
+          "costMicrounits": 12714,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "allRouteParetoIgnoringQuality": [
+        {
+          "makespanSeconds": 20,
+          "costMicrounits": 12714,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "exact": {
+        "score": 43200520,
+        "makespanSeconds": 20,
+        "costMicrounits": 12714,
+        "route": [
+          [
+            "implement",
+            "deepseek",
+            "deepseek-flash",
+            []
+          ],
+          [
+            "refactor",
+            "deepseek",
+            "deepseek-flash",
+            [
+              "implement"
+            ]
+          ]
+        ]
+      },
+      "metaacoOptimalCount": 5,
+      "initializationOptimalCount": 5,
+      "solverSeeds": [
+        7,
+        11,
+        19,
+        23,
+        31
+      ],
+      "wallSeconds": 5.424545707996003
+    },
+    "7/A0/known": {
+      "catalogHash": "3ffb3399dc8522faeef0ab5a2f69e6d1e0bf0784877f210d2811a28d58e7b773",
+      "rawAssignments": 10368,
+      "structurallyRejectedAssignments": 1728,
+      "uniqueRoutes": 2268,
+      "routePriorityEvaluations": 32076,
+      "feasibleRoutes": 2268,
+      "overBudgetRoutes": 0,
+      "minForecastRouteCostMicrounits": 12714,
+      "maxForecastRouteCostMicrounits": 203067,
+      "highestQualityRank": 666,
+      "qualityRanks": {
+        "500": 2262,
+        "333": 3,
+        "666": 3
+      },
+      "highestRankRoutes": 3,
+      "highestRankPareto": [
+        {
+          "makespanSeconds": 20,
+          "costMicrounits": 12714,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "allRouteParetoIgnoringQuality": [
+        {
+          "makespanSeconds": 20,
+          "costMicrounits": 12714,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "exact": {
+        "score": 28857954,
+        "makespanSeconds": 20,
+        "costMicrounits": 12714,
+        "route": [
+          [
+            "implement",
+            "deepseek",
+            "deepseek-flash",
+            []
+          ],
+          [
+            "refactor",
+            "deepseek",
+            "deepseek-flash",
+            [
+              "implement"
+            ]
+          ]
+        ]
+      },
+      "metaacoOptimalCount": 5,
+      "initializationOptimalCount": 5,
+      "solverSeeds": [
+        7,
+        11,
+        19,
+        23,
+        31
+      ],
+      "wallSeconds": 5.589174083987018
+    },
+    "7/A1/empty": {
+      "catalogHash": "2bbdc632223f14ad877244aba0edc765771fd432fc69dd2054e200173cf0b654",
+      "rawAssignments": 10368,
+      "structurallyRejectedAssignments": 1728,
+      "uniqueRoutes": 2268,
+      "routePriorityEvaluations": 32076,
+      "feasibleRoutes": 2268,
+      "overBudgetRoutes": 0,
+      "minForecastRouteCostMicrounits": 10866,
+      "maxForecastRouteCostMicrounits": 203067,
+      "highestQualityRank": 500,
+      "qualityRanks": {
+        "500": 2268
+      },
+      "highestRankRoutes": 2268,
+      "highestRankPareto": [
+        {
+          "makespanSeconds": 20,
+          "costMicrounits": 45126,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-v4-pro",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-v4-pro",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        },
+        {
+          "makespanSeconds": 23,
+          "costMicrounits": 27479,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-v4-pro",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        },
+        {
+          "makespanSeconds": 28,
+          "costMicrounits": 10866,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "allRouteParetoIgnoringQuality": [
+        {
+          "makespanSeconds": 20,
+          "costMicrounits": 45126,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-v4-pro",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-v4-pro",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        },
+        {
+          "makespanSeconds": 23,
+          "costMicrounits": 27479,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-v4-pro",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        },
+        {
+          "makespanSeconds": 28,
+          "costMicrounits": 10866,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "exact": {
+        "score": 43200520,
+        "makespanSeconds": 20,
+        "costMicrounits": 45126,
+        "route": [
+          [
+            "implement",
+            "deepseek",
+            "deepseek-v4-pro",
+            []
+          ],
+          [
+            "refactor",
+            "deepseek",
+            "deepseek-v4-pro",
+            [
+              "implement"
+            ]
+          ]
+        ]
+      },
+      "metaacoOptimalCount": 3,
+      "initializationOptimalCount": 0,
+      "solverSeeds": [
+        7,
+        11,
+        19,
+        23,
+        31
+      ],
+      "wallSeconds": 5.374721000000136
+    },
+    "7/A1/known": {
+      "catalogHash": "2bbdc632223f14ad877244aba0edc765771fd432fc69dd2054e200173cf0b654",
+      "rawAssignments": 10368,
+      "structurallyRejectedAssignments": 1728,
+      "uniqueRoutes": 2268,
+      "routePriorityEvaluations": 32076,
+      "feasibleRoutes": 2268,
+      "overBudgetRoutes": 0,
+      "minForecastRouteCostMicrounits": 10866,
+      "maxForecastRouteCostMicrounits": 203067,
+      "highestQualityRank": 666,
+      "qualityRanks": {
+        "500": 2262,
+        "333": 3,
+        "666": 3
+      },
+      "highestRankRoutes": 3,
+      "highestRankPareto": [
+        {
+          "makespanSeconds": 28,
+          "costMicrounits": 10866,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "allRouteParetoIgnoringQuality": [
+        {
+          "makespanSeconds": 20,
+          "costMicrounits": 45126,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-v4-pro",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-v4-pro",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        },
+        {
+          "makespanSeconds": 23,
+          "costMicrounits": 27479,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-v4-pro",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        },
+        {
+          "makespanSeconds": 28,
+          "costMicrounits": 10866,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "exact": {
+        "score": 28857962,
+        "makespanSeconds": 28,
+        "costMicrounits": 10866,
+        "route": [
+          [
+            "implement",
+            "deepseek",
+            "deepseek-flash",
+            []
+          ],
+          [
+            "refactor",
+            "deepseek",
+            "deepseek-flash",
+            [
+              "implement"
+            ]
+          ]
+        ]
+      },
+      "metaacoOptimalCount": 5,
+      "initializationOptimalCount": 5,
+      "solverSeeds": [
+        7,
+        11,
+        19,
+        23,
+        31
+      ],
+      "wallSeconds": 5.19300454200129
+    },
+    "7/A2/empty": {
+      "catalogHash": "a77782f1b00019e8b1a0bb66bb47aa705ff9a064e57ac3b6f96d22322d34f2d5",
+      "rawAssignments": 10368,
+      "structurallyRejectedAssignments": 1728,
+      "uniqueRoutes": 2268,
+      "routePriorityEvaluations": 32076,
+      "feasibleRoutes": 2268,
+      "overBudgetRoutes": 0,
+      "minForecastRouteCostMicrounits": 5888,
+      "maxForecastRouteCostMicrounits": 95181,
+      "highestQualityRank": 500,
+      "qualityRanks": {
+        "500": 2268
+      },
+      "highestRankRoutes": 2268,
+      "highestRankPareto": [
+        {
+          "makespanSeconds": 13,
+          "costMicrounits": 5888,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "allRouteParetoIgnoringQuality": [
+        {
+          "makespanSeconds": 13,
+          "costMicrounits": 5888,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "exact": {
+        "score": 43200513,
+        "makespanSeconds": 13,
+        "costMicrounits": 5888,
+        "route": [
+          [
+            "implement",
+            "deepseek",
+            "deepseek-flash",
+            []
+          ],
+          [
+            "refactor",
+            "deepseek",
+            "deepseek-flash",
+            [
+              "implement"
+            ]
+          ]
+        ]
+      },
+      "metaacoOptimalCount": 5,
+      "initializationOptimalCount": 5,
+      "solverSeeds": [
+        7,
+        11,
+        19,
+        23,
+        31
+      ],
+      "wallSeconds": 5.1256260000227485
+    },
+    "7/A2/known": {
+      "catalogHash": "a77782f1b00019e8b1a0bb66bb47aa705ff9a064e57ac3b6f96d22322d34f2d5",
+      "rawAssignments": 10368,
+      "structurallyRejectedAssignments": 1728,
+      "uniqueRoutes": 2268,
+      "routePriorityEvaluations": 32076,
+      "feasibleRoutes": 2268,
+      "overBudgetRoutes": 0,
+      "minForecastRouteCostMicrounits": 5888,
+      "maxForecastRouteCostMicrounits": 95181,
+      "highestQualityRank": 666,
+      "qualityRanks": {
+        "500": 2262,
+        "333": 3,
+        "666": 3
+      },
+      "highestRankRoutes": 3,
+      "highestRankPareto": [
+        {
+          "makespanSeconds": 13,
+          "costMicrounits": 5888,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "allRouteParetoIgnoringQuality": [
+        {
+          "makespanSeconds": 13,
+          "costMicrounits": 5888,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "exact": {
+        "score": 28857947,
+        "makespanSeconds": 13,
+        "costMicrounits": 5888,
+        "route": [
+          [
+            "implement",
+            "deepseek",
+            "deepseek-flash",
+            []
+          ],
+          [
+            "refactor",
+            "deepseek",
+            "deepseek-flash",
+            [
+              "implement"
+            ]
+          ]
+        ]
+      },
+      "metaacoOptimalCount": 5,
+      "initializationOptimalCount": 5,
+      "solverSeeds": [
+        7,
+        11,
+        19,
+        23,
+        31
+      ],
+      "wallSeconds": 5.127368249988649
+    },
+    "7/A3/empty": {
+      "catalogHash": "5b91073732bb9f9c871cd8e3c7b2a8ceefe31d5744b315f4126f2219a3e9898d",
+      "rawAssignments": 10368,
+      "structurallyRejectedAssignments": 1728,
+      "uniqueRoutes": 2268,
+      "routePriorityEvaluations": 32076,
+      "feasibleRoutes": 2268,
+      "overBudgetRoutes": 0,
+      "minForecastRouteCostMicrounits": 7452,
+      "maxForecastRouteCostMicrounits": 95181,
+      "highestQualityRank": 500,
+      "qualityRanks": {
+        "500": 2268
+      },
+      "highestRankRoutes": 2268,
+      "highestRankPareto": [
+        {
+          "makespanSeconds": 25,
+          "costMicrounits": 7452,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "allRouteParetoIgnoringQuality": [
+        {
+          "makespanSeconds": 25,
+          "costMicrounits": 7452,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "exact": {
+        "score": 43200525,
+        "makespanSeconds": 25,
+        "costMicrounits": 7452,
+        "route": [
+          [
+            "implement",
+            "deepseek",
+            "deepseek-flash",
+            []
+          ],
+          [
+            "refactor",
+            "deepseek",
+            "deepseek-flash",
+            [
+              "implement"
+            ]
+          ]
+        ]
+      },
+      "metaacoOptimalCount": 5,
+      "initializationOptimalCount": 5,
+      "solverSeeds": [
+        7,
+        11,
+        19,
+        23,
+        31
+      ],
+      "wallSeconds": 5.18112100000144
+    },
+    "7/A3/known": {
+      "catalogHash": "5b91073732bb9f9c871cd8e3c7b2a8ceefe31d5744b315f4126f2219a3e9898d",
+      "rawAssignments": 10368,
+      "structurallyRejectedAssignments": 1728,
+      "uniqueRoutes": 2268,
+      "routePriorityEvaluations": 32076,
+      "feasibleRoutes": 2268,
+      "overBudgetRoutes": 0,
+      "minForecastRouteCostMicrounits": 7452,
+      "maxForecastRouteCostMicrounits": 95181,
+      "highestQualityRank": 666,
+      "qualityRanks": {
+        "500": 2262,
+        "333": 3,
+        "666": 3
+      },
+      "highestRankRoutes": 3,
+      "highestRankPareto": [
+        {
+          "makespanSeconds": 25,
+          "costMicrounits": 7452,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "allRouteParetoIgnoringQuality": [
+        {
+          "makespanSeconds": 25,
+          "costMicrounits": 7452,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "exact": {
+        "score": 28857959,
+        "makespanSeconds": 25,
+        "costMicrounits": 7452,
+        "route": [
+          [
+            "implement",
+            "deepseek",
+            "deepseek-flash",
+            []
+          ],
+          [
+            "refactor",
+            "deepseek",
+            "deepseek-flash",
+            [
+              "implement"
+            ]
+          ]
+        ]
+      },
+      "metaacoOptimalCount": 5,
+      "initializationOptimalCount": 5,
+      "solverSeeds": [
+        7,
+        11,
+        19,
+        23,
+        31
+      ],
+      "wallSeconds": 5.33413499998278
+    },
+    "11/A0/empty": {
+      "catalogHash": "3ffb3399dc8522faeef0ab5a2f69e6d1e0bf0784877f210d2811a28d58e7b773",
+      "rawAssignments": 10368,
+      "structurallyRejectedAssignments": 1728,
+      "uniqueRoutes": 2268,
+      "routePriorityEvaluations": 32076,
+      "feasibleRoutes": 2268,
+      "overBudgetRoutes": 0,
+      "minForecastRouteCostMicrounits": 12714,
+      "maxForecastRouteCostMicrounits": 203067,
+      "highestQualityRank": 500,
+      "qualityRanks": {
+        "500": 2268
+      },
+      "highestRankRoutes": 2268,
+      "highestRankPareto": [
+        {
+          "makespanSeconds": 20,
+          "costMicrounits": 12714,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "allRouteParetoIgnoringQuality": [
+        {
+          "makespanSeconds": 20,
+          "costMicrounits": 12714,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "exact": {
+        "score": 43200520,
+        "makespanSeconds": 20,
+        "costMicrounits": 12714,
+        "route": [
+          [
+            "implement",
+            "deepseek",
+            "deepseek-flash",
+            []
+          ],
+          [
+            "refactor",
+            "deepseek",
+            "deepseek-flash",
+            [
+              "implement"
+            ]
+          ]
+        ]
+      },
+      "metaacoOptimalCount": 5,
+      "initializationOptimalCount": 5,
+      "solverSeeds": [
+        7,
+        11,
+        19,
+        23,
+        31
+      ],
+      "wallSeconds": 5.249404208007036
+    },
+    "11/A0/known": {
+      "catalogHash": "3ffb3399dc8522faeef0ab5a2f69e6d1e0bf0784877f210d2811a28d58e7b773",
+      "rawAssignments": 10368,
+      "structurallyRejectedAssignments": 1728,
+      "uniqueRoutes": 2268,
+      "routePriorityEvaluations": 32076,
+      "feasibleRoutes": 2268,
+      "overBudgetRoutes": 0,
+      "minForecastRouteCostMicrounits": 12714,
+      "maxForecastRouteCostMicrounits": 203067,
+      "highestQualityRank": 500,
+      "qualityRanks": {
+        "500": 2262,
+        "333": 6
+      },
+      "highestRankRoutes": 2262,
+      "highestRankPareto": [
+        {
+          "makespanSeconds": 20,
+          "costMicrounits": 12714,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "allRouteParetoIgnoringQuality": [
+        {
+          "makespanSeconds": 20,
+          "costMicrounits": 12714,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "exact": {
+        "score": 43200520,
+        "makespanSeconds": 20,
+        "costMicrounits": 12714,
+        "route": [
+          [
+            "implement",
+            "deepseek",
+            "deepseek-flash",
+            []
+          ],
+          [
+            "refactor",
+            "deepseek",
+            "deepseek-flash",
+            [
+              "implement"
+            ]
+          ]
+        ]
+      },
+      "metaacoOptimalCount": 5,
+      "initializationOptimalCount": 5,
+      "solverSeeds": [
+        7,
+        11,
+        19,
+        23,
+        31
+      ],
+      "wallSeconds": 5.27185545800603
+    },
+    "11/A1/empty": {
+      "catalogHash": "ee625d22c782c84439eafb3ab2979cf2ef83dab7c55d88dcd6fe47844e232780",
+      "rawAssignments": 10368,
+      "structurallyRejectedAssignments": 1728,
+      "uniqueRoutes": 2268,
+      "routePriorityEvaluations": 32076,
+      "feasibleRoutes": 2268,
+      "overBudgetRoutes": 0,
+      "minForecastRouteCostMicrounits": 12714,
+      "maxForecastRouteCostMicrounits": 160507,
+      "highestQualityRank": 500,
+      "qualityRanks": {
+        "500": 2268
+      },
+      "highestRankRoutes": 2268,
+      "highestRankPareto": [
+        {
+          "makespanSeconds": 20,
+          "costMicrounits": 12714,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "allRouteParetoIgnoringQuality": [
+        {
+          "makespanSeconds": 20,
+          "costMicrounits": 12714,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "exact": {
+        "score": 43200520,
+        "makespanSeconds": 20,
+        "costMicrounits": 12714,
+        "route": [
+          [
+            "implement",
+            "deepseek",
+            "deepseek-flash",
+            []
+          ],
+          [
+            "refactor",
+            "deepseek",
+            "deepseek-flash",
+            [
+              "implement"
+            ]
+          ]
+        ]
+      },
+      "metaacoOptimalCount": 5,
+      "initializationOptimalCount": 5,
+      "solverSeeds": [
+        7,
+        11,
+        19,
+        23,
+        31
+      ],
+      "wallSeconds": 5.783818750001956
+    },
+    "11/A1/known": {
+      "catalogHash": "ee625d22c782c84439eafb3ab2979cf2ef83dab7c55d88dcd6fe47844e232780",
+      "rawAssignments": 10368,
+      "structurallyRejectedAssignments": 1728,
+      "uniqueRoutes": 2268,
+      "routePriorityEvaluations": 32076,
+      "feasibleRoutes": 2268,
+      "overBudgetRoutes": 0,
+      "minForecastRouteCostMicrounits": 12714,
+      "maxForecastRouteCostMicrounits": 160507,
+      "highestQualityRank": 500,
+      "qualityRanks": {
+        "500": 2262,
+        "333": 6
+      },
+      "highestRankRoutes": 2262,
+      "highestRankPareto": [
+        {
+          "makespanSeconds": 20,
+          "costMicrounits": 12714,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "allRouteParetoIgnoringQuality": [
+        {
+          "makespanSeconds": 20,
+          "costMicrounits": 12714,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "exact": {
+        "score": 43200520,
+        "makespanSeconds": 20,
+        "costMicrounits": 12714,
+        "route": [
+          [
+            "implement",
+            "deepseek",
+            "deepseek-flash",
+            []
+          ],
+          [
+            "refactor",
+            "deepseek",
+            "deepseek-flash",
+            [
+              "implement"
+            ]
+          ]
+        ]
+      },
+      "metaacoOptimalCount": 5,
+      "initializationOptimalCount": 5,
+      "solverSeeds": [
+        7,
+        11,
+        19,
+        23,
+        31
+      ],
+      "wallSeconds": 5.337900333019206
+    },
+    "11/A2/empty": {
+      "catalogHash": "a77782f1b00019e8b1a0bb66bb47aa705ff9a064e57ac3b6f96d22322d34f2d5",
+      "rawAssignments": 10368,
+      "structurallyRejectedAssignments": 1728,
+      "uniqueRoutes": 2268,
+      "routePriorityEvaluations": 32076,
+      "feasibleRoutes": 2268,
+      "overBudgetRoutes": 0,
+      "minForecastRouteCostMicrounits": 5888,
+      "maxForecastRouteCostMicrounits": 95181,
+      "highestQualityRank": 500,
+      "qualityRanks": {
+        "500": 2268
+      },
+      "highestRankRoutes": 2268,
+      "highestRankPareto": [
+        {
+          "makespanSeconds": 13,
+          "costMicrounits": 5888,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "allRouteParetoIgnoringQuality": [
+        {
+          "makespanSeconds": 13,
+          "costMicrounits": 5888,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "exact": {
+        "score": 43200513,
+        "makespanSeconds": 13,
+        "costMicrounits": 5888,
+        "route": [
+          [
+            "implement",
+            "deepseek",
+            "deepseek-flash",
+            []
+          ],
+          [
+            "refactor",
+            "deepseek",
+            "deepseek-flash",
+            [
+              "implement"
+            ]
+          ]
+        ]
+      },
+      "metaacoOptimalCount": 5,
+      "initializationOptimalCount": 5,
+      "solverSeeds": [
+        7,
+        11,
+        19,
+        23,
+        31
+      ],
+      "wallSeconds": 5.141432624979643
+    },
+    "11/A2/known": {
+      "catalogHash": "a77782f1b00019e8b1a0bb66bb47aa705ff9a064e57ac3b6f96d22322d34f2d5",
+      "rawAssignments": 10368,
+      "structurallyRejectedAssignments": 1728,
+      "uniqueRoutes": 2268,
+      "routePriorityEvaluations": 32076,
+      "feasibleRoutes": 2268,
+      "overBudgetRoutes": 0,
+      "minForecastRouteCostMicrounits": 5888,
+      "maxForecastRouteCostMicrounits": 95181,
+      "highestQualityRank": 500,
+      "qualityRanks": {
+        "500": 2262,
+        "333": 6
+      },
+      "highestRankRoutes": 2262,
+      "highestRankPareto": [
+        {
+          "makespanSeconds": 13,
+          "costMicrounits": 5888,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "allRouteParetoIgnoringQuality": [
+        {
+          "makespanSeconds": 13,
+          "costMicrounits": 5888,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "exact": {
+        "score": 43200513,
+        "makespanSeconds": 13,
+        "costMicrounits": 5888,
+        "route": [
+          [
+            "implement",
+            "deepseek",
+            "deepseek-flash",
+            []
+          ],
+          [
+            "refactor",
+            "deepseek",
+            "deepseek-flash",
+            [
+              "implement"
+            ]
+          ]
+        ]
+      },
+      "metaacoOptimalCount": 5,
+      "initializationOptimalCount": 5,
+      "solverSeeds": [
+        7,
+        11,
+        19,
+        23,
+        31
+      ],
+      "wallSeconds": 5.284839333005948
+    },
+    "11/A3/empty": {
+      "catalogHash": "3e1fa03aa21ee19eb5b1b1ada54f7c40cbd47c3b1765614145aff5bac24cdb7e",
+      "rawAssignments": 10368,
+      "structurallyRejectedAssignments": 1728,
+      "uniqueRoutes": 2268,
+      "routePriorityEvaluations": 32076,
+      "feasibleRoutes": 2268,
+      "overBudgetRoutes": 0,
+      "minForecastRouteCostMicrounits": 5888,
+      "maxForecastRouteCostMicrounits": 102830,
+      "highestQualityRank": 500,
+      "qualityRanks": {
+        "500": 2268
+      },
+      "highestRankRoutes": 2268,
+      "highestRankPareto": [
+        {
+          "makespanSeconds": 13,
+          "costMicrounits": 5888,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "allRouteParetoIgnoringQuality": [
+        {
+          "makespanSeconds": 13,
+          "costMicrounits": 5888,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "exact": {
+        "score": 43200513,
+        "makespanSeconds": 13,
+        "costMicrounits": 5888,
+        "route": [
+          [
+            "implement",
+            "deepseek",
+            "deepseek-flash",
+            []
+          ],
+          [
+            "refactor",
+            "deepseek",
+            "deepseek-flash",
+            [
+              "implement"
+            ]
+          ]
+        ]
+      },
+      "metaacoOptimalCount": 5,
+      "initializationOptimalCount": 5,
+      "solverSeeds": [
+        7,
+        11,
+        19,
+        23,
+        31
+      ],
+      "wallSeconds": 5.1213468330097385
+    },
+    "11/A3/known": {
+      "catalogHash": "3e1fa03aa21ee19eb5b1b1ada54f7c40cbd47c3b1765614145aff5bac24cdb7e",
+      "rawAssignments": 10368,
+      "structurallyRejectedAssignments": 1728,
+      "uniqueRoutes": 2268,
+      "routePriorityEvaluations": 32076,
+      "feasibleRoutes": 2268,
+      "overBudgetRoutes": 0,
+      "minForecastRouteCostMicrounits": 5888,
+      "maxForecastRouteCostMicrounits": 102830,
+      "highestQualityRank": 500,
+      "qualityRanks": {
+        "500": 2262,
+        "333": 6
+      },
+      "highestRankRoutes": 2262,
+      "highestRankPareto": [
+        {
+          "makespanSeconds": 13,
+          "costMicrounits": 5888,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "allRouteParetoIgnoringQuality": [
+        {
+          "makespanSeconds": 13,
+          "costMicrounits": 5888,
+          "count": 1,
+          "representativeRoute": [
+            [
+              "implement",
+              "deepseek",
+              "deepseek-flash",
+              []
+            ],
+            [
+              "refactor",
+              "deepseek",
+              "deepseek-flash",
+              [
+                "implement"
+              ]
+            ]
+          ]
+        }
+      ],
+      "exact": {
+        "score": 43200513,
+        "makespanSeconds": 13,
+        "costMicrounits": 5888,
+        "route": [
+          [
+            "implement",
+            "deepseek",
+            "deepseek-flash",
+            []
+          ],
+          [
+            "refactor",
+            "deepseek",
+            "deepseek-flash",
+            [
+              "implement"
+            ]
+          ]
+        ]
+      },
+      "metaacoOptimalCount": 5,
+      "initializationOptimalCount": 5,
+      "solverSeeds": [
+        7,
+        11,
+        19,
+        23,
+        31
+      ],
+      "wallSeconds": 5.592963167000562
+    }
+  }
+}
