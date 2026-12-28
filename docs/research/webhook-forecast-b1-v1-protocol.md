@@ -73,7 +73,10 @@ Primary failure count, no-success и all-failed histories не
 success у обеих сторон, уменьшение cost-to-success ≥10% при
 равной или большей observed success coverage; сравнения
 A2/A0, A1/A0, A3/A2, A0/S и E/A3. При censored pairs сравнение
-цен отдельно, без импутации. Время анализировать отдельно.
+цен отдельно, без импутации. При незавершённых histories одного
+из paired arms descriptive threshold остаётся null до полного
+сравнения. Время анализировать отдельно и учитывать построение
+sealed history/forecast в predispatch elapsed time.
 Два seed и один known task — диагностический пилот; статистический
 вывод об обобщении, вывод о baseline superiority и H2 across tasks
 требуют независимых задач и большей выборки. Полные семь baseline
@@ -93,6 +96,24 @@ structural start без ColonyManager, исходный MetaACO не измен�
 На 80/80 B0/B0q ячейках результат S точно совпал с начальным
 candidate. 10 targeted Node tests (включая synthetic end-to-end
 workflow), 16 Python skill decision tests и 3 B1 matrix tests
-прошли. Полная регрессия выполняется. B1 execution runner с
-arm/seed isolation и online policies ещё предстоит подключить;
-до этого нет executable paid launch.
+прошли. Полная регрессия source d3cb041: 210 Node unit, 48/49
+integration (одна Docker-проверка локально skipped), 41 Python,
+data verification и diff passed. Source отправлен в PR.
+
+Подключён B1 execution runner: один transactional series ledger,
+12 sealed arm/seed lineages, новый версионированный B1 forecast
+policy (A1 compatible empty prior, A2 frozen, A3/E legacy + own past),
+pinned predispatch decisions, дозапись summary по каждой попытке,
+ход censoring и pairwise metrics. B1 отклоняет несовместимый или
+изменённый legacy prior до dispatch. Нулевой запас бюджета
+проверен: все 12 histories censored без вызовов. Synthetic smoke с
+cap $2.704882: одна успешная попытка S/11, 2 calls, затем остановка
+по reserve floor, учёт полный. Unit tests B1 и совместимости A
+прошли, default launcher preview воспроизвёл 48/312/$1.200864.
+
+Выполняется полная local regression с 48-attempt synthetic B1.
+После подтверждения — pinned source/archive и полный synthetic
+Docker на Lenovo. Платный launcher с explicit execute, свежим
+output, source provenance, отдельным budget cap и WSL2 guard
+доступен в examples/run-webhook-forecast-b1.js; до отдельного
+согласования B1 оплачиваемые вызовы запрещены.

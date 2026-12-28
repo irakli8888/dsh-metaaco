@@ -216,7 +216,8 @@ least-observed, количество отличий от B0q, структуру
   $1.200864 прогнозируемого API cost, proposed cap $5, reserve
   floor $2.704882. Реальные adaptive/free round routes ещё неизвестны.
   [Preview](data/webhook-forecast-b1-v1-preview.json) выполнен
-  через готовый oracle planner. Следующий implementation gate —
-  shared series ledger + отдельные arm/seed manifests + sealed
-  node quality/cost/time learning, synthetic full B1, Lenovo
-  Docker preflight. Нового платного допуска нет.
+  через готовый oracle planner. B1 runner подключён: shared series ledger, отдельные arm/seed
+  manifests, sealed node quality/cost/time learning и censored
+  matched endpoints. Следующий gate — full local synthetic
+  B1 и regression, затем Lenovo Docker preflight.
+  Нового платного допуска нет.

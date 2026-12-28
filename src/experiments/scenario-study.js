@@ -53,7 +53,7 @@ export function prepareScenarioJob(scenario,{method='metaaco',seed=7}={}) {
 
 // Pin the exact per-node forecast inputs before dispatch, including skipped
 // availability filtering. All fields here are forecasts, pinned before execution.
-function pinNodeForecasts(job, plan, skills, selection, applied = null) {
+function pinNodeForecasts(job, plan, skills, selection, applied = null, nodeForecastPolicy = null) {
   const nodes = plan.tasks.map(task => {
     const matching = skills[task.id]?.filter(route => route.model.provider === task.model.provider
       && route.model.model === task.model.model && route.prompt === task.prompt) ?? []
@@ -80,7 +80,7 @@ function pinNodeForecasts(job, plan, skills, selection, applied = null) {
     }
   })
   const analysis = analyzeTask(job.scenario.request)
-  return { schemaVersion: 1, scenarioJobVersion: job.schemaVersion, source: applied ? 'adaptive-node-forecasts-v1' : job.forecastSource ?? null,
+  return { schemaVersion: 1, scenarioJobVersion: job.schemaVersion, source: applied ? nodeForecastPolicy.protocol : job.forecastSource ?? null,
     taskContext: { classification: analysis.classification, stack: analysis.stack, descriptionBytes: Buffer.byteLength(job.scenario.request.description),
       sourceBytes: Object.values(job.scenario.baseSnapshot.files).reduce((n, content) => n + Buffer.byteLength(content), 0) },
     nodes }
@@ -118,7 +118,7 @@ export async function planScenarioJob(job,{signal,training=null,nodeForecastPoli
       const selection=JSON.parse(stdout)
       const byId=new Map(selection.problem.plan.tasks.map(task=>[task.id,task]))
       const plan=validateDag({...selection.problem.plan,tasks:selection.dispatchOrder.map(id=>byId.get(id))})
-      return {plan,selection,catalogFilter,nodeForecasts:pinNodeForecasts(job,plan,skills,selection,applied),
+      return {plan,selection,catalogFilter,nodeForecasts:pinNodeForecasts(job,plan,skills,selection,applied,nodeForecastPolicy),
         ...(applied?{nodeForecastPolicy,forecastCatalog:applied.catalog}:{})}
     }finally{await rm(dir,{recursive:true,force:true})}
   }

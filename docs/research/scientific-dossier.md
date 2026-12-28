@@ -911,3 +911,19 @@ model/layout в двух initial rounds, только E explores в round 2.
 312 max calls, cold-start 144 calls/$1.200864. Runner с sealed
 per-arm learning и series ledger остаётся следующим implementation
 gate; отдельного разрешения для B1 нет. Платные вызовы 0.
+
+### 2026-12-28 — подключение B1 runner
+
+Регрессия source d3cb041 passed: 210 unit, 48/49 integration
+(одна локальная Docker skip), 41 Python, data validation.
+Опубликовано в PR. B1 [протокол](webhook-forecast-b1-v1-protocol.md):
+добавлены 12 независимых arm/seed Feedback lineages в общий
+series ledger; A1 использует compatible empty prior без legacy
+observations, A2 frozen prior, A3/E только prior + собственные
+завершённые B1 measurements. Пинятся решения, prior hashes,
+metadata и checkpoint metrics/censoring; default preview
+проверил 48 attempts/312 max calls/$1.200864 cold-start.
+Synthetic reserve-stop 0 attempts и stop после 1 successful S/11
+(2 mocked calls) прошли; paid calls 0. Далее local full synthetic
+B1 и regression, затем новый Lenovo Docker preflight и только
+отдельно авторизованное paid execution. H2 не проверена.

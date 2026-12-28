@@ -1,6 +1,7 @@
 import { canonicalJson, fields } from '../contracts/bank.js'
 import { hash } from '../selector/contracts.js'
 import { readFeedback } from '../feedback/index.js'
+import { WEBHOOK_B1_ID, WEBHOOK_B1_TASK_ID, webhookB1Cell, webhookB1Forecast } from './webhook-forecast-b1-contract.js'
 import { calibrationCompatibility, extractNodeCalibrationObservations, predictNodeForecast, summarizeNodeCalibration } from './node-calibration.js'
 
 export const ADAPTIVE_NODE_FORECAST_ID = 'adaptive-node-forecasts-v1'
@@ -22,28 +23,35 @@ function priorCandidate(candidate) {
   return candidate
 }
 
-function historyFor({ bank, feedback, decisions, seed, priorArtifactHash, priorCutoff }) {
+function historyFor({ bank, feedback, decisions, seed, priorArtifactHash, priorCutoff, b1 = null }) {
   if (!bank || !feedback || !(decisions instanceof Map) || !Number.isInteger(seed)) throw new Error('Adaptive forecasts require sealed training lineage')
   const { revision, snapshot } = readFeedback(bank, feedback)
-  if (revision.manifest.mode !== 'online-train' || revision.manifest.experimentId !== `${ADAPTIVE_NODE_FORECAST_ID}/seed-${seed}`
-    || revision.policy.revision !== ADAPTIVE_NODE_FORECAST_ID
-    || snapshot.trainingTaskIds.some(id => !id.endsWith('-seed-' + seed))) {
+  const protocol = b1 ? WEBHOOK_B1_ID : ADAPTIVE_NODE_FORECAST_ID
+  const cell = b1 ? webhookB1Cell(b1.arm, seed) : null
+  if (revision.manifest.mode !== 'online-train' || revision.manifest.experimentId !== (cell?.experimentId ?? `${protocol}/seed-${seed}`)
+    || revision.policy.revision !== protocol
+    || (cell ? canonicalJson(snapshot.trainingTaskIds) !== canonicalJson([cell.taskId])
+      : snapshot.trainingTaskIds.some(id => !id.endsWith('-seed-' + seed)))) {
     throw new Error('Adaptive forecast training lineage differs from seed/protocol')
   }
   const observations = [], exclusions = []
   for (const record of snapshot.records) {
     const decision = decisions.get(record.attemptId)
     if (!decision || decision.attemptId !== record.attemptId || decision.taskId !== record.taskId
-      || decision.taskId !== `${decision.logicalTaskId}-seed-${seed}`
-      || decision.seed !== seed || decision.protocol !== ADAPTIVE_NODE_FORECAST_ID
+      || (cell ? decision.taskId !== cell.taskId || decision.arm !== b1.arm || decision.logicalTaskId !== WEBHOOK_B1_TASK_ID
+        : decision.taskId !== `${decision.logicalTaskId}-seed-${seed}`)
+      || decision.seed !== seed || decision.protocol !== protocol
       || decision.planned.nodeForecastPolicy?.priorArtifactHash !== priorArtifactHash
       || !snapshot.trainingTaskIds.includes(record.taskId)) throw new Error('Adaptive forecast history differs from pinned train decision')
     const { decisionHash, ...decisionPayload } = decision
     if (decisionHash !== hash(decisionPayload)) throw new Error('Invalid pinned adaptive decision hash')
     validateNodeForecastPolicy(decision.planned.nodeForecastPolicy)
-    if (decision.planned.nodeForecastPolicy.mode !== 'adaptive' || decision.planned.nodeForecastPolicy.history.seed !== seed
-      || canonicalJson(decision.planned.nodeForecastPolicy.history.feedback) !== canonicalJson(decision.history)
-      || Date.parse(decision.planned.nodeForecastPolicy.history.cutoff) > Date.parse(record.finishedAt)
+    const previous = decision.planned.nodeForecastPolicy
+    if (previous.mode !== 'adaptive' || previous.protocol !== protocol || previous.history.seed !== seed
+      || (b1 && (previous.arm !== b1.arm || previous.seed !== seed || previous.history.arm !== b1.arm
+        || canonicalJson(previous.prior) !== canonicalJson(b1.prior)))
+      || canonicalJson(previous.history.feedback) !== canonicalJson(decision.history)
+      || Date.parse(previous.history.cutoff) > Date.parse(record.finishedAt)
       || Date.parse(record.finishedAt) < Date.parse(priorCutoff)) {
       throw new Error('Adaptive forecast history contains incompatible prior selection')
     }
@@ -55,8 +63,14 @@ function historyFor({ bank, feedback, decisions, seed, priorArtifactHash, priorC
     observations.push(...measured.observations)
     exclusions.push(...measured.exclusions)
   }
-  return { schemaVersion: 1, seed, feedback, snapshotId: snapshot.snapshotId, cutoff: snapshot.cutoff,
+  return { schemaVersion: 1, seed, ...(b1 ? { arm: b1.arm } : {}), feedback, snapshotId: snapshot.snapshotId, cutoff: snapshot.cutoff,
     attemptIds: snapshot.records.map(r => r.attemptId), observations, exclusions }
+}
+
+function uniquePriorSources(prior) {
+  const sourceRows = prior.observations.map(({ role, provider, model, modelRevision, promptContract, tariffHash, sourceStudyId }) =>
+    ({ role, provider, model, modelRevision, promptContract, tariffHash, sourceStudyId }))
+  return [...new Map(sourceRows.map(row => [canonicalJson(row), row])).values()]
 }
 
 /** Frozen mode has no online data. Adaptive mode derives its history only from a sealed seed's Feedback. */
@@ -64,9 +78,7 @@ export function createNodeForecastPolicy(candidate, { mode = 'frozen', bank, fee
   const prior = priorCandidate(candidate)
   if (!['frozen', 'adaptive'].includes(mode)) throw new Error('Unsupported node forecast mode')
   const history = mode === 'adaptive' ? historyFor({ bank, feedback, decisions, seed, priorArtifactHash: prior.artifactHash, priorCutoff: prior.scope.cutoff }) : null
-  const sourceRows = prior.observations.map(({ role, provider, model, modelRevision, promptContract, tariffHash, sourceStudyId }) =>
-    ({ role, provider, model, modelRevision, promptContract, tariffHash, sourceStudyId }))
-  const sources = [...new Map(sourceRows.map(row => [canonicalJson(row), row])).values()]
+  const sources = uniquePriorSources(prior)
   const payload = {
     schemaVersion: 1, protocol: ADAPTIVE_NODE_FORECAST_ID, mode, priorArtifactHash: prior.artifactHash,
     prior: structuredClone(prior.calibration),
@@ -76,13 +88,42 @@ export function createNodeForecastPolicy(candidate, { mode = 'frozen', bank, fee
   return { ...payload, policyHash: hash(payload) }
 }
 
+/** B1 preserves the fixed heuristic in A1; the legacy artifact only supplies compatibility there. */
+export function createWebhookB1ForecastPolicy(candidate, { arm, seed, bank, feedback, decisions } = {}) {
+  webhookB1Cell(arm, seed)
+  const forecast = webhookB1Forecast(arm)
+  if (!forecast.adaptive && forecast.initial === 'fixed') return null
+  const legacy = priorCandidate(candidate)
+  const prior = forecast.initial === 'legacy' ? structuredClone(legacy.calibration) : summarizeNodeCalibration([], legacy.calibration.compatibility)
+  const priorArtifactHash = forecast.initial === 'legacy' ? legacy.artifactHash : null
+  const history = forecast.adaptive ? historyFor({ bank, feedback, decisions, seed, priorArtifactHash,
+    priorCutoff: priorArtifactHash ? legacy.scope.cutoff : '2000-01-01T00:00:00.000Z', b1: { arm, prior } }) : null
+  const payload = { schemaVersion: 1, protocol: WEBHOOK_B1_ID, arm, seed,
+    mode: forecast.adaptive ? 'adaptive' : 'frozen', priorArtifactHash, prior,
+    sources: priorArtifactHash ? uniquePriorSources(legacy) : [], history }
+  return { ...payload, policyHash: hash(payload) }
+}
+
 function validateNodeForecastPolicy(policy) {
-  fields(policy, ['schemaVersion', 'protocol', 'mode', 'priorArtifactHash', 'prior', 'sources', 'history', 'policyHash'], 'Node forecast policy')
+  const b1 = policy?.protocol === WEBHOOK_B1_ID
+  fields(policy, ['schemaVersion', 'protocol', 'mode', 'priorArtifactHash', 'prior', 'sources', 'history', 'policyHash',
+    ...(b1 ? ['arm', 'seed'] : [])], 'Node forecast policy')
   const { policyHash, ...payload } = policy ?? {}
-  if (policy?.schemaVersion !== 1 || policy.protocol !== ADAPTIVE_NODE_FORECAST_ID
+  if (policy?.schemaVersion !== 1 || (!b1 && policy.protocol !== ADAPTIVE_NODE_FORECAST_ID)
     || !['frozen', 'adaptive'].includes(policy.mode) || policyHash !== hash(payload)
     || (policy.mode === 'adaptive' ? policy.history?.schemaVersion !== 1 : policy.history !== null)) {
     throw new Error('Invalid node forecast policy hash or mode')
+  }
+  if (b1) {
+    webhookB1Cell(policy.arm, policy.seed)
+    const expected = webhookB1Forecast(policy.arm)
+    if ((!expected.adaptive && expected.initial === 'fixed') || policy.mode !== (expected.adaptive ? 'adaptive' : 'frozen')
+      || (expected.initial === 'fixed' ? policy.priorArtifactHash !== null || policy.prior.observationCount !== 0
+        || policy.sources.length !== 0 || canonicalJson(policy.prior) !== canonicalJson(summarizeNodeCalibration([], policy.prior.compatibility))
+        : typeof policy.priorArtifactHash !== 'string')
+      || (policy.history && (policy.history.arm !== policy.arm || policy.history.seed !== policy.seed))) {
+      throw new Error('Invalid B1 forecast policy scope')
+    }
   }
 }
 
@@ -90,6 +131,10 @@ export async function applyNodeForecastPolicy(job, skills, policy) {
   validateNodeForecastPolicy(policy)
   if (job.method !== 'metaaco' || job.schemaVersion !== 3) throw new Error('Adaptive node forecasts require a typed MetaACO scenario')
   const compatibility = await calibrationCompatibility()
+  if (policy.protocol === WEBHOOK_B1_ID && (job.scenario.request.taskId !== WEBHOOK_B1_TASK_ID
+    || canonicalJson(policy.prior.compatibility) !== canonicalJson(compatibility))) {
+    throw new Error('Incompatible Webhook B1 forecast policy')
+  }
   const past = policy.history?.observations ?? []
   const forecasts = {}, adjusted = {}
   for (const [skillId, routes] of Object.entries(skills)) {
