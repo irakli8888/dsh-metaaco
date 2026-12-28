@@ -820,3 +820,21 @@ exact score уже достигался initial structural candidate в 10/10 с
 Эти данные не доказывают отдельный вклад ACO сверх structural heuristic.
 Нет новых paid calls. H1a/H2 требуют отдельного исследования A/B;
 раздел 5 чек-листа закрыт с указанием границ offline проверки.
+
+
+### 2026-12-28 — решение владельца о фокусе на сложном Webhook-сценарии
+
+[Постоянный контекст и изменённый план](webhook-focused-research-decision.md),
+база `35b535d`. Основная задача дальнейшего развития adaptive-node-forecasts —
+Webhook Delivery Service `webhook-retry-v3`, ранее протестированный на Lenovo
+в pilot v3 от 21 ноября. Применимость MetaACO к сложным задачам — гипотеза,
+выбранная владельцем как приоритет; результаты пилота и локального поиска
+не устанавливают преимущество. Очередь/ledger/cache сохраняют роль источников
+initial priors. Первый предстоящий шаг — новый Webhook v3 train/development
+wrapper и offline preflight, затем A0/A1/A2/A3 shadow forecasts на одних
+измерениях. Separate B сравнит реальные fixed/frozen/adaptive MetaACO,
+structural initialization и обязательные baseline; независимые новые
+Webhook-domain задачи нужны для frozen переноса. Прежний pilot и
+его scope сохраняются, все новые paid вызовы только на Lenovo/WSL2
+после отдельного разрешения и cap. Чек-лист и AGENTS содержат ссылку на
+решение; уже выполненные этапы и научная интерпретация не пересмотрены.
