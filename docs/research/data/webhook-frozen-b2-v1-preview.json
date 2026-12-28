@@ -1,0 +1,4680 @@
+{
+  "schemaVersion": 1,
+  "protocol": "webhook-frozen-b2-v1",
+  "paidCalls": 0,
+  "taskId": "webhook-retry-v3-frozen-b2-eval-v1",
+  "taskHashes": {
+    "baseSnapshot": "908b883e19c29b03a444824ae79149695f569374502c8017a7f149c7c9e3e5da",
+    "testSpec": "b8caa792303533e6119500ad5a847a839e063eb06e6657538df318c99042452e",
+    "contracts": "fad03da2e570983374e445bd5f43914d292ef1666f32a3382f69d289a7bcfd75",
+    "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+  },
+  "sourceAuditHashes": {
+    "A": "de69348d9ce644a06ee48dca5f5fc62603b76fca075da7384a9a54f57ac314c7",
+    "B1": "64dfb58904cbb39b74314760fac2ad228c909855090d4198bbe2b318821d260e"
+  },
+  "priorArtifactHash": "1109c9bb0076be2c6e812f0ff891188ca811152a7e174880b14bd5a497f1e58c",
+  "historyHash": "53e0705f70f68b1b1ba7b8f71e39dbd45555f5f8646702fab3fdca0d5eceacba",
+  "qualityEvidenceHash": "659c342c303306ac233d982804dc4a2efaf2bfb7f4e2686485aeb35e5cc33428",
+  "trainingAttempts": 60,
+  "trainingSuccesses": 30,
+  "trainingObservations": 162,
+  "qualityEvidence": [
+    {
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "attempts": 24,
+      "successes": 20
+    },
+    {
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "attempts": 8,
+      "successes": 1
+    },
+    {
+      "route": [
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate"
+          ]
+        ]
+      ],
+      "attempts": 7,
+      "successes": 5
+    },
+    {
+      "route": [
+        [
+          "design",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate"
+          ]
+        ]
+      ],
+      "attempts": 7,
+      "successes": 0
+    },
+    {
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "attempts": 1,
+      "successes": 1
+    },
+    {
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "attempts": 1,
+      "successes": 0
+    },
+    {
+      "route": [
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate"
+          ]
+        ]
+      ],
+      "attempts": 1,
+      "successes": 0
+    },
+    {
+      "route": [
+        [
+          "design",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate"
+          ]
+        ]
+      ],
+      "attempts": 1,
+      "successes": 0
+    },
+    {
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "attempts": 1,
+      "successes": 0
+    },
+    {
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "attempts": 1,
+      "successes": 0
+    },
+    {
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ]
+      ],
+      "attempts": 1,
+      "successes": 0
+    },
+    {
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ]
+      ],
+      "attempts": 1,
+      "successes": 0
+    },
+    {
+      "route": [
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "attempts": 3,
+      "successes": 2
+    },
+    {
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "attempts": 2,
+      "successes": 0
+    },
+    {
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "attempts": 1,
+      "successes": 1
+    }
+  ],
+  "catalogHash": "2ff96fae74123a8b3f04f4da29489f134de5bcb4f1f282246ce3305588d8c156",
+  "catalog": {
+    "uniqueRoutes": 2268,
+    "routePriorityEvaluations": 32076,
+    "rawAssignments": 10368,
+    "rejectedAssignments": 1728
+  },
+  "modes": [
+    "random",
+    "fixed",
+    "cheapest",
+    "historical-best",
+    "contextual-bandit",
+    "metaaco-without-bank",
+    "metaaco-with-bank",
+    "structural-only",
+    "calibrated-with-bank",
+    "updated-with-bank",
+    "direct-flash",
+    "direct-pro"
+  ],
+  "seeds": [
+    7,
+    11,
+    19,
+    23,
+    31
+  ],
+  "repeats": 3,
+  "choices": [
+    {
+      "seed": 7,
+      "mode": "random",
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "analyze",
+        "design",
+        "implement-a",
+        "implement-b",
+        "implement-c",
+        "write-tests",
+        "integrate",
+        "refactor"
+      ],
+      "executionHash": "4946dfcddc60abedf498ba8a7f35110ee35b5d986635a6733fc1c53afcd7b7a4",
+      "estimatedCostMicrounits": 99474,
+      "estimatedWallTimeMs": 60000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 1.1225000000001728
+    },
+    {
+      "seed": 7,
+      "mode": "fixed",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.9011250000000928
+    },
+    {
+      "seed": 7,
+      "mode": "cheapest",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.8590830000000551
+    },
+    {
+      "seed": 7,
+      "mode": "historical-best",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "review",
+        "refactor"
+      ],
+      "executionHash": "ca5926f4459ee33eaa3444a724ed2178bf1aa27836da0a381105af8d573f9f93",
+      "estimatedCostMicrounits": 19071,
+      "estimatedWallTimeMs": 30000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 2.1852910000000065
+    },
+    {
+      "seed": 7,
+      "mode": "contextual-bandit",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 4.810666999999967
+    },
+    {
+      "seed": 7,
+      "mode": "metaaco-without-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": 43200520,
+      "evaluations": 100,
+      "selectionWallTimeMs": 75.77333299999987
+    },
+    {
+      "seed": 7,
+      "mode": "metaaco-with-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": 16675413,
+      "evaluations": 100,
+      "selectionWallTimeMs": 68.99541700000009
+    },
+    {
+      "seed": 7,
+      "mode": "structural-only",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": 16675413,
+      "evaluations": 1,
+      "selectionWallTimeMs": 44.2917080000002
+    },
+    {
+      "seed": 7,
+      "mode": "calibrated-with-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 5888,
+      "estimatedWallTimeMs": 13000,
+      "score": 16675406,
+      "evaluations": 100,
+      "selectionWallTimeMs": 69.71441700000014
+    },
+    {
+      "seed": 7,
+      "mode": "updated-with-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 8084,
+      "estimatedWallTimeMs": 27000,
+      "score": 16675420,
+      "evaluations": 100,
+      "selectionWallTimeMs": 75.0197919999996
+    },
+    {
+      "seed": 7,
+      "mode": "direct-flash",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ]
+      ],
+      "dispatchOrder": [
+        "implement"
+      ],
+      "executionHash": "435848a8a4e35df889b0614bb62ebb8dcf324cff1817163fb6b0950d4adf94c6",
+      "estimatedCostMicrounits": 6357,
+      "estimatedWallTimeMs": 10000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.49083299999983865
+    },
+    {
+      "seed": 7,
+      "mode": "direct-pro",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ]
+      ],
+      "dispatchOrder": [
+        "implement"
+      ],
+      "executionHash": "97ab321c63cf2a58413f789103c56c2ce3987b17c5c41aaa5e3219f1de4fe9cc",
+      "estimatedCostMicrounits": 22563,
+      "estimatedWallTimeMs": 10000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.37804200000027777
+    },
+    {
+      "seed": 11,
+      "mode": "random",
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "analyze",
+        "design",
+        "implement-a",
+        "implement-b",
+        "implement-c",
+        "write-tests",
+        "integrate",
+        "refactor"
+      ],
+      "executionHash": "4d9c9569cdfca29125886c39a932ee6cad1be2d800ec34dbaddc6538e9d9df52",
+      "estimatedCostMicrounits": 99474,
+      "estimatedWallTimeMs": 60000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.8329579999999623
+    },
+    {
+      "seed": 11,
+      "mode": "fixed",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.7307079999995949
+    },
+    {
+      "seed": 11,
+      "mode": "cheapest",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.7199999999997999
+    },
+    {
+      "seed": 11,
+      "mode": "historical-best",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "review",
+        "refactor"
+      ],
+      "executionHash": "ca5926f4459ee33eaa3444a724ed2178bf1aa27836da0a381105af8d573f9f93",
+      "estimatedCostMicrounits": 19071,
+      "estimatedWallTimeMs": 30000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 1.3835419999995793
+    },
+    {
+      "seed": 11,
+      "mode": "contextual-bandit",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 3.932083000000148
+    },
+    {
+      "seed": 11,
+      "mode": "metaaco-without-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": 43200520,
+      "evaluations": 100,
+      "selectionWallTimeMs": 68.294625
+    },
+    {
+      "seed": 11,
+      "mode": "metaaco-with-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": 16675413,
+      "evaluations": 100,
+      "selectionWallTimeMs": 66.97691600000007
+    },
+    {
+      "seed": 11,
+      "mode": "structural-only",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": 16675413,
+      "evaluations": 1,
+      "selectionWallTimeMs": 43.95679199999995
+    },
+    {
+      "seed": 11,
+      "mode": "calibrated-with-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 5888,
+      "estimatedWallTimeMs": 13000,
+      "score": 16675406,
+      "evaluations": 100,
+      "selectionWallTimeMs": 68.67945800000007
+    },
+    {
+      "seed": 11,
+      "mode": "updated-with-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 8084,
+      "estimatedWallTimeMs": 27000,
+      "score": 16675420,
+      "evaluations": 100,
+      "selectionWallTimeMs": 73.8097499999999
+    },
+    {
+      "seed": 11,
+      "mode": "direct-flash",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ]
+      ],
+      "dispatchOrder": [
+        "implement"
+      ],
+      "executionHash": "435848a8a4e35df889b0614bb62ebb8dcf324cff1817163fb6b0950d4adf94c6",
+      "estimatedCostMicrounits": 6357,
+      "estimatedWallTimeMs": 10000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.4790419999999358
+    },
+    {
+      "seed": 11,
+      "mode": "direct-pro",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ]
+      ],
+      "dispatchOrder": [
+        "implement"
+      ],
+      "executionHash": "97ab321c63cf2a58413f789103c56c2ce3987b17c5c41aaa5e3219f1de4fe9cc",
+      "estimatedCostMicrounits": 22563,
+      "estimatedWallTimeMs": 10000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.36500000000023647
+    },
+    {
+      "seed": 19,
+      "mode": "random",
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "analyze",
+        "design",
+        "implement",
+        "write-tests",
+        "integrate",
+        "review",
+        "refactor"
+      ],
+      "executionHash": "e7f64e76b7600b42a151d4b9ca276d1305a9397cc9e21623b1fdd977b365240a",
+      "estimatedCostMicrounits": 93117,
+      "estimatedWallTimeMs": 60000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.7650000000003274
+    },
+    {
+      "seed": 19,
+      "mode": "fixed",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.7492920000004233
+    },
+    {
+      "seed": 19,
+      "mode": "cheapest",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.7474999999999454
+    },
+    {
+      "seed": 19,
+      "mode": "historical-best",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "review",
+        "refactor"
+      ],
+      "executionHash": "ca5926f4459ee33eaa3444a724ed2178bf1aa27836da0a381105af8d573f9f93",
+      "estimatedCostMicrounits": 19071,
+      "estimatedWallTimeMs": 30000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 1.3966669999999795
+    },
+    {
+      "seed": 19,
+      "mode": "contextual-bandit",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 3.724250000000211
+    },
+    {
+      "seed": 19,
+      "mode": "metaaco-without-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": 43200520,
+      "evaluations": 100,
+      "selectionWallTimeMs": 66.99354100000028
+    },
+    {
+      "seed": 19,
+      "mode": "metaaco-with-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": 16675413,
+      "evaluations": 100,
+      "selectionWallTimeMs": 64.73554200000035
+    },
+    {
+      "seed": 19,
+      "mode": "structural-only",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": 16675413,
+      "evaluations": 1,
+      "selectionWallTimeMs": 43.6254170000002
+    },
+    {
+      "seed": 19,
+      "mode": "calibrated-with-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 5888,
+      "estimatedWallTimeMs": 13000,
+      "score": 16675406,
+      "evaluations": 100,
+      "selectionWallTimeMs": 67.48579100000006
+    },
+    {
+      "seed": 19,
+      "mode": "updated-with-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 8084,
+      "estimatedWallTimeMs": 27000,
+      "score": 16675420,
+      "evaluations": 100,
+      "selectionWallTimeMs": 72.69920900000034
+    },
+    {
+      "seed": 19,
+      "mode": "direct-flash",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ]
+      ],
+      "dispatchOrder": [
+        "implement"
+      ],
+      "executionHash": "435848a8a4e35df889b0614bb62ebb8dcf324cff1817163fb6b0950d4adf94c6",
+      "estimatedCostMicrounits": 6357,
+      "estimatedWallTimeMs": 10000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.46116699999993216
+    },
+    {
+      "seed": 19,
+      "mode": "direct-pro",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ]
+      ],
+      "dispatchOrder": [
+        "implement"
+      ],
+      "executionHash": "97ab321c63cf2a58413f789103c56c2ce3987b17c5c41aaa5e3219f1de4fe9cc",
+      "estimatedCostMicrounits": 22563,
+      "estimatedWallTimeMs": 10000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.33024999999997817
+    },
+    {
+      "seed": 23,
+      "mode": "random",
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "design",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "analyze",
+        "design",
+        "implement",
+        "write-tests",
+        "integrate",
+        "review",
+        "refactor"
+      ],
+      "executionHash": "492ae32e437c578fbffb084ed0c202331011b586e7001cf9fa4fb534cb5e0bfb",
+      "estimatedCostMicrounits": 125529,
+      "estimatedWallTimeMs": 60000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.8020000000001346
+    },
+    {
+      "seed": 23,
+      "mode": "fixed",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.7136659999996482
+    },
+    {
+      "seed": 23,
+      "mode": "cheapest",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.7602090000000317
+    },
+    {
+      "seed": 23,
+      "mode": "historical-best",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "review",
+        "refactor"
+      ],
+      "executionHash": "ca5926f4459ee33eaa3444a724ed2178bf1aa27836da0a381105af8d573f9f93",
+      "estimatedCostMicrounits": 19071,
+      "estimatedWallTimeMs": 30000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 1.445416000000023
+    },
+    {
+      "seed": 23,
+      "mode": "contextual-bandit",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 3.4417499999999563
+    },
+    {
+      "seed": 23,
+      "mode": "metaaco-without-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": 43200520,
+      "evaluations": 100,
+      "selectionWallTimeMs": 67.52308300000004
+    },
+    {
+      "seed": 23,
+      "mode": "metaaco-with-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": 16675413,
+      "evaluations": 100,
+      "selectionWallTimeMs": 66.44637499999999
+    },
+    {
+      "seed": 23,
+      "mode": "structural-only",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": 16675413,
+      "evaluations": 1,
+      "selectionWallTimeMs": 44.61499999999978
+    },
+    {
+      "seed": 23,
+      "mode": "calibrated-with-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 5888,
+      "estimatedWallTimeMs": 13000,
+      "score": 16675406,
+      "evaluations": 100,
+      "selectionWallTimeMs": 69.67570800000021
+    },
+    {
+      "seed": 23,
+      "mode": "updated-with-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 8084,
+      "estimatedWallTimeMs": 27000,
+      "score": 16675420,
+      "evaluations": 100,
+      "selectionWallTimeMs": 74.08333399999992
+    },
+    {
+      "seed": 23,
+      "mode": "direct-flash",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ]
+      ],
+      "dispatchOrder": [
+        "implement"
+      ],
+      "executionHash": "435848a8a4e35df889b0614bb62ebb8dcf324cff1817163fb6b0950d4adf94c6",
+      "estimatedCostMicrounits": 6357,
+      "estimatedWallTimeMs": 10000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.4544999999998254
+    },
+    {
+      "seed": 23,
+      "mode": "direct-pro",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ]
+      ],
+      "dispatchOrder": [
+        "implement"
+      ],
+      "executionHash": "97ab321c63cf2a58413f789103c56c2ce3987b17c5c41aaa5e3219f1de4fe9cc",
+      "estimatedCostMicrounits": 22563,
+      "estimatedWallTimeMs": 10000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.3280830000003334
+    },
+    {
+      "seed": 31,
+      "mode": "random",
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "design",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "analyze",
+        "design",
+        "implement-a",
+        "implement-b",
+        "implement-c",
+        "write-tests",
+        "integrate",
+        "refactor"
+      ],
+      "executionHash": "9c3c51173dacd4f2a8580f4d446a67bfb9c2192dd61d88225ec38a0a6f5e62c3",
+      "estimatedCostMicrounits": 115680,
+      "estimatedWallTimeMs": 60000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.7944579999998496
+    },
+    {
+      "seed": 31,
+      "mode": "fixed",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.7026670000000195
+    },
+    {
+      "seed": 31,
+      "mode": "cheapest",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.7506669999997939
+    },
+    {
+      "seed": 31,
+      "mode": "historical-best",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "review",
+        "refactor"
+      ],
+      "executionHash": "ca5926f4459ee33eaa3444a724ed2178bf1aa27836da0a381105af8d573f9f93",
+      "estimatedCostMicrounits": 19071,
+      "estimatedWallTimeMs": 30000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 1.4219580000003589
+    },
+    {
+      "seed": 31,
+      "mode": "contextual-bandit",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 3.4659999999998945
+    },
+    {
+      "seed": 31,
+      "mode": "metaaco-without-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": 43200520,
+      "evaluations": 100,
+      "selectionWallTimeMs": 68.0467920000001
+    },
+    {
+      "seed": 31,
+      "mode": "metaaco-with-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": 16675413,
+      "evaluations": 100,
+      "selectionWallTimeMs": 68.44954199999984
+    },
+    {
+      "seed": 31,
+      "mode": "structural-only",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 12714,
+      "estimatedWallTimeMs": 20000,
+      "score": 16675413,
+      "evaluations": 1,
+      "selectionWallTimeMs": 43.45716600000014
+    },
+    {
+      "seed": 31,
+      "mode": "calibrated-with-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 5888,
+      "estimatedWallTimeMs": 13000,
+      "score": 16675406,
+      "evaluations": 100,
+      "selectionWallTimeMs": 71.51591699999972
+    },
+    {
+      "seed": 31,
+      "mode": "updated-with-bank",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "dispatchOrder": [
+        "implement",
+        "refactor"
+      ],
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "estimatedCostMicrounits": 8084,
+      "estimatedWallTimeMs": 27000,
+      "score": 16675420,
+      "evaluations": 100,
+      "selectionWallTimeMs": 75.93616699999984
+    },
+    {
+      "seed": 31,
+      "mode": "direct-flash",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ]
+      ],
+      "dispatchOrder": [
+        "implement"
+      ],
+      "executionHash": "435848a8a4e35df889b0614bb62ebb8dcf324cff1817163fb6b0950d4adf94c6",
+      "estimatedCostMicrounits": 6357,
+      "estimatedWallTimeMs": 10000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.4444170000001577
+    },
+    {
+      "seed": 31,
+      "mode": "direct-pro",
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ]
+      ],
+      "dispatchOrder": [
+        "implement"
+      ],
+      "executionHash": "97ab321c63cf2a58413f789103c56c2ce3987b17c5c41aaa5e3219f1de4fe9cc",
+      "estimatedCostMicrounits": 22563,
+      "estimatedWallTimeMs": 10000,
+      "score": null,
+      "evaluations": 0,
+      "selectionWallTimeMs": 0.3512919999998303
+    }
+  ],
+  "executions": [
+    {
+      "executionHash": "4946dfcddc60abedf498ba8a7f35110ee35b5d986635a6733fc1c53afcd7b7a4",
+      "signature": {
+        "kind": "dag-full-tdd",
+        "taskHashes": {
+          "baseSnapshot": "908b883e19c29b03a444824ae79149695f569374502c8017a7f149c7c9e3e5da",
+          "testSpec": "b8caa792303533e6119500ad5a847a839e063eb06e6657538df318c99042452e",
+          "contracts": "fad03da2e570983374e445bd5f43914d292ef1666f32a3382f69d289a7bcfd75",
+          "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+        },
+        "resources": {
+          "agentSlots": 2,
+          "maxArtifactBytes": 65536,
+          "maxInputBytes": 262144,
+          "timeoutMs": 300000
+        },
+        "tasks": [
+          {
+            "dependsOn": [],
+            "id": "analyze",
+            "inputs": [],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"analyze\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "analyze"
+            ],
+            "id": "design",
+            "inputs": [
+              {
+                "name": "analyze",
+                "taskId": "analyze"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"design\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "design"
+            ],
+            "id": "implement-a",
+            "inputs": [
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"component\",\"componentId\":\"a\"}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "design"
+            ],
+            "id": "implement-b",
+            "inputs": [
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"component\",\"componentId\":\"b\"}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "design"
+            ],
+            "id": "implement-c",
+            "inputs": [
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"component\",\"componentId\":\"c\"}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "design"
+            ],
+            "id": "write-tests",
+            "inputs": [
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"write-tests\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "implement-a",
+              "implement-b",
+              "implement-c",
+              "write-tests",
+              "design"
+            ],
+            "id": "integrate",
+            "inputs": [
+              {
+                "name": "implement-a",
+                "taskId": "implement-a"
+              },
+              {
+                "name": "implement-b",
+                "taskId": "implement-b"
+              },
+              {
+                "name": "implement-c",
+                "taskId": "implement-c"
+              },
+              {
+                "name": "write-tests",
+                "taskId": "write-tests"
+              },
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"integrate\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "integrate"
+            ],
+            "id": "refactor",
+            "inputs": [
+              {
+                "name": "integrate",
+                "taskId": "integrate"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"refactor\",\"componentId\":null}",
+            "slots": 1
+          }
+        ],
+        "limits": {
+          "maxTokens": 8192,
+          "totalOutputTokens": 32768,
+          "maxInputBytes": 262144,
+          "requestTimeoutMs": 120000
+        },
+        "pricing": {
+          "deepseek-flash": {
+            "schemaVersion": 1,
+            "id": "deepseek-flash-peak",
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "modelRevision": "DeepSeek-V4.1-Flash-1017",
+            "currency": "USD",
+            "effectiveAt": "2026-11-14T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 300000,
+              "cacheReadTokens": 6000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 1200000
+            }
+          },
+          "deepseek-v4-pro": {
+            "schemaVersion": 1,
+            "id": "deepseek-v4-pro-peak",
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro",
+            "modelRevision": "DeepSeek-V4-Pro-0813",
+            "currency": "USD",
+            "effectiveAt": "2026-11-17T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 1320000,
+              "cacheReadTokens": 44000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 3960000
+            }
+          }
+        },
+        "greenTaskId": "integrate",
+        "refactorTaskId": "refactor"
+      },
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ]
+      ],
+      "plannedNodes": 8,
+      "fixedForecastCostMicrounits": 99474,
+      "fixedForecastMakespanMs": 60000,
+      "members": [
+        {
+          "seed": 7,
+          "mode": "random"
+        }
+      ]
+    },
+    {
+      "executionHash": "6c90eb4ad95c35ed58354c524e8afb92a7fe5bf8088f5a26bcb86370bc206eaa",
+      "signature": {
+        "kind": "dag-full-tdd",
+        "taskHashes": {
+          "baseSnapshot": "908b883e19c29b03a444824ae79149695f569374502c8017a7f149c7c9e3e5da",
+          "testSpec": "b8caa792303533e6119500ad5a847a839e063eb06e6657538df318c99042452e",
+          "contracts": "fad03da2e570983374e445bd5f43914d292ef1666f32a3382f69d289a7bcfd75",
+          "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+        },
+        "resources": {
+          "agentSlots": 2,
+          "maxArtifactBytes": 65536,
+          "maxInputBytes": 262144,
+          "timeoutMs": 300000
+        },
+        "tasks": [
+          {
+            "dependsOn": [],
+            "id": "implement",
+            "inputs": [],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"implement\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "implement"
+            ],
+            "id": "refactor",
+            "inputs": [
+              {
+                "name": "implement",
+                "taskId": "implement"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"refactor\",\"componentId\":null}",
+            "slots": 1
+          }
+        ],
+        "limits": {
+          "maxTokens": 8192,
+          "totalOutputTokens": 32768,
+          "maxInputBytes": 262144,
+          "requestTimeoutMs": 120000
+        },
+        "pricing": {
+          "deepseek-flash": {
+            "schemaVersion": 1,
+            "id": "deepseek-flash-peak",
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "modelRevision": "DeepSeek-V4.1-Flash-1017",
+            "currency": "USD",
+            "effectiveAt": "2026-11-14T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 300000,
+              "cacheReadTokens": 6000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 1200000
+            }
+          },
+          "deepseek-v4-pro": {
+            "schemaVersion": 1,
+            "id": "deepseek-v4-pro-peak",
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro",
+            "modelRevision": "DeepSeek-V4-Pro-0813",
+            "currency": "USD",
+            "effectiveAt": "2026-11-17T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 1320000,
+              "cacheReadTokens": 44000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 3960000
+            }
+          }
+        },
+        "greenTaskId": "implement",
+        "refactorTaskId": "refactor"
+      },
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "plannedNodes": 2,
+      "fixedForecastCostMicrounits": 12714,
+      "fixedForecastMakespanMs": 20000,
+      "members": [
+        {
+          "seed": 7,
+          "mode": "fixed"
+        },
+        {
+          "seed": 7,
+          "mode": "cheapest"
+        },
+        {
+          "seed": 7,
+          "mode": "contextual-bandit"
+        },
+        {
+          "seed": 7,
+          "mode": "metaaco-without-bank"
+        },
+        {
+          "seed": 7,
+          "mode": "metaaco-with-bank"
+        },
+        {
+          "seed": 7,
+          "mode": "structural-only"
+        },
+        {
+          "seed": 7,
+          "mode": "calibrated-with-bank"
+        },
+        {
+          "seed": 7,
+          "mode": "updated-with-bank"
+        },
+        {
+          "seed": 11,
+          "mode": "fixed"
+        },
+        {
+          "seed": 11,
+          "mode": "cheapest"
+        },
+        {
+          "seed": 11,
+          "mode": "contextual-bandit"
+        },
+        {
+          "seed": 11,
+          "mode": "metaaco-without-bank"
+        },
+        {
+          "seed": 11,
+          "mode": "metaaco-with-bank"
+        },
+        {
+          "seed": 11,
+          "mode": "structural-only"
+        },
+        {
+          "seed": 11,
+          "mode": "calibrated-with-bank"
+        },
+        {
+          "seed": 11,
+          "mode": "updated-with-bank"
+        },
+        {
+          "seed": 19,
+          "mode": "fixed"
+        },
+        {
+          "seed": 19,
+          "mode": "cheapest"
+        },
+        {
+          "seed": 19,
+          "mode": "contextual-bandit"
+        },
+        {
+          "seed": 19,
+          "mode": "metaaco-without-bank"
+        },
+        {
+          "seed": 19,
+          "mode": "metaaco-with-bank"
+        },
+        {
+          "seed": 19,
+          "mode": "structural-only"
+        },
+        {
+          "seed": 19,
+          "mode": "calibrated-with-bank"
+        },
+        {
+          "seed": 19,
+          "mode": "updated-with-bank"
+        },
+        {
+          "seed": 23,
+          "mode": "fixed"
+        },
+        {
+          "seed": 23,
+          "mode": "cheapest"
+        },
+        {
+          "seed": 23,
+          "mode": "contextual-bandit"
+        },
+        {
+          "seed": 23,
+          "mode": "metaaco-without-bank"
+        },
+        {
+          "seed": 23,
+          "mode": "metaaco-with-bank"
+        },
+        {
+          "seed": 23,
+          "mode": "structural-only"
+        },
+        {
+          "seed": 23,
+          "mode": "calibrated-with-bank"
+        },
+        {
+          "seed": 23,
+          "mode": "updated-with-bank"
+        },
+        {
+          "seed": 31,
+          "mode": "fixed"
+        },
+        {
+          "seed": 31,
+          "mode": "cheapest"
+        },
+        {
+          "seed": 31,
+          "mode": "contextual-bandit"
+        },
+        {
+          "seed": 31,
+          "mode": "metaaco-without-bank"
+        },
+        {
+          "seed": 31,
+          "mode": "metaaco-with-bank"
+        },
+        {
+          "seed": 31,
+          "mode": "structural-only"
+        },
+        {
+          "seed": 31,
+          "mode": "calibrated-with-bank"
+        },
+        {
+          "seed": 31,
+          "mode": "updated-with-bank"
+        }
+      ]
+    },
+    {
+      "executionHash": "ca5926f4459ee33eaa3444a724ed2178bf1aa27836da0a381105af8d573f9f93",
+      "signature": {
+        "kind": "dag-full-tdd",
+        "taskHashes": {
+          "baseSnapshot": "908b883e19c29b03a444824ae79149695f569374502c8017a7f149c7c9e3e5da",
+          "testSpec": "b8caa792303533e6119500ad5a847a839e063eb06e6657538df318c99042452e",
+          "contracts": "fad03da2e570983374e445bd5f43914d292ef1666f32a3382f69d289a7bcfd75",
+          "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+        },
+        "resources": {
+          "agentSlots": 2,
+          "maxArtifactBytes": 65536,
+          "maxInputBytes": 262144,
+          "timeoutMs": 300000
+        },
+        "tasks": [
+          {
+            "dependsOn": [],
+            "id": "implement",
+            "inputs": [],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"implement\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "implement"
+            ],
+            "id": "review",
+            "inputs": [
+              {
+                "name": "implement",
+                "taskId": "implement"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"review\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "implement",
+              "review"
+            ],
+            "id": "refactor",
+            "inputs": [
+              {
+                "name": "implement",
+                "taskId": "implement"
+              },
+              {
+                "name": "review",
+                "taskId": "review"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"refactor\",\"componentId\":null}",
+            "slots": 1
+          }
+        ],
+        "limits": {
+          "maxTokens": 8192,
+          "totalOutputTokens": 32768,
+          "maxInputBytes": 262144,
+          "requestTimeoutMs": 120000
+        },
+        "pricing": {
+          "deepseek-flash": {
+            "schemaVersion": 1,
+            "id": "deepseek-flash-peak",
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "modelRevision": "DeepSeek-V4.1-Flash-1017",
+            "currency": "USD",
+            "effectiveAt": "2026-11-14T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 300000,
+              "cacheReadTokens": 6000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 1200000
+            }
+          },
+          "deepseek-v4-pro": {
+            "schemaVersion": 1,
+            "id": "deepseek-v4-pro-peak",
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro",
+            "modelRevision": "DeepSeek-V4-Pro-0813",
+            "currency": "USD",
+            "effectiveAt": "2026-11-17T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 1320000,
+              "cacheReadTokens": 44000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 3960000
+            }
+          }
+        },
+        "greenTaskId": "implement",
+        "refactorTaskId": "refactor"
+      },
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "plannedNodes": 3,
+      "fixedForecastCostMicrounits": 19071,
+      "fixedForecastMakespanMs": 30000,
+      "members": [
+        {
+          "seed": 7,
+          "mode": "historical-best"
+        },
+        {
+          "seed": 11,
+          "mode": "historical-best"
+        },
+        {
+          "seed": 19,
+          "mode": "historical-best"
+        },
+        {
+          "seed": 23,
+          "mode": "historical-best"
+        },
+        {
+          "seed": 31,
+          "mode": "historical-best"
+        }
+      ]
+    },
+    {
+      "executionHash": "435848a8a4e35df889b0614bb62ebb8dcf324cff1817163fb6b0950d4adf94c6",
+      "signature": {
+        "kind": "direct-acceptance",
+        "taskHashes": {
+          "baseSnapshot": "908b883e19c29b03a444824ae79149695f569374502c8017a7f149c7c9e3e5da",
+          "testSpec": "b8caa792303533e6119500ad5a847a839e063eb06e6657538df318c99042452e",
+          "contracts": "fad03da2e570983374e445bd5f43914d292ef1666f32a3382f69d289a7bcfd75",
+          "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+        },
+        "resources": {
+          "agentSlots": 2,
+          "maxArtifactBytes": 65536,
+          "maxInputBytes": 262144,
+          "timeoutMs": 300000
+        },
+        "tasks": [
+          {
+            "dependsOn": [],
+            "id": "implement",
+            "inputs": [],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"implement\",\"componentId\":null}",
+            "slots": 1
+          }
+        ],
+        "limits": {
+          "maxTokens": 8192,
+          "totalOutputTokens": 32768,
+          "maxInputBytes": 262144,
+          "requestTimeoutMs": 120000
+        },
+        "pricing": {
+          "deepseek-flash": {
+            "schemaVersion": 1,
+            "id": "deepseek-flash-peak",
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "modelRevision": "DeepSeek-V4.1-Flash-1017",
+            "currency": "USD",
+            "effectiveAt": "2026-11-14T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 300000,
+              "cacheReadTokens": 6000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 1200000
+            }
+          },
+          "deepseek-v4-pro": {
+            "schemaVersion": 1,
+            "id": "deepseek-v4-pro-peak",
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro",
+            "modelRevision": "DeepSeek-V4-Pro-0813",
+            "currency": "USD",
+            "effectiveAt": "2026-11-17T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 1320000,
+              "cacheReadTokens": 44000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 3960000
+            }
+          }
+        },
+        "greenTaskId": "implement",
+        "refactorTaskId": null
+      },
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ]
+      ],
+      "plannedNodes": 1,
+      "fixedForecastCostMicrounits": 6357,
+      "fixedForecastMakespanMs": 10000,
+      "members": [
+        {
+          "seed": 7,
+          "mode": "direct-flash"
+        },
+        {
+          "seed": 11,
+          "mode": "direct-flash"
+        },
+        {
+          "seed": 19,
+          "mode": "direct-flash"
+        },
+        {
+          "seed": 23,
+          "mode": "direct-flash"
+        },
+        {
+          "seed": 31,
+          "mode": "direct-flash"
+        }
+      ]
+    },
+    {
+      "executionHash": "97ab321c63cf2a58413f789103c56c2ce3987b17c5c41aaa5e3219f1de4fe9cc",
+      "signature": {
+        "kind": "direct-acceptance",
+        "taskHashes": {
+          "baseSnapshot": "908b883e19c29b03a444824ae79149695f569374502c8017a7f149c7c9e3e5da",
+          "testSpec": "b8caa792303533e6119500ad5a847a839e063eb06e6657538df318c99042452e",
+          "contracts": "fad03da2e570983374e445bd5f43914d292ef1666f32a3382f69d289a7bcfd75",
+          "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+        },
+        "resources": {
+          "agentSlots": 2,
+          "maxArtifactBytes": 65536,
+          "maxInputBytes": 262144,
+          "timeoutMs": 300000
+        },
+        "tasks": [
+          {
+            "dependsOn": [],
+            "id": "implement",
+            "inputs": [],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"implement\",\"componentId\":null}",
+            "slots": 1
+          }
+        ],
+        "limits": {
+          "maxTokens": 8192,
+          "totalOutputTokens": 32768,
+          "maxInputBytes": 262144,
+          "requestTimeoutMs": 120000
+        },
+        "pricing": {
+          "deepseek-flash": {
+            "schemaVersion": 1,
+            "id": "deepseek-flash-peak",
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "modelRevision": "DeepSeek-V4.1-Flash-1017",
+            "currency": "USD",
+            "effectiveAt": "2026-11-14T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 300000,
+              "cacheReadTokens": 6000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 1200000
+            }
+          },
+          "deepseek-v4-pro": {
+            "schemaVersion": 1,
+            "id": "deepseek-v4-pro-peak",
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro",
+            "modelRevision": "DeepSeek-V4-Pro-0813",
+            "currency": "USD",
+            "effectiveAt": "2026-11-17T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 1320000,
+              "cacheReadTokens": 44000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 3960000
+            }
+          }
+        },
+        "greenTaskId": "implement",
+        "refactorTaskId": null
+      },
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ]
+      ],
+      "plannedNodes": 1,
+      "fixedForecastCostMicrounits": 22563,
+      "fixedForecastMakespanMs": 10000,
+      "members": [
+        {
+          "seed": 7,
+          "mode": "direct-pro"
+        },
+        {
+          "seed": 11,
+          "mode": "direct-pro"
+        },
+        {
+          "seed": 19,
+          "mode": "direct-pro"
+        },
+        {
+          "seed": 23,
+          "mode": "direct-pro"
+        },
+        {
+          "seed": 31,
+          "mode": "direct-pro"
+        }
+      ]
+    },
+    {
+      "executionHash": "4d9c9569cdfca29125886c39a932ee6cad1be2d800ec34dbaddc6538e9d9df52",
+      "signature": {
+        "kind": "dag-full-tdd",
+        "taskHashes": {
+          "baseSnapshot": "908b883e19c29b03a444824ae79149695f569374502c8017a7f149c7c9e3e5da",
+          "testSpec": "b8caa792303533e6119500ad5a847a839e063eb06e6657538df318c99042452e",
+          "contracts": "fad03da2e570983374e445bd5f43914d292ef1666f32a3382f69d289a7bcfd75",
+          "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+        },
+        "resources": {
+          "agentSlots": 2,
+          "maxArtifactBytes": 65536,
+          "maxInputBytes": 262144,
+          "timeoutMs": 300000
+        },
+        "tasks": [
+          {
+            "dependsOn": [],
+            "id": "analyze",
+            "inputs": [],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"analyze\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "analyze"
+            ],
+            "id": "design",
+            "inputs": [
+              {
+                "name": "analyze",
+                "taskId": "analyze"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"design\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "design"
+            ],
+            "id": "implement-a",
+            "inputs": [
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"component\",\"componentId\":\"a\"}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "design"
+            ],
+            "id": "implement-b",
+            "inputs": [
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"component\",\"componentId\":\"b\"}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "design"
+            ],
+            "id": "implement-c",
+            "inputs": [
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"component\",\"componentId\":\"c\"}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "design"
+            ],
+            "id": "write-tests",
+            "inputs": [
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"write-tests\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "implement-a",
+              "implement-b",
+              "implement-c",
+              "write-tests",
+              "design"
+            ],
+            "id": "integrate",
+            "inputs": [
+              {
+                "name": "implement-a",
+                "taskId": "implement-a"
+              },
+              {
+                "name": "implement-b",
+                "taskId": "implement-b"
+              },
+              {
+                "name": "implement-c",
+                "taskId": "implement-c"
+              },
+              {
+                "name": "write-tests",
+                "taskId": "write-tests"
+              },
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"integrate\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "integrate"
+            ],
+            "id": "refactor",
+            "inputs": [
+              {
+                "name": "integrate",
+                "taskId": "integrate"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"refactor\",\"componentId\":null}",
+            "slots": 1
+          }
+        ],
+        "limits": {
+          "maxTokens": 8192,
+          "totalOutputTokens": 32768,
+          "maxInputBytes": 262144,
+          "requestTimeoutMs": 120000
+        },
+        "pricing": {
+          "deepseek-flash": {
+            "schemaVersion": 1,
+            "id": "deepseek-flash-peak",
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "modelRevision": "DeepSeek-V4.1-Flash-1017",
+            "currency": "USD",
+            "effectiveAt": "2026-11-14T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 300000,
+              "cacheReadTokens": 6000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 1200000
+            }
+          },
+          "deepseek-v4-pro": {
+            "schemaVersion": 1,
+            "id": "deepseek-v4-pro-peak",
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro",
+            "modelRevision": "DeepSeek-V4-Pro-0813",
+            "currency": "USD",
+            "effectiveAt": "2026-11-17T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 1320000,
+              "cacheReadTokens": 44000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 3960000
+            }
+          }
+        },
+        "greenTaskId": "integrate",
+        "refactorTaskId": "refactor"
+      },
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ]
+      ],
+      "plannedNodes": 8,
+      "fixedForecastCostMicrounits": 99474,
+      "fixedForecastMakespanMs": 60000,
+      "members": [
+        {
+          "seed": 11,
+          "mode": "random"
+        }
+      ]
+    },
+    {
+      "executionHash": "e7f64e76b7600b42a151d4b9ca276d1305a9397cc9e21623b1fdd977b365240a",
+      "signature": {
+        "kind": "dag-full-tdd",
+        "taskHashes": {
+          "baseSnapshot": "908b883e19c29b03a444824ae79149695f569374502c8017a7f149c7c9e3e5da",
+          "testSpec": "b8caa792303533e6119500ad5a847a839e063eb06e6657538df318c99042452e",
+          "contracts": "fad03da2e570983374e445bd5f43914d292ef1666f32a3382f69d289a7bcfd75",
+          "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+        },
+        "resources": {
+          "agentSlots": 2,
+          "maxArtifactBytes": 65536,
+          "maxInputBytes": 262144,
+          "timeoutMs": 300000
+        },
+        "tasks": [
+          {
+            "dependsOn": [],
+            "id": "analyze",
+            "inputs": [],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"analyze\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "analyze"
+            ],
+            "id": "design",
+            "inputs": [
+              {
+                "name": "analyze",
+                "taskId": "analyze"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"design\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "design"
+            ],
+            "id": "implement",
+            "inputs": [
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"implement\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "design"
+            ],
+            "id": "write-tests",
+            "inputs": [
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"write-tests\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "implement",
+              "write-tests"
+            ],
+            "id": "integrate",
+            "inputs": [
+              {
+                "name": "implement",
+                "taskId": "implement"
+              },
+              {
+                "name": "write-tests",
+                "taskId": "write-tests"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"integrate\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "integrate"
+            ],
+            "id": "review",
+            "inputs": [
+              {
+                "name": "integrate",
+                "taskId": "integrate"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"review\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "integrate",
+              "review"
+            ],
+            "id": "refactor",
+            "inputs": [
+              {
+                "name": "integrate",
+                "taskId": "integrate"
+              },
+              {
+                "name": "review",
+                "taskId": "review"
+              }
+            ],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"refactor\",\"componentId\":null}",
+            "slots": 1
+          }
+        ],
+        "limits": {
+          "maxTokens": 8192,
+          "totalOutputTokens": 32768,
+          "maxInputBytes": 262144,
+          "requestTimeoutMs": 120000
+        },
+        "pricing": {
+          "deepseek-flash": {
+            "schemaVersion": 1,
+            "id": "deepseek-flash-peak",
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "modelRevision": "DeepSeek-V4.1-Flash-1017",
+            "currency": "USD",
+            "effectiveAt": "2026-11-14T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 300000,
+              "cacheReadTokens": 6000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 1200000
+            }
+          },
+          "deepseek-v4-pro": {
+            "schemaVersion": 1,
+            "id": "deepseek-v4-pro-peak",
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro",
+            "modelRevision": "DeepSeek-V4-Pro-0813",
+            "currency": "USD",
+            "effectiveAt": "2026-11-17T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 1320000,
+              "cacheReadTokens": 44000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 3960000
+            }
+          }
+        },
+        "greenTaskId": "integrate",
+        "refactorTaskId": "refactor"
+      },
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ]
+      ],
+      "plannedNodes": 7,
+      "fixedForecastCostMicrounits": 93117,
+      "fixedForecastMakespanMs": 60000,
+      "members": [
+        {
+          "seed": 19,
+          "mode": "random"
+        }
+      ]
+    },
+    {
+      "executionHash": "492ae32e437c578fbffb084ed0c202331011b586e7001cf9fa4fb534cb5e0bfb",
+      "signature": {
+        "kind": "dag-full-tdd",
+        "taskHashes": {
+          "baseSnapshot": "908b883e19c29b03a444824ae79149695f569374502c8017a7f149c7c9e3e5da",
+          "testSpec": "b8caa792303533e6119500ad5a847a839e063eb06e6657538df318c99042452e",
+          "contracts": "fad03da2e570983374e445bd5f43914d292ef1666f32a3382f69d289a7bcfd75",
+          "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+        },
+        "resources": {
+          "agentSlots": 2,
+          "maxArtifactBytes": 65536,
+          "maxInputBytes": 262144,
+          "timeoutMs": 300000
+        },
+        "tasks": [
+          {
+            "dependsOn": [],
+            "id": "analyze",
+            "inputs": [],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"analyze\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "analyze"
+            ],
+            "id": "design",
+            "inputs": [
+              {
+                "name": "analyze",
+                "taskId": "analyze"
+              }
+            ],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"design\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "design"
+            ],
+            "id": "implement",
+            "inputs": [
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"implement\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "design"
+            ],
+            "id": "write-tests",
+            "inputs": [
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"write-tests\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "implement",
+              "write-tests"
+            ],
+            "id": "integrate",
+            "inputs": [
+              {
+                "name": "implement",
+                "taskId": "implement"
+              },
+              {
+                "name": "write-tests",
+                "taskId": "write-tests"
+              }
+            ],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"integrate\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "integrate"
+            ],
+            "id": "review",
+            "inputs": [
+              {
+                "name": "integrate",
+                "taskId": "integrate"
+              }
+            ],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"review\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "integrate",
+              "review"
+            ],
+            "id": "refactor",
+            "inputs": [
+              {
+                "name": "integrate",
+                "taskId": "integrate"
+              },
+              {
+                "name": "review",
+                "taskId": "review"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"refactor\",\"componentId\":null}",
+            "slots": 1
+          }
+        ],
+        "limits": {
+          "maxTokens": 8192,
+          "totalOutputTokens": 32768,
+          "maxInputBytes": 262144,
+          "requestTimeoutMs": 120000
+        },
+        "pricing": {
+          "deepseek-flash": {
+            "schemaVersion": 1,
+            "id": "deepseek-flash-peak",
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "modelRevision": "DeepSeek-V4.1-Flash-1017",
+            "currency": "USD",
+            "effectiveAt": "2026-11-14T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 300000,
+              "cacheReadTokens": 6000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 1200000
+            }
+          },
+          "deepseek-v4-pro": {
+            "schemaVersion": 1,
+            "id": "deepseek-v4-pro-peak",
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro",
+            "modelRevision": "DeepSeek-V4-Pro-0813",
+            "currency": "USD",
+            "effectiveAt": "2026-11-17T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 1320000,
+              "cacheReadTokens": 44000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 3960000
+            }
+          }
+        },
+        "greenTaskId": "integrate",
+        "refactorTaskId": "refactor"
+      },
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "design",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ]
+      ],
+      "plannedNodes": 7,
+      "fixedForecastCostMicrounits": 125529,
+      "fixedForecastMakespanMs": 60000,
+      "members": [
+        {
+          "seed": 23,
+          "mode": "random"
+        }
+      ]
+    },
+    {
+      "executionHash": "9c3c51173dacd4f2a8580f4d446a67bfb9c2192dd61d88225ec38a0a6f5e62c3",
+      "signature": {
+        "kind": "dag-full-tdd",
+        "taskHashes": {
+          "baseSnapshot": "908b883e19c29b03a444824ae79149695f569374502c8017a7f149c7c9e3e5da",
+          "testSpec": "b8caa792303533e6119500ad5a847a839e063eb06e6657538df318c99042452e",
+          "contracts": "fad03da2e570983374e445bd5f43914d292ef1666f32a3382f69d289a7bcfd75",
+          "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+        },
+        "resources": {
+          "agentSlots": 2,
+          "maxArtifactBytes": 65536,
+          "maxInputBytes": 262144,
+          "timeoutMs": 300000
+        },
+        "tasks": [
+          {
+            "dependsOn": [],
+            "id": "analyze",
+            "inputs": [],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"analyze\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "analyze"
+            ],
+            "id": "design",
+            "inputs": [
+              {
+                "name": "analyze",
+                "taskId": "analyze"
+              }
+            ],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"design\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "design"
+            ],
+            "id": "implement-a",
+            "inputs": [
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"component\",\"componentId\":\"a\"}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "design"
+            ],
+            "id": "implement-b",
+            "inputs": [
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"component\",\"componentId\":\"b\"}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "design"
+            ],
+            "id": "implement-c",
+            "inputs": [
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"component\",\"componentId\":\"c\"}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "design"
+            ],
+            "id": "write-tests",
+            "inputs": [
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"write-tests\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "implement-a",
+              "implement-b",
+              "implement-c",
+              "write-tests",
+              "design"
+            ],
+            "id": "integrate",
+            "inputs": [
+              {
+                "name": "implement-a",
+                "taskId": "implement-a"
+              },
+              {
+                "name": "implement-b",
+                "taskId": "implement-b"
+              },
+              {
+                "name": "implement-c",
+                "taskId": "implement-c"
+              },
+              {
+                "name": "write-tests",
+                "taskId": "write-tests"
+              },
+              {
+                "name": "design",
+                "taskId": "design"
+              }
+            ],
+            "model": {
+              "model": "deepseek-flash",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"integrate\",\"componentId\":null}",
+            "slots": 1
+          },
+          {
+            "dependsOn": [
+              "integrate"
+            ],
+            "id": "refactor",
+            "inputs": [
+              {
+                "name": "integrate",
+                "taskId": "integrate"
+              }
+            ],
+            "model": {
+              "model": "deepseek-v4-pro",
+              "provider": "deepseek"
+            },
+            "prompt": "{\"kind\":\"scenario-skill-v1\",\"skill\":\"refactor\",\"componentId\":null}",
+            "slots": 1
+          }
+        ],
+        "limits": {
+          "maxTokens": 8192,
+          "totalOutputTokens": 32768,
+          "maxInputBytes": 262144,
+          "requestTimeoutMs": 120000
+        },
+        "pricing": {
+          "deepseek-flash": {
+            "schemaVersion": 1,
+            "id": "deepseek-flash-peak",
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "modelRevision": "DeepSeek-V4.1-Flash-1017",
+            "currency": "USD",
+            "effectiveAt": "2026-11-14T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 300000,
+              "cacheReadTokens": 6000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 1200000
+            }
+          },
+          "deepseek-v4-pro": {
+            "schemaVersion": 1,
+            "id": "deepseek-v4-pro-peak",
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro",
+            "modelRevision": "DeepSeek-V4-Pro-0813",
+            "currency": "USD",
+            "effectiveAt": "2026-11-17T00:00:00Z",
+            "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+            "rates": {
+              "inputTokens": 1320000,
+              "cacheReadTokens": 44000,
+              "cacheWriteTokens": 0,
+              "outputTokens": 3960000
+            }
+          }
+        },
+        "greenTaskId": "integrate",
+        "refactorTaskId": "refactor"
+      },
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "design",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ]
+      ],
+      "plannedNodes": 8,
+      "fixedForecastCostMicrounits": 115680,
+      "fixedForecastMakespanMs": 60000,
+      "members": [
+        {
+          "seed": 31,
+          "mode": "random"
+        }
+      ]
+    }
+  ],
+  "maximumAttempts": 27,
+  "maximumPotentialCalls": 135,
+  "fixedForecastCostMicrounits": 1781937,
+  "artifactHash": "272d1ede6778a341a444d08f09033158cdbaeef3b0ed4623b5206de45ca82a27"
+}

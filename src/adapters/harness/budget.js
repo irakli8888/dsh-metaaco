@@ -2,6 +2,34 @@ import { randomUUID } from 'node:crypto'
 import { currentDagNode } from '../../execution/node-context.js'
 import { calculateCost, normalizeUsage, nonnegative, validatePrice } from '../../metrics/pricing.js'
 
+/** Reserve both ledgers before dispatch; retain conservative holds on interruption. */
+export function combineBudgetControllers(local, shared) {
+  if (!local || !shared) return shared ?? local
+  return {
+    snapshot: () => shared.snapshot(),
+    reserve(input) { shared.reserve(input); return local.reserve(input) },
+    settle(input) {
+      const attempt = local.settle(input)
+      const series = shared.settle(input)
+      return { violated: series.violated || attempt.violated }
+    },
+  }
+}
+
+/** Verify every guarded call against each applicable ledger for this attempt. */
+export function guardedCallCoverage(calls, ledgers, attemptId) {
+  return calls.length > 0 && ledgers.length > 0 && ledgers.every(ledger => {
+    const snapshot = ledger.snapshot()
+    const reservations = snapshot.reservations.filter(row => row.attemptId === attemptId)
+    return !snapshot.violated && reservations.length === calls.length && calls.every(call => {
+      const reservation = reservations.find(row => row.reservationId === call.callId)
+      return call.status === 'completed' && call.calculatedCost.currency === snapshot.currency
+        && call.calculatedCost.microunits !== null
+        && reservation?.settlement?.actualMicrounits === call.calculatedCost.microunits
+    })
+  })
+}
+
 /** Deployment adapter boundary. The wrapped adapter must not hide retries or unbounded extra charges. */
 export function createBudgetedAdapter(adapter, { collector, budget, attemptId, quote, models, tools = [], allowLlm = false, signal }) {
   if (typeof adapter?.stream !== 'function' || typeof quote !== 'function') throw new Error('Adapter and trusted quote resolver required')

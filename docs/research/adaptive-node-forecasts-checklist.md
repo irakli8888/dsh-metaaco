@@ -232,7 +232,10 @@ A2/A3 не изменили маршруты (0/10), при известном �
 78/80 exact MetaACO, 75/80 exact initialization, ни одного over-budget
 route. Structural control и exploration preflight завершены;
 [B1 runner](webhook-forecast-b1-v1-protocol.md) прошёл full local synthetic
-48 attempts и regression. Следующий gate — Lenovo Docker preflight.
+48 attempts и regression. Lenovo Docker preflight и paid B1 завершены. [Результат B1](webhook-forecast-b1-v1-results.md):
+27/48 success, $0.765041, H2 причинно не установлена.
+Текущий gate — [B2 frozen baseline](webhook-frozen-b2-v1-plan.md),
+проверка grouped runner и shared direct budget.
 
 Основной controlled same-task benchmark — Webhook v3 с одинаковой
 публичной спецификацией. Для независимого frozen transfer нужны новые

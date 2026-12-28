@@ -3,7 +3,7 @@ import { fields, canonicalJson, validateRequest } from '../contracts/bank.js'
 import { clone, hash, armId } from '../selector/contracts.js'
 import { readFeedback, selectWithFeedback, advanceFeedback } from '../feedback/index.js'
 import { MetricsCollector, BudgetController } from '../metrics/index.js'
-import { createBudgetedAdapter } from '../adapters/harness/budget.js'
+import { createBudgetedAdapter, combineBudgetControllers, guardedCallCoverage } from '../adapters/harness/budget.js'
 import { validateDag, runDag } from '../execution/index.js'
 import { TDDEvaluator } from '../evaluation/index.js'
 import { validateSpec, validateSnapshot } from '../evaluation/runner.js'
@@ -106,15 +106,7 @@ export async function runAdaptiveAttempt({ bank, attemptId, request: input, feed
     const shared = seriesBudget ? new BudgetController({ ...seriesBudget, bank }) : null
     // Reserve in both ledgers before dispatch. On an interrupted reservation the hold remains conservative.
     accountingLedgers = [budget, shared].filter(Boolean)
-    const admission = shared && budget ? {
-      snapshot: () => shared.snapshot(),
-      reserve(input) { shared.reserve(input); return budget.reserve(input) },
-      settle(input) {
-        const local = budget.settle(input)
-        const total = shared.settle(input)
-        return { violated: total.violated || local.violated }
-      },
-    } : shared ?? budget
+    const admission = combineBudgetControllers(budget, shared)
     runtime = await createRuntime({ attemptId, signal: combined, plan: clone(binding.plan),
       guardAdapter: (adapter, quote) => createBudgetedAdapter(adapter, { collector, budget: admission, attemptId, quote,
         models: decision.selected.route.models, tools: decision.selected.route.tools, allowLlm, signal: combined }) })
@@ -153,16 +145,7 @@ export async function runAdaptiveAttempt({ bank, attemptId, request: input, feed
   if (guardedCallsOnly === true && accountingLedgers.length) {
     const calls = bank.getEvents(attemptId).filter(event => event.kind === 'metrics-v1' && event.payload.data.type === 'call')
       .map(event => event.payload.data.record)
-    coverageComplete = calls.length > 0 && accountingLedgers.every(ledger => {
-      const snapshot = ledger.snapshot()
-      const reservations = snapshot.reservations.filter(row => row.attemptId === attemptId)
-      return !snapshot.violated && reservations.length === calls.length && calls.every(call => {
-        const reservation = reservations.find(row => row.reservationId === call.callId)
-        return call.status === 'completed' && call.calculatedCost.currency === snapshot.currency
-          && call.calculatedCost.microunits !== null
-          && reservation?.settlement?.actualMicrounits === call.calculatedCost.microunits
-      })
-    })
+    coverageComplete = guardedCallCoverage(calls, accountingLedgers, attemptId)
   }
   collector.finish(state, { coverageComplete })
   const outcome = collector.snapshot()

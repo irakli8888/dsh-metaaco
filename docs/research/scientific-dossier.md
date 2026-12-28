@@ -954,3 +954,28 @@ Original protocol/cold-start preview 48 attempts, 312 possible calls,
 144 cold-start calls/$1.200864 прогноз, reserve floor $2.704882.
 Подготовка завершена, paid B1 требует новый budget approval.
 Real outcomes пока отсутствуют.
+
+### 2026-12-28 — paid Webhook B1 и подготовка B2
+
+[Результаты B1](webhook-forecast-b1-v1-results.md), исходник
+1b66d9815906d61685f62ed0e2a81cab5026fcb2. 48/48 attempts,
+127 calls, 27 full successes, 21 GREEN failures, $0.765041
+calculated cost, held=0. Все 12 arm/seed histories solved by four.
+S/E 6/8, A1 5/8, A0 4/8, A2/A3 3/8. A1 минимальный
+cost-to-first и общий расход. Три из пяти descriptive thresholds
+passed, но 9/12 first successes в нулевых/первых forced rounds;
+E/две истории достигли first success до exploration. H2 не
+установлена. [Audit](data/webhook-forecast-b1-v1-results.json)
+проверил 48 re-plans, ledger и sealed lineage.
+Matched replay: A3/A2 0/24 changed routes, A1/A0 и A2/A0 6/24,
+A0/S 5/24, E/A3 5/12; no paid calls.
+
+[План B2](webhook-frozen-b2-v1-plan.md): frozen common train pool
+A+B1, 60 attempts/30 successes/162 node observations,
+15 observed routes. [Preview](data/webhook-frozen-b2-v1-preview.json):
+60 policy/seed cells, 9 distinct execution groups (40 cells
+одинаковый Flash monolith), 27 attempts, 135 maximum calls,
+fixed forecast $1.781937. Grouped frozen execution runner and
+shared direct budget implemented. New outcomes будут замороженной
+same-task оценкой, не независимым transfer. Дальше local synthetic
+regression и Lenovo preflight; paid cap B2 не авторизован.

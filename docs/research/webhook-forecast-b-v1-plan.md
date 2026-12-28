@@ -221,3 +221,25 @@ least-observed, количество отличий от B0q, структуру
   matched endpoints. Полная local regression source 1b66d98 завершилась успешно,
   включая 48-attempt synthetic B1; следующий gate — Lenovo Docker preflight.
   Нового платного допуска нет.
+
+## Завершившийся B1 и дальнейшая проверка
+
+[Результаты B1](webhook-forecast-b1-v1-results.md): 48/48 attempts,
+127 actual calls, 27 successes, $0.765041, все 12 histories success
+by four. S и E 6/8 full success, A1 5/8, A0 4/8, A2/A3 3/8.
+Три из пяти paired descriptive thresholds достигнуты, но 9/12
+first successes наступили в одинаковых forced rounds. Обе E
+histories достигли success до exploration, поэтому разница
+E/A3 cost-to-first не идентифицирует эффект exploration.
+H2 причинно не установлена.
+
+B1m — post-hoc diagnostic на 24 unrestricted decision histories
+B1. На каждой cell дать всем A0/A1/A2/A3 одинаковый sealed
+quality evidence, одну и ту же историю предшествующих измеренных
+узлов (для A1/A3), общий solver seed, неизменённую objective,
+без warm seeds и exploration. Сравнить route identities; дополнительно
+S при fixed forecast и E с A3 forecast + exploration только
+для round 2. Проверить, что actual B1 decision воспроизведено для
+своего arm. Использовать текущий production planner, допущенные
+observations и исходный predictor. Это локальное сравнение
+choices, не фактических outcomes альтернативных routes.

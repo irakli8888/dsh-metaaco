@@ -1,12 +1,15 @@
 import { TDDEvaluator } from '../evaluation/index.js'
 import { MetricsCollector, BudgetController } from '../metrics/index.js'
-import { createBudgetedAdapter } from '../adapters/harness/budget.js'
+import { createBudgetedAdapter, combineBudgetControllers, guardedCallCoverage } from '../adapters/harness/budget.js'
 import { runDag, validateDag } from '../execution/index.js'
 
 /** Research-only single call. Bank keeps TDD inconclusive when refactor evidence is absent. */
-export async function runDirectAttempt({bank,attemptId,task,route,policy,createRuntime,evaluationDockerImage,allowLlm=false,signal,selection=null}) {
+export async function runDirectAttempt({bank,attemptId,task,route,policy,createRuntime,evaluationDockerImage,allowLlm=false,signal,selection=null,seriesBudget}) {
   if(allowLlm!==true) throw Error('Explicit allowLlm: true required')
   signal?.throwIfAborted()
+  if(seriesBudget&&(seriesBudget.currency!==policy.currency||!seriesBudget.budgetId?.startsWith('series/'))) {
+    throw Error('Series budget requires a series/ ID and the policy currency')
+  }
   const plan=validateDag(route.plan)
   if(plan.tasks.length!==1 || plan.tasks[0].dependsOn.length || !policy.allowedModels.includes(`${plan.tasks[0].model.provider}/${plan.tasks[0].model.model}`)) throw Error('Direct baseline requires one allowed model node')
   const strategy=bank.register({schemaVersion:1,strategyId:route.id,version:1,provenance:{source:'direct-prompt-v1'},
@@ -14,6 +17,8 @@ export async function runDirectAttempt({bank,attemptId,task,route,policy,createR
   bank.beginAttempt({attemptId,request:task.request,strategy,selection:{protocol:'direct-prompt-v1',primaryMetric:'acceptance-correctness',tddRequiredForPrimary:false,experimentSelection:selection}})
   const collector=new MetricsCollector({bank,attemptId,estimates:{wallTimeMs:route.wallTimeMs,costMicrounits:route.costMicrounits,quality:null,currency:policy.currency,source:'Fixed direct forecast'}})
   const budget=new BudgetController({bank,budgetId:`attempt/${attemptId}`,currency:policy.currency,limitMicrounits:policy.maxCostMicrounits})
+  const shared=seriesBudget?new BudgetController({...seriesBudget,bank}):null
+  const admission=combineBudgetControllers(budget,shared)
   const deadline=AbortSignal.timeout(policy.maxWallTimeMs)
   const combined=signal?AbortSignal.any([signal,deadline]):deadline
   const evaluator=new TDDEvaluator({bank,attemptId,spec:task.request.testSpec})
@@ -28,7 +33,7 @@ export async function runDirectAttempt({bank,attemptId,task,route,policy,createR
       if(report.status!=='failed'||!failed.every(t=>t.code==='ERR_ASSERTION')||JSON.stringify(failed.map(t=>t.name).sort())!==JSON.stringify([...suite.expectedRedTests].sort())) throw Error('Expected RED gate did not pass')
     }
     runtime=await createRuntime({attemptId,signal:combined,plan,
-      guardAdapter:(adapter,quote)=>createBudgetedAdapter(adapter,{collector,budget,attemptId,quote,models:policy.allowedModels,tools:[],allowLlm:true,signal:combined})})
+      guardAdapter:(adapter,quote)=>createBudgetedAdapter(adapter,{collector,budget:admission,attemptId,quote,models:policy.allowedModels,tools:[],allowLlm:true,signal:combined})})
     if(typeof runtime?.dispose!=='function') throw Error('Runtime must provide dispose()')
     execution=await runDag(runtime.ctx,runtime.parent,plan,{bank,attemptId,allowLlm:true,signal:combined,
       subagentProvider:runtime.subagentProvider,verifyArtifact:async({artifact,signal})=>{
@@ -39,8 +44,7 @@ export async function runDirectAttempt({bank,attemptId,task,route,policy,createR
   }catch(caught){error=caught}
   finally{try{await runtime?.dispose?.()}catch(caught){error??=caught}}
   const calls=bank.getEvents(attemptId).filter(e=>e.kind==='metrics-v1'&&e.payload.data.type==='call').map(e=>e.payload.data.record)
-  const ledger=budget.snapshot()
-  const coverageComplete=calls.length>0 && !ledger.violated && ledger.reservations.length===calls.length && calls.every(call=>call.status==='completed'&&call.calculatedCost.microunits!==null&&ledger.reservations.some(r=>r.reservationId===call.callId&&r.settlement?.actualMicrounits===call.calculatedCost.microunits))
+  const coverageComplete=guardedCallCoverage(calls,[budget,shared].filter(Boolean),attemptId)
   collector.finish(error?'failed':'completed',{coverageComplete})
   const outcome=collector.snapshot()
   bank.attachArtifact(attemptId,'attempt-metrics',bank.putArtifact(Buffer.from(JSON.stringify(outcome))))
