@@ -979,3 +979,12 @@ fixed forecast $1.781937. Grouped frozen execution runner and
 shared direct budget implemented. New outcomes будут замороженной
 same-task оценкой, не независимым transfer. Дальше local synthetic
 regression и Lenovo preflight; paid cap B2 не авторизован.
+
+### 2026-12-28 — локальная регрессия frozen B2
+
+Source 025d46f: 215 Node unit, 50/51 integration (одна local
+Docker skip), 41 Python, evidence and diff passed. Full grouped
+B2 synthetic 27 attempts/135 calls, 21 verified full TDD,
+6 direct acceptance with TDD inconclusive; общий ledger,
+held=0. [B2 plan](webhook-frozen-b2-v1-plan.md), launcher preview
+checked, paid calls 0. Следующий gate Lenovo Docker.

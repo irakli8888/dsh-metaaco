@@ -114,3 +114,17 @@ controls, checkpoint и censoring endpoints. Shared reserve/settlement
 отказ dispatch при исчерпании общего cap, отсутствие double-counting
 и раздельные direct acceptance/full TDD. Далее полная synthetic
 integrated regression, Lenovo preflight и новый paid budget approval.
+
+### Локальная проверка
+
+Source 025d46f: 215 unit, 50/51 integration (одна локальная
+Docker skip), 41 Python passed, data and diff checks passed.
+Полная B2 synthetic integration: 27 grouped attempts, 135 mocked
+calls, 21 verified full-TDD success и 6 direct acceptance success
+с TDD inconclusive, shared ledger matched, held=0. 32 с локально.
+Добавлен guarded launcher examples/run-webhook-frozen-b2.js;
+default preview подтверждает 60/9/27/135 и $1.781937, hashes
+A/B1 train evidence, proposed cap $5, reserve floor $2.704882.
+Explicit execute требует отдельно подтверждённый $5 и Lenovo WSL2.
+Платных B2 calls 0. Следующий gate — тот же committed source
+через pinned Docker на Lenovo.
