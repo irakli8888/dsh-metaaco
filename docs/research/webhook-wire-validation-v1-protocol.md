@@ -101,3 +101,18 @@ explicit execute requires separately approved $5 cap, pinned
 source/Docker and Lenovo WSL2. Default preview reproduced
 12/52/$0.704288, reserve floor $2.704882. Full regression of
 paired runner started. Next gate Lenovo Docker, paid 0.
+
+### Local regression and conditionally authorized Lenovo run
+
+Source d43d893ecfdc7acf785de955256ebea1a6d3b0ef: 241 unit, 53/54
+integration (one local Docker skip), 41 Python; data and diff
+passed. Full 12-attempt paired integration passed. Owner explicitly
+authorized a distinct $5 cap conditional on successful Lenovo
+synthetic preflight. Exact archive SHA-256
+474b4dc8ec54a8531e291911cf35225d6e0f86b766b5e7a4c18e7af1b2b7ccb1
+and 355 files verified in
+/home/irakli/agent-lab/webhook-wire-validation-v1.tLJRmCrz/.
+Preflight verifies the pinned preview and Docker image, runs
+paired synthetic and regression tests without credentials, saves
+hashes/exit. Only exit 0 permits a single paid launch with same
+archive, $5 cap and original stop rule. No automatic retries.

@@ -1070,3 +1070,14 @@ Synthetic integration: 12 attempts, 50 mocked calls; 11 successes,
 one intentional v2 note failure, dependent nodes blocked; held=0.
 Guarded launcher preview $0.704288/52 planned calls, no paid.
 Full local regression then Lenovo preflight. New cap not authorized.
+
+### 2026-12-28 — paired wire runner regression and Lenovo preparation
+
+Full regression d43d893: 241 unit, 53/54 integration (one Docker
+skip), 41 Python, data/diff passed. Source published; 355 files
+verified on Lenovo, archive SHA-256
+474b4dc8ec54a8531e291911cf35225d6e0f86b766b5e7a4c18e7af1b2b7ccb1.
+[Protocol](webhook-wire-validation-v1-protocol.md): owner explicitly
+approved separate $5 cap conditional on passing full synthetic
+Lenovo preflight. Single paid series permitted after exit 0,
+same source/preview, no retry. Held-out cases remain unexecuted.
