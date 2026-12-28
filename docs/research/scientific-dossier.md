@@ -838,3 +838,19 @@ Webhook-domain задачи нужны для frozen переноса. Преж�
 его scope сохраняются, все новые paid вызовы только на Lenovo/WSL2
 после отдельного разрешения и cap. Чек-лист и AGENTS содержат ссылку на
 решение; уже выполненные этапы и научная интерпретация не пересмотрены.
+
+### 2026-12-28 — подготовка диагностического Webhook A
+
+[Протокол A](webhook-forecast-a-v1-protocol.md), база `18da4b4`.
+Новый train wrapper сохраняет исходную v3 спецификацию, snapshot, response
+contract и 12+2 тестов. Матрица фиксирует Flash/Pro и шесть DAG на seed.
+Локальный offline preview: 12 попыток, до 50 вызовов, сумма fixed forecasts
+$0.723000. Synthetic integration проверил 12 успешных попыток, 50 общих
+вызовов для четырёх shadow forecasts, 50 matched time/cost rows, isolated
+seed history и сверку ledger. Это технический preflight с искусственными
+ответами, измерения которого не являются научными результатами A.
+Новые реальные измерения отсутствуют, бюджет ещё не разрешён.
+
+Локальная регрессия того же исходника: 206 unit, 47 integration passed
+из 48 (одна Docker-проверка пропущена локально без TEST_EVALUATION_IMAGE),
+40 Python passed с внешним MetaACO; проверены evidence data и diff.

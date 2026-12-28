@@ -122,7 +122,7 @@ Webhook v3 и его варианты с эквивалентной специф
 
 1. Открыть [научное досье](scientific-dossier.md), этот документ и
    [чек-лист](adaptive-node-forecasts-checklist.md).
-2. Продолжать с подготовки подготовки экспериментального протокола A
+2. Продолжать по [экспериментальному протоколу A](webhook-forecast-a-v1-protocol.md)
    непосредственно для Webhook v3 на ветке `codex/adaptive-node-forecasts`.
    Не возвращаться к очереди как primary workload.
 3. Все платные LLM-вызовы выполняются **только на удалённом Lenovo/WSL2**,
