@@ -1027,3 +1027,21 @@ assertion RED targets, 1 regression, separate oracle GREEN/REFACTOR,
 Новые held-out families quota/fairness и signing-key rotation+
 audit replay пока только закреплены в плане. v3 known benchmark
 и B2 partial outcomes сохраняются. Платные вызовы 0.
+
+### 2026-12-28 — независимые Webhook held-out fixtures
+
+Source 0e5dab8 local regression passed: 219 unit, 50/51 integration
+(1 Docker local skip), 41 Python; data/diff passed. Теперь
+[transfer scope](webhook-transfer-v1-plan.md) содержит одну
+validation (8 targets), две split=test fixtures других public
+requirements: tenant quota/fairness (8 targets), signing replay
+(9 targets). У каждой independent oracle RED/GREEN/REFACTOR,
+регрессия и 3 mutation controls. 10 target fixture checks passed,
+включая отказ online runner для split=test. 4 wire diagnostics
+подтвердили несоответствие generic notes schema и host validator,
+без изменения legacy runtime. [Preview](data/webhook-transfer-v1-preview.json)
+закрепляет task/scope hashes и A+B1 training pool 60 attempts/
+162 observations; heldoutSelections=0. В validation все 4
+full-DAG modes на 2 seeds выбрали один Flash monolith, несмотря
+на различные time/cost priors. Real validation/transfer не
+запускались. H2 открыт, paid cap отсутствует.

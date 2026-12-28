@@ -210,8 +210,9 @@ synthetic monolith/components с evaluator и ledger. Исторический p
 - [x] Для сравнения H1a/H1b рассчитывать все прогнозы перед заранее заданными
   измерениями одинаковых узлов/маршрутов; обновляемые прогнозы видят только
   допустимые предыдущие train outcomes. Обновления по окончании попытки.
-- [ ] Разделить calibration/train, validation для выбора параметров и новые test
-  задачи по семействам. Frozen test оценивает перенос и не поступает в обучение.
+- [x] Разделить calibration/train, validation для выбора параметров и новые test
+  задачи по семействам. Три fixtures/hashes закреплены в [transfer preview](data/webhook-transfer-v1-preview.json);
+  online-train отказ для split=test проверен. Frozen test execution остаётся в разделе 7.
 - [x] Метрики A: MAE времени и расчётной цены, signed bias, coverage, ошибки
   по role/model/seed, отсутствующие и blocked groups сохранены.
 - [ ] Интервалы прогноза, context effects, независимое сравнение по task,

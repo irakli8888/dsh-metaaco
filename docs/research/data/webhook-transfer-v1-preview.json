@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "protocol": "webhook-transfer-v1-preview",
+  "paidCalls": 0,
+  "validationTaskId": "webhook-ordered-outbox-validation-v1",
+  "heldoutTaskIds": [
+    "webhook-tenant-quota-test-v1",
+    "webhook-signing-replay-test-v1"
+  ],
+  "fixtures": [
+    {
+      "taskId": "webhook-ordered-outbox-validation-v1",
+      "split": "validation-candidate",
+      "hashes": {
+        "baseSnapshot": "face61ebaa89e3f7e1f6b8b379ad1177c8800781394dee79c982efb2269fc66a",
+        "testSpec": "972d86eefd01e6be48cf1ded2d3128e46c597ded6235ef8352e6816d4ff08655",
+        "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+      },
+      "targetTests": 8,
+      "regressionTests": 1
+    },
+    {
+      "taskId": "webhook-tenant-quota-test-v1",
+      "split": "test",
+      "hashes": {
+        "baseSnapshot": "730152f59ca7d9f2064576ba9d3ae6529b88b5a1ca33a68d5aba6bdf031edb2c",
+        "testSpec": "f040897213836618f72dc6fc523bde65a1756693e7121d9e0b803b878b0e4801",
+        "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+      },
+      "targetTests": 8,
+      "regressionTests": 1
+    },
+    {
+      "taskId": "webhook-signing-replay-test-v1",
+      "split": "test",
+      "hashes": {
+        "baseSnapshot": "b207c88e87891973547fb8a0397a7344f7cce319274e806ffc7cfd21d81fb34d",
+        "testSpec": "97cef9aa2c02784a80a1451a8530260fa45453cc8a18fe19633ab48f28788508",
+        "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+      },
+      "targetTests": 9,
+      "regressionTests": 1
+    }
+  ],
+  "trainingEvidence": {
+    "auditHashes": {
+      "A": "de69348d9ce644a06ee48dca5f5fc62603b76fca075da7384a9a54f57ac314c7",
+      "B1": "64dfb58904cbb39b74314760fac2ad228c909855090d4198bbe2b318821d260e"
+    },
+    "attempts": 60,
+    "observations": 162,
+    "legacyPriorHash": "1109c9bb0076be2c6e812f0ff891188ca811152a7e174880b14bd5a497f1e58c"
+  },
+  "validationChoices": [
+    {
+      "seed": 7,
+      "mode": "fixed",
+      "route": [
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 12036,
+      "forecastMakespanSeconds": 20,
+      "evaluations": 100
+    },
+    {
+      "seed": 7,
+      "mode": "legacy-frozen",
+      "route": [
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 5573,
+      "forecastMakespanSeconds": 13,
+      "evaluations": 100
+    },
+    {
+      "seed": 7,
+      "mode": "updated-frozen",
+      "route": [
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 7652,
+      "forecastMakespanSeconds": 27,
+      "evaluations": 100
+    },
+    {
+      "seed": 7,
+      "mode": "structural-only",
+      "route": [
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 12036,
+      "forecastMakespanSeconds": 20,
+      "evaluations": 1
+    },
+    {
+      "seed": 7,
+      "mode": "direct-flash",
+      "route": [
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        }
+      ],
+      "forecastCostMicrounits": 6018,
+      "forecastMakespanSeconds": 10,
+      "evaluations": 0
+    },
+    {
+      "seed": 7,
+      "mode": "direct-pro",
+      "route": [
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        }
+      ],
+      "forecastCostMicrounits": 21070,
+      "forecastMakespanSeconds": 10,
+      "evaluations": 0
+    },
+    {
+      "seed": 11,
+      "mode": "fixed",
+      "route": [
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 12036,
+      "forecastMakespanSeconds": 20,
+      "evaluations": 100
+    },
+    {
+      "seed": 11,
+      "mode": "legacy-frozen",
+      "route": [
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 5573,
+      "forecastMakespanSeconds": 13,
+      "evaluations": 100
+    },
+    {
+      "seed": 11,
+      "mode": "updated-frozen",
+      "route": [
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 7652,
+      "forecastMakespanSeconds": 27,
+      "evaluations": 100
+    },
+    {
+      "seed": 11,
+      "mode": "structural-only",
+      "route": [
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 12036,
+      "forecastMakespanSeconds": 20,
+      "evaluations": 1
+    },
+    {
+      "seed": 11,
+      "mode": "direct-flash",
+      "route": [
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        }
+      ],
+      "forecastCostMicrounits": 6018,
+      "forecastMakespanSeconds": 10,
+      "evaluations": 0
+    },
+    {
+      "seed": 11,
+      "mode": "direct-pro",
+      "route": [
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        }
+      ],
+      "forecastCostMicrounits": 21070,
+      "forecastMakespanSeconds": 10,
+      "evaluations": 0
+    }
+  ],
+  "heldoutSelections": 0,
+  "artifactHash": "3ba468e6bd5cb82c4a3da798bfc2a77f97e55d7814a80d926ef0491693658986"
+}
