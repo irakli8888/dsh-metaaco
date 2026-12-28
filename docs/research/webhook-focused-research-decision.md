@@ -122,8 +122,9 @@ Webhook v3 и его варианты с эквивалентной специф
 
 1. Открыть [научное досье](scientific-dossier.md), этот документ и
    [чек-лист](adaptive-node-forecasts-checklist.md).
-2. Продолжать по [экспериментальному протоколу A](webhook-forecast-a-v1-protocol.md)
-   непосредственно для Webhook v3 на ветке `codex/adaptive-node-forecasts`.
+2. Продолжать по [плану B](webhook-forecast-b-v1-plan.md) после
+   [завершённого эксперимента A](webhook-forecast-a-v1-results.md)
+   на ветке `codex/adaptive-node-forecasts`.
    Не возвращаться к очереди как primary workload.
 3. Все платные LLM-вызовы выполняются **только на удалённом Lenovo/WSL2**,
    по ранее подтверждённому SSH-профилю. Для каждой новой платной серии

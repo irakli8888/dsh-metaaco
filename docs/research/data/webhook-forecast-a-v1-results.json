@@ -1,0 +1,5882 @@
+{
+  "schemaVersion": 1,
+  "protocol": "webhook-forecast-a-v1",
+  "launch": {
+    "schemaVersion": 1,
+    "protocol": "webhook-forecast-a-v1",
+    "sourceCommit": "3c4258e586708dc78f367a41ce71067181cea61f",
+    "authorizedBudgetMicrounits": 5000000,
+    "maximumAttempts": 12,
+    "maximumCalls": 50,
+    "conservativeReserveFloorMicrounits": 2704882,
+    "forecastCostMicrounits": 723000,
+    "dockerImage": "sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5",
+    "startedAt": "2026-12-28T08:04:57.769325+00:00",
+    "evidenceSha256": {
+      "source.tar": "1ad26a09308cc9443b5214cf2e7ac2cba8808dc4b32bcd8dd07ae13e1928b276",
+      "preview.json": "573e215b511c550f0610c0bf7214608b3a33605f8fe553e83297c8957d9e7e86",
+      "environment.log": "5b5fc5f12ebfd81d206d3849378e4ff1d55d0d19c95c2756d35bd2388d3796ec",
+      "preflight-node.log": "71e8ffdbfaf61e3ffe9a66ae2c9a2d7c30fd5a3c2f45266128401e78b8039c5c",
+      "preflight-python.log": "43870f02e10ebe9ebd837623bdb181e9647f57a2923ba829ce040f7534e60060"
+    }
+  },
+  "endedAt": "2026-12-28T08:14:28Z",
+  "preview": {
+    "maximumAttempts": 12,
+    "maximumCalls": 50,
+    "forecastCostMicrounits": 723000
+  },
+  "evidenceSha256": {
+    "paid-launch.json": "445be980c8c1403b3def264b2f9977eef8fe573c7a59afa030b74534dc7b9951",
+    "paid-exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "paid-ended": "db7e5f7d26cbacf0b07b8a4846a20c61d0aeaa0951d0df63c23896c301ed4a54",
+    "study/manifest.json": "4130a748327e0386a62504f86908a3345471ead902d0b4bd069c40c6d16a9a1e",
+    "study/summary.json": "682d95508f02e3300a40c6ab11080f08c95d245ae6883d4014c2b8de1ca7bc79",
+    "study/bank-export.jsonl": "26263f2cedffbf8eaf6f67beaeeaacd36d8aed51b7e69b99c4f05562c9f8bb31",
+    "study/journal.jsonl": "ddcad6abbc5f82df0f8f3cd62ec0c86bd26750ec2187dc05eeb7cb45efea6d3a",
+    "study/webhook-shadow-history-final.json": "74248d327c3839bd11405d42700d9da38f76301031701a77becf38d151f87987",
+    "study/frozen-training-refs.json": "adf2e8231671d3277ecaf723c922974694e9acee40f85f96b1addc5410f8b67f"
+  },
+  "outcome": {
+    "attempts": 12,
+    "successful": 3,
+    "modelCalls": 35,
+    "missingNodes": 15,
+    "spentMicrounits": 251608,
+    "remainingMicrounits": 4748392,
+    "heldMicrounits": 0,
+    "budgetViolated": false
+  },
+  "priorArtifactHash": "1109c9bb0076be2c6e812f0ff891188ca811152a7e174880b14bd5a497f1e58c",
+  "compatibility": {
+    "scenarioJobVersion": 3,
+    "promptRuntimeHash": "dab8bf459d4510f1c720090127f8207a3dcba46e4d735337bb38e041389425ef"
+  },
+  "metrics": {
+    "all": {
+      "forecastNodes": 50,
+      "matchedAttempts": 12,
+      "timeMs": {
+        "matchedNodes": 35,
+        "arms": {
+          "A0": {
+            "mae": 10166.885145885713,
+            "bias": -8361.030963657142
+          },
+          "A1": {
+            "mae": 8865.126085657144,
+            "bias": -6818.1738208
+          },
+          "A2": {
+            "mae": 8705.2598224,
+            "bias": -8361.030963657142
+          },
+          "A3": {
+            "mae": 7481.97484948571,
+            "bias": -6503.888106514286
+          }
+        },
+        "comparisons": {
+          "A2_vs_A0": {
+            "relativeMaeReduction": 0.1437633358214141,
+            "meetsDescriptiveThreshold": true
+          },
+          "A1_vs_A0": {
+            "relativeMaeReduction": 0.12803912324664735,
+            "meetsDescriptiveThreshold": true
+          },
+          "A3_vs_A2": {
+            "relativeMaeReduction": 0.14052251143229344,
+            "meetsDescriptiveThreshold": true
+          }
+        }
+      },
+      "costMicrounits": {
+        "matchedNodes": 35,
+        "arms": {
+          "A0": {
+            "mae": 6768.028571428571,
+            "bias": 6576.657142857143
+          },
+          "A1": {
+            "mae": 5500.828571428571,
+            "bias": 5286.942857142857
+          },
+          "A2": {
+            "mae": 2774.1428571428573,
+            "bias": -1907.3428571428572
+          },
+          "A3": {
+            "mae": 2278.2,
+            "bias": -1368.3142857142857
+          }
+        },
+        "comparisons": {
+          "A2_vs_A0": {
+            "relativeMaeReduction": 0.5901106462738674,
+            "meetsDescriptiveThreshold": true
+          },
+          "A1_vs_A0": {
+            "relativeMaeReduction": 0.1872332521392598,
+            "meetsDescriptiveThreshold": true
+          },
+          "A3_vs_A2": {
+            "relativeMaeReduction": 0.17877336629074625,
+            "meetsDescriptiveThreshold": true
+          }
+        }
+      }
+    },
+    "bySeed": {
+      "7": {
+        "forecastNodes": 25,
+        "matchedAttempts": 6,
+        "timeMs": {
+          "matchedNodes": 19,
+          "arms": {
+            "A0": {
+              "mae": 7371.485217368417,
+              "bias": -5055.954181999999
+            },
+            "A1": {
+              "mae": 6605.086948526316,
+              "bias": -4477.006813578946
+            },
+            "A2": {
+              "mae": 9108.585760947368,
+              "bias": -9108.585760947368
+            },
+            "A3": {
+              "mae": 7746.206387368418,
+              "bias": -7634.901550421052
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": -0.23565136364732298,
+              "meetsDescriptiveThreshold": false
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.10396795845650508,
+              "meetsDescriptiveThreshold": true
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.14957090039378962,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 19,
+          "arms": {
+            "A0": {
+              "mae": 2964.842105263158,
+              "bias": 2612.315789473684
+            },
+            "A1": {
+              "mae": 2480.684210526316,
+              "bias": 2086.684210526316
+            },
+            "A2": {
+              "mae": 1652.6315789473683,
+              "bias": -1064
+            },
+            "A3": {
+              "mae": 1445.6315789473683,
+              "bias": -846.6842105263158
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.44259035716821704,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.16329972307036855,
+              "meetsDescriptiveThreshold": true
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.12525477707006372,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        }
+      },
+      "11": {
+        "forecastNodes": 25,
+        "matchedAttempts": 6,
+        "timeMs": {
+          "matchedNodes": 16,
+          "arms": {
+            "A0": {
+              "mae": 13486.422561000001,
+              "bias": -12285.809641875001
+            },
+            "A1": {
+              "mae": 11548.922561000001,
+              "bias": -9598.309641875001
+            },
+            "A2": {
+              "mae": 8226.310270375,
+              "bias": -7473.309641875001
+            },
+            "A3": {
+              "mae": 7168.199898249995,
+              "bias": -5160.809641875001
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.390030214968659,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.1436630056070508,
+              "meetsDescriptiveThreshold": true
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.12862514752640974,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 16,
+          "arms": {
+            "A0": {
+              "mae": 11284.3125,
+              "bias": 11284.3125
+            },
+            "A1": {
+              "mae": 9087.25,
+              "bias": 9087.25
+            },
+            "A2": {
+              "mae": 4105.9375,
+              "bias": -2908.8125
+            },
+            "A3": {
+              "mae": 3266.875,
+              "bias": -1987.75
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.6361375582251909,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.19470060759129104,
+              "meetsDescriptiveThreshold": true
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.20435345155643503,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        }
+      }
+    },
+    "byRoleModel": {
+      "analyze/deepseek-flash": {
+        "forecastNodes": 1,
+        "matchedAttempts": 1,
+        "timeMs": {
+          "matchedNodes": 1,
+          "arms": {
+            "A0": {
+              "mae": 37049.08403999999,
+              "bias": -37049.08403999999
+            },
+            "A1": {
+              "mae": 37049.08403999999,
+              "bias": -37049.08403999999
+            },
+            "A2": {
+              "mae": 33049.08403999999,
+              "bias": -33049.08403999999
+            },
+            "A3": {
+              "mae": 33049.08403999999,
+              "bias": -33049.08403999999
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.10796488236204183,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 1,
+          "arms": {
+            "A0": {
+              "mae": 926,
+              "bias": -926
+            },
+            "A1": {
+              "mae": 926,
+              "bias": -926
+            },
+            "A2": {
+              "mae": 2987,
+              "bias": -2987
+            },
+            "A3": {
+              "mae": 2987,
+              "bias": -2987
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": -2.2257019438444923,
+              "meetsDescriptiveThreshold": false
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            }
+          }
+        }
+      },
+      "analyze/deepseek-v4-pro": {
+        "forecastNodes": 1,
+        "matchedAttempts": 1,
+        "timeMs": {
+          "matchedNodes": 1,
+          "arms": {
+            "A0": {
+              "mae": 32014.05429,
+              "bias": -32014.05429
+            },
+            "A1": {
+              "mae": 32014.05429,
+              "bias": -32014.05429
+            },
+            "A2": {
+              "mae": 1985.94571,
+              "bias": 1985.94571
+            },
+            "A3": {
+              "mae": 1985.94571,
+              "bias": 1985.94571
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.937966441488158,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 1,
+          "arms": {
+            "A0": {
+              "mae": 9826,
+              "bias": 9826
+            },
+            "A1": {
+              "mae": 9826,
+              "bias": 9826
+            },
+            "A2": {
+              "mae": 1056,
+              "bias": 1056
+            },
+            "A3": {
+              "mae": 1056,
+              "bias": 1056
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.8925300223895787,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            }
+          }
+        }
+      },
+      "component/deepseek-flash": {
+        "forecastNodes": 6,
+        "matchedAttempts": 2,
+        "timeMs": {
+          "matchedNodes": 6,
+          "arms": {
+            "A0": {
+              "mae": 3216.8575961666625,
+              "bias": 2462.474454833333
+            },
+            "A1": {
+              "mae": 3050.1909294999955,
+              "bias": 1962.4744548333329
+            },
+            "A2": {
+              "mae": 5537.525545166667,
+              "bias": -5537.525545166667
+            },
+            "A3": {
+              "mae": 4389.990862166662,
+              "bias": -4037.525545166667
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": -0.7214083557088156,
+              "meetsDescriptiveThreshold": false
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.0518103962280686,
+              "meetsDescriptiveThreshold": false
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.20722878362188524,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 6,
+          "arms": {
+            "A0": {
+              "mae": 4113.333333333333,
+              "bias": 4113.333333333333
+            },
+            "A1": {
+              "mae": 3044.3333333333335,
+              "bias": 3044.3333333333335
+            },
+            "A2": {
+              "mae": 1244.6666666666667,
+              "bias": -1244.6666666666667
+            },
+            "A3": {
+              "mae": 974.1666666666666,
+              "bias": -974.1666666666666
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.6974068071312803,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.2598865478119934,
+              "meetsDescriptiveThreshold": true
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.21732726298875205,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        }
+      },
+      "component/deepseek-v4-pro": {
+        "forecastNodes": 6,
+        "matchedAttempts": 2,
+        "timeMs": {
+          "matchedNodes": 6,
+          "arms": {
+            "A0": {
+              "mae": 6233.015641333336,
+              "bias": -3132.254946666668
+            },
+            "A1": {
+              "mae": 6733.015641333336,
+              "bias": -1632.2549466666678
+            },
+            "A2": {
+              "mae": 7566.34897466667,
+              "bias": -7132.254946666668
+            },
+            "A3": {
+              "mae": 8399.682308000003,
+              "bias": -4632.254946666668
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": -0.21391464582433062,
+              "meetsDescriptiveThreshold": false
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": -0.08021799218412395,
+              "meetsDescriptiveThreshold": false
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": -0.11013678276318806,
+              "meetsDescriptiveThreshold": false
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 6,
+          "arms": {
+            "A0": {
+              "mae": 14651.333333333334,
+              "bias": 14651.333333333334
+            },
+            "A1": {
+              "mae": 11069.833333333334,
+              "bias": 11069.833333333334
+            },
+            "A2": {
+              "mae": 4442.666666666667,
+              "bias": -4442.666666666667
+            },
+            "A3": {
+              "mae": 3777.3333333333335,
+              "bias": -3250.6666666666665
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.6967738999863493,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.2444487418664968,
+              "meetsDescriptiveThreshold": true
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.14975990396158467,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        }
+      },
+      "design/deepseek-flash": {
+        "forecastNodes": 2,
+        "matchedAttempts": 2,
+        "timeMs": {
+          "matchedNodes": 2,
+          "arms": {
+            "A0": {
+              "mae": 2479.774341499993,
+              "bias": 2479.774341499993
+            },
+            "A1": {
+              "mae": 2479.774341499993,
+              "bias": 2479.774341499993
+            },
+            "A2": {
+              "mae": 2520.225658500007,
+              "bias": -2520.225658500007
+            },
+            "A3": {
+              "mae": 2020.2256585000068,
+              "bias": -2020.2256585000068
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": -0.016312499215370035,
+              "meetsDescriptiveThreshold": false
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.19839493273693243,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 2,
+          "arms": {
+            "A0": {
+              "mae": 5153.5,
+              "bias": 5153.5
+            },
+            "A1": {
+              "mae": 4543,
+              "bias": 4543
+            },
+            "A2": {
+              "mae": 568.5,
+              "bias": 568.5
+            },
+            "A3": {
+              "mae": 531,
+              "bias": 531
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.8896866207431843,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.11846318036286019,
+              "meetsDescriptiveThreshold": true
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.06596306068601587,
+              "meetsDescriptiveThreshold": false
+            }
+          }
+        }
+      },
+      "design/deepseek-v4-pro": {
+        "forecastNodes": 2,
+        "matchedAttempts": 2,
+        "timeMs": {
+          "matchedNodes": 2,
+          "arms": {
+            "A0": {
+              "mae": 2788.6857484999928,
+              "bias": -2486.064479499997
+            },
+            "A1": {
+              "mae": 2788.6857484999928,
+              "bias": -2486.064479499997
+            },
+            "A2": {
+              "mae": 6486.064479499997,
+              "bias": -6486.064479499997
+            },
+            "A3": {
+              "mae": 5986.064479499997,
+              "bias": -5986.064479499997
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": -1.3258499036647597,
+              "meetsDescriptiveThreshold": false
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.0770883486558469,
+              "meetsDescriptiveThreshold": false
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 2,
+          "arms": {
+            "A0": {
+              "mae": 18526,
+              "bias": 18526
+            },
+            "A1": {
+              "mae": 16166,
+              "bias": 16166
+            },
+            "A2": {
+              "mae": 3344,
+              "bias": 3344
+            },
+            "A3": {
+              "mae": 2882,
+              "bias": 2882
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.8194969232430098,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.1273885350318471,
+              "meetsDescriptiveThreshold": true
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.13815789473684215,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        }
+      },
+      "implement/deepseek-flash": {
+        "forecastNodes": 4,
+        "matchedAttempts": 3,
+        "timeMs": {
+          "matchedNodes": 3,
+          "arms": {
+            "A0": {
+              "mae": 5282.557123333317,
+              "bias": -5282.557123333317
+            },
+            "A1": {
+              "mae": 3762.034754000006,
+              "bias": -3615.8904566666497
+            },
+            "A2": {
+              "mae": 10282.557123333316,
+              "bias": -10282.557123333316
+            },
+            "A3": {
+              "mae": 7615.89045666665,
+              "bias": -7615.89045666665
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": -0.9465112980822774,
+              "meetsDescriptiveThreshold": false
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.2878383203121624,
+              "meetsDescriptiveThreshold": true
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.2593388623745576,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 3,
+          "arms": {
+            "A0": {
+              "mae": 2882.6666666666665,
+              "bias": 2882.6666666666665
+            },
+            "A1": {
+              "mae": 2319,
+              "bias": 2319
+            },
+            "A2": {
+              "mae": 653.3333333333334,
+              "bias": -653.3333333333334
+            },
+            "A3": {
+              "mae": 566.6666666666666,
+              "bias": -451.3333333333333
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.7733580018501387,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.19553654024051803,
+              "meetsDescriptiveThreshold": true
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.13265306122448994,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        }
+      },
+      "implement/deepseek-v4-pro": {
+        "forecastNodes": 4,
+        "matchedAttempts": 4,
+        "timeMs": {
+          "matchedNodes": 4,
+          "arms": {
+            "A0": {
+              "mae": 22112.867863000007,
+              "bias": -22112.867863000007
+            },
+            "A1": {
+              "mae": 14612.867863000007,
+              "bias": -14612.867863000007
+            },
+            "A2": {
+              "mae": 15112.867863000007,
+              "bias": -15112.867863000007
+            },
+            "A3": {
+              "mae": 10130.426374499992,
+              "bias": -10112.867863000007
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.3165577637133461,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.3391690325500136,
+              "meetsDescriptiveThreshold": true
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.32968206522193244,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 4,
+          "arms": {
+            "A0": {
+              "mae": 7760.25,
+              "bias": 7760.25
+            },
+            "A1": {
+              "mae": 5673.5,
+              "bias": 5673.5
+            },
+            "A2": {
+              "mae": 6337.75,
+              "bias": -6337.75
+            },
+            "A3": {
+              "mae": 4371.5,
+              "bias": -4371.5
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.18330595019490348,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.26890241938081894,
+              "meetsDescriptiveThreshold": true
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.31024417182754127,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        }
+      },
+      "integrate/deepseek-flash": {
+        "forecastNodes": 3,
+        "matchedAttempts": 2,
+        "timeMs": {
+          "matchedNodes": 2,
+          "arms": {
+            "A0": {
+              "mae": 13685.719386499986,
+              "bias": -13685.719386499986
+            },
+            "A1": {
+              "mae": 12185.719386499986,
+              "bias": -12185.719386499986
+            },
+            "A2": {
+              "mae": 14685.719386499986,
+              "bias": -14685.719386499986
+            },
+            "A3": {
+              "mae": 13185.719386499986,
+              "bias": -13185.719386499986
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": -0.07306886629477671,
+              "meetsDescriptiveThreshold": false
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.10960329944216496,
+              "meetsDescriptiveThreshold": true
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.10214004234473473,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 2,
+          "arms": {
+            "A0": {
+              "mae": 988,
+              "bias": -988
+            },
+            "A1": {
+              "mae": 962.5,
+              "bias": -962.5
+            },
+            "A2": {
+              "mae": 2982,
+              "bias": -2982
+            },
+            "A3": {
+              "mae": 2707.5,
+              "bias": -2707.5
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": -2.0182186234817814,
+              "meetsDescriptiveThreshold": false
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.02580971659919029,
+              "meetsDescriptiveThreshold": false
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.09205231388329982,
+              "meetsDescriptiveThreshold": false
+            }
+          }
+        }
+      },
+      "integrate/deepseek-v4-pro": {
+        "forecastNodes": 3,
+        "matchedAttempts": 2,
+        "timeMs": {
+          "matchedNodes": 2,
+          "arms": {
+            "A0": {
+              "mae": 15038.773561499984,
+              "bias": -15038.773561499984
+            },
+            "A1": {
+              "mae": 13038.773561499984,
+              "bias": -13038.773561499984
+            },
+            "A2": {
+              "mae": 4038.7735614999838,
+              "bias": -4038.7735614999838
+            },
+            "A3": {
+              "mae": 3538.7735614999838,
+              "bias": -3538.7735614999838
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.7314426242948795,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.1329895680536145,
+              "meetsDescriptiveThreshold": true
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.12379995867218219,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 2,
+          "arms": {
+            "A0": {
+              "mae": 2911.5,
+              "bias": 2911.5
+            },
+            "A1": {
+              "mae": 2613,
+              "bias": 2613
+            },
+            "A2": {
+              "mae": 2055.5,
+              "bias": -2055.5
+            },
+            "A3": {
+              "mae": 1733.5,
+              "bias": -1733.5
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.2940065258457839,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.1025244719216899,
+              "meetsDescriptiveThreshold": true
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.15665288251033815,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        }
+      },
+      "refactor/deepseek-flash": {
+        "forecastNodes": 6,
+        "matchedAttempts": 3,
+        "timeMs": {
+          "matchedNodes": 3,
+          "arms": {
+            "A0": {
+              "mae": 8650.72349766667,
+              "bias": -8650.72349766667
+            },
+            "A1": {
+              "mae": 6650.72349766667,
+              "bias": -6650.72349766667
+            },
+            "A2": {
+              "mae": 10650.72349766667,
+              "bias": -10650.72349766667
+            },
+            "A3": {
+              "mae": 8317.390164333336,
+              "bias": -8317.390164333336
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": -0.23119453540960522,
+              "meetsDescriptiveThreshold": false
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0.2311945354096051,
+              "meetsDescriptiveThreshold": true
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.21907744894931447,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 3,
+          "arms": {
+            "A0": {
+              "mae": 1111.6666666666667,
+              "bias": 813.6666666666666
+            },
+            "A1": {
+              "mae": 1171,
+              "bias": 576.3333333333334
+            },
+            "A2": {
+              "mae": 2476.3333333333335,
+              "bias": -2476.3333333333335
+            },
+            "A3": {
+              "mae": 2001,
+              "bias": -2001
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": -1.2275862068965515,
+              "meetsDescriptiveThreshold": false
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": -0.05337331334332829,
+              "meetsDescriptiveThreshold": false
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0.19195046439628483,
+              "meetsDescriptiveThreshold": true
+            }
+          }
+        }
+      },
+      "refactor/deepseek-v4-pro": {
+        "forecastNodes": 6,
+        "matchedAttempts": 0,
+        "timeMs": {
+          "matchedNodes": 0,
+          "arms": {
+            "A0": {
+              "mae": null,
+              "bias": null
+            },
+            "A1": {
+              "mae": null,
+              "bias": null
+            },
+            "A2": {
+              "mae": null,
+              "bias": null
+            },
+            "A3": {
+              "mae": null,
+              "bias": null
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": null,
+              "meetsDescriptiveThreshold": null
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": null,
+              "meetsDescriptiveThreshold": null
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": null,
+              "meetsDescriptiveThreshold": null
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 0,
+          "arms": {
+            "A0": {
+              "mae": null,
+              "bias": null
+            },
+            "A1": {
+              "mae": null,
+              "bias": null
+            },
+            "A2": {
+              "mae": null,
+              "bias": null
+            },
+            "A3": {
+              "mae": null,
+              "bias": null
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": null,
+              "meetsDescriptiveThreshold": null
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": null,
+              "meetsDescriptiveThreshold": null
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": null,
+              "meetsDescriptiveThreshold": null
+            }
+          }
+        }
+      },
+      "review/deepseek-flash": {
+        "forecastNodes": 2,
+        "matchedAttempts": 1,
+        "timeMs": {
+          "matchedNodes": 1,
+          "arms": {
+            "A0": {
+              "mae": 4876.097872000013,
+              "bias": -4876.097872000013
+            },
+            "A1": {
+              "mae": 4876.097872000013,
+              "bias": -4876.097872000013
+            },
+            "A2": {
+              "mae": 4876.097872000013,
+              "bias": -4876.097872000013
+            },
+            "A3": {
+              "mae": 4876.097872000013,
+              "bias": -4876.097872000013
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 1,
+          "arms": {
+            "A0": {
+              "mae": 3138,
+              "bias": 3138
+            },
+            "A1": {
+              "mae": 3138,
+              "bias": 3138
+            },
+            "A2": {
+              "mae": 3138,
+              "bias": 3138
+            },
+            "A3": {
+              "mae": 3138,
+              "bias": 3138
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            }
+          }
+        }
+      },
+      "review/deepseek-v4-pro": {
+        "forecastNodes": 2,
+        "matchedAttempts": 0,
+        "timeMs": {
+          "matchedNodes": 0,
+          "arms": {
+            "A0": {
+              "mae": null,
+              "bias": null
+            },
+            "A1": {
+              "mae": null,
+              "bias": null
+            },
+            "A2": {
+              "mae": null,
+              "bias": null
+            },
+            "A3": {
+              "mae": null,
+              "bias": null
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": null,
+              "meetsDescriptiveThreshold": null
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": null,
+              "meetsDescriptiveThreshold": null
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": null,
+              "meetsDescriptiveThreshold": null
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 0,
+          "arms": {
+            "A0": {
+              "mae": null,
+              "bias": null
+            },
+            "A1": {
+              "mae": null,
+              "bias": null
+            },
+            "A2": {
+              "mae": null,
+              "bias": null
+            },
+            "A3": {
+              "mae": null,
+              "bias": null
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": null,
+              "meetsDescriptiveThreshold": null
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": null,
+              "meetsDescriptiveThreshold": null
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": null,
+              "meetsDescriptiveThreshold": null
+            }
+          }
+        }
+      },
+      "write-tests/deepseek-flash": {
+        "forecastNodes": 1,
+        "matchedAttempts": 1,
+        "timeMs": {
+          "matchedNodes": 1,
+          "arms": {
+            "A0": {
+              "mae": 4701.062322000042,
+              "bias": -4701.062322000042
+            },
+            "A1": {
+              "mae": 4701.062322000042,
+              "bias": -4701.062322000042
+            },
+            "A2": {
+              "mae": 4701.062322000042,
+              "bias": -4701.062322000042
+            },
+            "A3": {
+              "mae": 4701.062322000042,
+              "bias": -4701.062322000042
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 1,
+          "arms": {
+            "A0": {
+              "mae": 3322,
+              "bias": 3322
+            },
+            "A1": {
+              "mae": 3322,
+              "bias": 3322
+            },
+            "A2": {
+              "mae": 1317,
+              "bias": 1317
+            },
+            "A3": {
+              "mae": 1317,
+              "bias": 1317
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.6035520770620109,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            }
+          }
+        }
+      },
+      "write-tests/deepseek-v4-pro": {
+        "forecastNodes": 1,
+        "matchedAttempts": 1,
+        "timeMs": {
+          "matchedNodes": 1,
+          "arms": {
+            "A0": {
+              "mae": 22264.22276600002,
+              "bias": -22264.22276600002
+            },
+            "A1": {
+              "mae": 22264.22276600002,
+              "bias": -22264.22276600002
+            },
+            "A2": {
+              "mae": 2735.777233999979,
+              "bias": 2735.777233999979
+            },
+            "A3": {
+              "mae": 2735.777233999979,
+              "bias": 2735.777233999979
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.8771222663933358,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            }
+          }
+        },
+        "costMicrounits": {
+          "matchedNodes": 1,
+          "arms": {
+            "A0": {
+              "mae": 8899,
+              "bias": 8899
+            },
+            "A1": {
+              "mae": 8899,
+              "bias": 8899
+            },
+            "A2": {
+              "mae": 1833,
+              "bias": 1833
+            },
+            "A3": {
+              "mae": 1833,
+              "bias": 1833
+            }
+          },
+          "comparisons": {
+            "A2_vs_A0": {
+              "relativeMaeReduction": 0.7940218002022699,
+              "meetsDescriptiveThreshold": true
+            },
+            "A1_vs_A0": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            },
+            "A3_vs_A2": {
+              "relativeMaeReduction": 0,
+              "meetsDescriptiveThreshold": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "attemptId": "s7-r0-t0",
+      "seed": 7,
+      "round": 0,
+      "state": "succeeded",
+      "evaluationStatus": "success",
+      "correctness": "passed",
+      "tddCompliance": "passed",
+      "failure": null,
+      "modelCalls": 2,
+      "costMicrounits": 8403,
+      "totalWallTimeMs": 34820.286098,
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "decisionHash": "e4e2ee707762516ddb3bdf701d26c5991f1dfedccd4e3f2ce22b9225db6555a6",
+      "shadowHash": "b5ee3d17ec4848e0de53b2bb3aa67296713a777d4e464e96c0c085bc4125260b",
+      "decisionFileSha256": "03670fd2dc460b8a6f454e37b4650ccdd023c98d3aac5b744c849fc68ab50e34",
+      "historyAttemptIds": [],
+      "measuredHistoryCount": 0,
+      "nodes": [
+        {
+          "attemptId": "s7-r0-t0",
+          "seed": 7,
+          "round": 0,
+          "nodeId": "implement",
+          "role": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 5,
+              "costMicrounits": 2821,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 5,
+              "costMicrounits": 2821,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 17216.839520999998,
+            "costMicrounits": 3828
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s7-r0-t0",
+          "seed": 7,
+          "round": 0,
+          "nodeId": "refactor",
+          "role": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 8,
+              "costMicrounits": 3067,
+              "calibrationCount": 12,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 8,
+              "costMicrounits": 3067,
+              "calibrationCount": 12,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 16125.119115999998,
+            "costMicrounits": 4575
+          },
+          "exclusion": null
+        }
+      ]
+    },
+    {
+      "attemptId": "s11-r0-t0",
+      "seed": 11,
+      "round": 0,
+      "state": "failed",
+      "evaluationStatus": "failed",
+      "correctness": "failed",
+      "tddCompliance": "failed",
+      "failure": {
+        "nodeId": "implement",
+        "category": "independent-green-gate"
+      },
+      "modelCalls": 1,
+      "costMicrounits": 14699,
+      "totalWallTimeMs": 35407.241050000004,
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "decisionHash": "6d802f875fad2b4b46674002c6a1265d3883077ff10862a402e3c8467f0e51d7",
+      "shadowHash": "21aa9fe8152fd18712487ce3515488f7890a2a1b29d34080267a25b71f07ee68",
+      "decisionFileSha256": "3f0137dd4536bfc56a0ed1e3f6febfef893c884425bab4319a19309906b6d723",
+      "historyAttemptIds": [],
+      "measuredHistoryCount": 0,
+      "nodes": [
+        {
+          "attemptId": "s11-r0-t0",
+          "seed": 11,
+          "round": 0,
+          "nodeId": "implement",
+          "role": "implement",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 17,
+              "costMicrounits": 8465,
+              "calibrationCount": 1,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 17,
+              "costMicrounits": 8465,
+              "calibrationCount": 1,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 34335.934201,
+            "costMicrounits": 14699
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s11-r0-t0",
+          "seed": 11,
+          "round": 0,
+          "nodeId": "refactor",
+          "role": "refactor",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 17,
+              "costMicrounits": 16292,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 17,
+              "costMicrounits": 16292,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": null,
+            "costMicrounits": null
+          },
+          "exclusion": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s7-r1-t0",
+      "seed": 7,
+      "round": 1,
+      "state": "succeeded",
+      "evaluationStatus": "success",
+      "correctness": "passed",
+      "tddCompliance": "passed",
+      "failure": null,
+      "modelCalls": 6,
+      "costMicrounits": 21076,
+      "totalWallTimeMs": 64375.45266000001,
+      "route": [
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate"
+          ]
+        ]
+      ],
+      "decisionHash": "461d8305647832a3b3ad9d13556832a9912a3be5f087dc8f1eb8681cf1fd8641",
+      "shadowHash": "0f1ccffeb04f21036c3da0006c886191ab05410f7b663160837b48bcb2b39694",
+      "decisionFileSha256": "45e3ae79dfd41a74c819a0c8e7f55bfa513c288750c6164078873e0948db6bc7",
+      "historyAttemptIds": [
+        "s7-r0-t0"
+      ],
+      "measuredHistoryCount": 2,
+      "nodes": [
+        {
+          "attemptId": "s7-r1-t0",
+          "seed": 7,
+          "round": 1,
+          "nodeId": "design",
+          "role": "design",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 5,
+              "costMicrounits": 1772,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 5,
+              "costMicrounits": 1772,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 8067.7844100000075,
+            "costMicrounits": 1471
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s7-r1-t0",
+          "seed": 7,
+          "round": 1,
+          "nodeId": "implement-a",
+          "role": "component",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 2,
+              "costMicrounits": 999,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 2,
+              "costMicrounits": 999,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 5574.78231000001,
+            "costMicrounits": 1754
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s7-r1-t0",
+          "seed": 7,
+          "round": 1,
+          "nodeId": "implement-b",
+          "role": "component",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 2,
+              "costMicrounits": 999,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 2,
+              "costMicrounits": 999,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 11533.029599999994,
+            "costMicrounits": 3290
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s7-r1-t0",
+          "seed": 7,
+          "round": 1,
+          "nodeId": "implement-c",
+          "role": "component",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 2,
+              "costMicrounits": 999,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 2,
+              "costMicrounits": 999,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 4838.049980999989,
+            "costMicrounits": 1197
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s7-r1-t0",
+          "seed": 7,
+          "round": 1,
+          "nodeId": "integrate",
+          "role": "integrate",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 9,
+              "costMicrounits": 4363,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 9,
+              "costMicrounits": 4363,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 20912.416874999995,
+            "costMicrounits": 6560
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s7-r1-t0",
+          "seed": 7,
+          "round": 1,
+          "nodeId": "refactor",
+          "role": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 12,
+              "costMicrounits": 5912,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 1,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 8,
+              "costMicrounits": 3067,
+              "calibrationCount": 12,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 10,
+              "costMicrounits": 3444,
+              "calibrationCount": 12,
+              "adaptiveObservationCount": 1,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 22760.268794000018,
+            "costMicrounits": 6804
+          },
+          "exclusion": null
+        }
+      ]
+    },
+    {
+      "attemptId": "s11-r1-t0",
+      "seed": 11,
+      "round": 1,
+      "state": "failed",
+      "evaluationStatus": "failed",
+      "correctness": "failed",
+      "tddCompliance": "failed",
+      "failure": {
+        "nodeId": "integrate",
+        "category": "independent-green-gate"
+      },
+      "modelCalls": 5,
+      "costMicrounits": 48566,
+      "totalWallTimeMs": 66914.86743399999,
+      "route": [
+        [
+          "design",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate"
+          ]
+        ]
+      ],
+      "decisionHash": "e3d2300e6ee85483ad1843750448853d61a512aa381aba47624e7ae998c1ec56",
+      "shadowHash": "420332721afd500567691a2b91d74b2b94668398d96d4d87fca562ec9b03dc80",
+      "decisionFileSha256": "20054b1bbf4a37a59e35c966493dbbf5f3a67572397c27c6287a0c5d28b29210",
+      "historyAttemptIds": [
+        "s11-r0-t0"
+      ],
+      "measuredHistoryCount": 1,
+      "nodes": [
+        {
+          "attemptId": "s11-r1-t0",
+          "seed": 11,
+          "round": 1,
+          "nodeId": "design",
+          "role": "design",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 6,
+              "costMicrounits": 7381,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 6,
+              "costMicrounits": 7381,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 9697.378731000004,
+            "costMicrounits": 3683
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s11-r1-t0",
+          "seed": 11,
+          "round": 1,
+          "nodeId": "implement-a",
+          "role": "component",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 6,
+              "costMicrounits": 3469,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 6,
+              "costMicrounits": 3469,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 16274.633418000012,
+            "costMicrounits": 9180
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s11-r1-t0",
+          "seed": 11,
+          "round": 1,
+          "nodeId": "implement-b",
+          "role": "component",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 6,
+              "costMicrounits": 3469,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 6,
+              "costMicrounits": 3469,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 16925.408461999992,
+            "costMicrounits": 8819
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s11-r1-t0",
+          "seed": 11,
+          "round": 1,
+          "nodeId": "implement-c",
+          "role": "component",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 6,
+              "costMicrounits": 3469,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 6,
+              "costMicrounits": 3469,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 14507.255647999991,
+            "costMicrounits": 6711
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s11-r1-t0",
+          "seed": 11,
+          "round": 1,
+          "nodeId": "integrate",
+          "role": "integrate",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 21,
+              "costMicrounits": 17596,
+              "calibrationCount": 6,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 21,
+              "costMicrounits": 17596,
+              "calibrationCount": 6,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 25286.754675999982,
+            "costMicrounits": 20173
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s11-r1-t0",
+          "seed": 11,
+          "round": 1,
+          "nodeId": "refactor",
+          "role": "refactor",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 17,
+              "costMicrounits": 16292,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 17,
+              "costMicrounits": 16292,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": null,
+            "costMicrounits": null
+          },
+          "exclusion": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s7-r2-t0",
+      "seed": 7,
+      "round": 2,
+      "state": "succeeded",
+      "evaluationStatus": "success",
+      "correctness": "passed",
+      "tddCompliance": "passed",
+      "failure": null,
+      "modelCalls": 3,
+      "costMicrounits": 12062,
+      "totalWallTimeMs": 48873.29534899999,
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "decisionHash": "cc7959fdf1e0e88df641ab944fe596648718aa612bcb172d9855264b263fc285",
+      "shadowHash": "14bc01f3af9b19f08b8e8ef12c00702e10df7cc78bb59b25a2d03e5ea896513f",
+      "decisionFileSha256": "d003af98ad2cb282ba3947165200f304bda6e1f59a2078e0205adf285ec16883",
+      "historyAttemptIds": [
+        "s7-r0-t0",
+        "s7-r1-t0"
+      ],
+      "measuredHistoryCount": 8,
+      "nodes": [
+        {
+          "attemptId": "s7-r2-t0",
+          "seed": 7,
+          "round": 2,
+          "nodeId": "implement",
+          "role": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 12,
+              "costMicrounits": 5725,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 1,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 5,
+              "costMicrounits": 2821,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 8,
+              "costMicrounits": 3072,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 1,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 15850.048294999986,
+            "costMicrounits": 3592
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s7-r2-t0",
+          "seed": 7,
+          "round": 2,
+          "nodeId": "review",
+          "role": "review",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A3": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            }
+          },
+          "actual": {
+            "timeMs": 14876.097872000013,
+            "costMicrounits": 3219
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s7-r2-t0",
+          "seed": 7,
+          "round": 2,
+          "nodeId": "refactor",
+          "role": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 14,
+              "costMicrounits": 6090,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 2,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 8,
+              "costMicrounits": 3067,
+              "calibrationCount": 12,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 13,
+              "costMicrounits": 4116,
+              "calibrationCount": 12,
+              "adaptiveObservationCount": 2,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 17066.782582999993,
+            "costMicrounits": 5251
+          },
+          "exclusion": null
+        }
+      ]
+    },
+    {
+      "attemptId": "s11-r2-t0",
+      "seed": 11,
+      "round": 2,
+      "state": "failed",
+      "evaluationStatus": "failed",
+      "correctness": "failed",
+      "tddCompliance": "failed",
+      "failure": {
+        "nodeId": "implement",
+        "category": "independent-green-gate"
+      },
+      "modelCalls": 1,
+      "costMicrounits": 16081,
+      "totalWallTimeMs": 40140.74814800001,
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "decisionHash": "763e78fd9c2cd921d44cc7b8ed2ce959948e5f65196ecb3c7d25e6ec01c768e0",
+      "shadowHash": "5dfadc5786c5fcd8abf3582a375b83d5469af5ea67bcc3210ce0ae1b0b070fd5",
+      "decisionFileSha256": "b8d621085a1682a728bc681c14af38c524531455e8e2afe5f12d0b2025d62a0a",
+      "historyAttemptIds": [
+        "s11-r0-t0",
+        "s11-r1-t0"
+      ],
+      "measuredHistoryCount": 6,
+      "nodes": [
+        {
+          "attemptId": "s11-r2-t0",
+          "seed": 11,
+          "round": 2,
+          "nodeId": "implement",
+          "role": "implement",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 17,
+              "costMicrounits": 20597,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 1,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 17,
+              "costMicrounits": 8465,
+              "calibrationCount": 1,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 21,
+              "costMicrounits": 10023,
+              "calibrationCount": 1,
+              "adaptiveObservationCount": 1,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 39055.42118199999,
+            "costMicrounits": 16081
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s11-r2-t0",
+          "seed": 11,
+          "round": 2,
+          "nodeId": "review",
+          "role": "review",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 37,
+              "costMicrounits": 14215,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 37,
+              "costMicrounits": 14215,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": null,
+            "costMicrounits": null
+          },
+          "exclusion": "blocked"
+        },
+        {
+          "attemptId": "s11-r2-t0",
+          "seed": 11,
+          "round": 2,
+          "nodeId": "refactor",
+          "role": "refactor",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 17,
+              "costMicrounits": 16292,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 17,
+              "costMicrounits": 16292,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": null,
+            "costMicrounits": null
+          },
+          "exclusion": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s7-r3-t0",
+      "seed": 7,
+      "round": 3,
+      "state": "failed",
+      "evaluationStatus": "failed",
+      "correctness": "failed",
+      "tddCompliance": "failed",
+      "failure": {
+        "nodeId": "integrate",
+        "category": "independent-green-gate"
+      },
+      "modelCalls": 5,
+      "costMicrounits": 16287,
+      "totalWallTimeMs": 47114.82137399999,
+      "route": [
+        [
+          "design",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate"
+          ]
+        ]
+      ],
+      "decisionHash": "64a9593c4897f1f6de96ff9f875da02225c9d40cf05f0c43ef2fa1eafbc27da9",
+      "shadowHash": "38055f1f1636b5ef766dc943eb88f65f561b098aa6545e46a92640fe8ed501b0",
+      "decisionFileSha256": "18a6d9511715afa92ac4ca8b69f022bfdb5e58deb5766bb13597e628a82b2851",
+      "historyAttemptIds": [
+        "s7-r0-t0",
+        "s7-r1-t0",
+        "s7-r2-t0"
+      ],
+      "measuredHistoryCount": 11,
+      "nodes": [
+        {
+          "attemptId": "s7-r3-t0",
+          "seed": 7,
+          "round": 3,
+          "nodeId": "design",
+          "role": "design",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 5136,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 1,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 5,
+              "costMicrounits": 1772,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 6,
+              "costMicrounits": 1697,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 1,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 6972.666907000006,
+            "costMicrounits": 936
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s7-r3-t0",
+          "seed": 7,
+          "round": 3,
+          "nodeId": "implement-a",
+          "role": "component",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 9,
+              "costMicrounits": 4219,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 3,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 2,
+              "costMicrounits": 999,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 5,
+              "costMicrounits": 1540,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 3,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 3942.604049000016,
+            "costMicrounits": 2165
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s7-r3-t0",
+          "seed": 7,
+          "round": 3,
+          "nodeId": "implement-b",
+          "role": "component",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 9,
+              "costMicrounits": 4219,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 3,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 2,
+              "costMicrounits": 999,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 5,
+              "costMicrounits": 1540,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 3,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 10730.119823999994,
+            "costMicrounits": 2968
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s7-r3-t0",
+          "seed": 7,
+          "round": 3,
+          "nodeId": "implement-c",
+          "role": "component",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 9,
+              "costMicrounits": 4219,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 3,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 2,
+              "costMicrounits": 999,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 5,
+              "costMicrounits": 1540,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 3,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 8606.567507,
+            "costMicrounits": 2088
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s7-r3-t0",
+          "seed": 7,
+          "round": 3,
+          "nodeId": "integrate",
+          "role": "integrate",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 13,
+              "costMicrounits": 6408,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 1,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 9,
+              "costMicrounits": 4363,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 12,
+              "costMicrounits": 4912,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 1,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 26459.021897999977,
+            "costMicrounits": 8130
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s7-r3-t0",
+          "seed": 7,
+          "round": 3,
+          "nodeId": "review",
+          "role": "review",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 12,
+              "costMicrounits": 5573,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 1,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A3": {
+              "durationSeconds": 12,
+              "costMicrounits": 5573,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 1,
+              "reason": "no-matching-calibration-observations"
+            }
+          },
+          "actual": {
+            "timeMs": null,
+            "costMicrounits": null
+          },
+          "exclusion": "blocked"
+        },
+        {
+          "attemptId": "s7-r3-t0",
+          "seed": 7,
+          "round": 3,
+          "nodeId": "refactor",
+          "role": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 15,
+              "costMicrounits": 5950,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 3,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 8,
+              "costMicrounits": 3067,
+              "calibrationCount": 12,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 14,
+              "costMicrounits": 4305,
+              "calibrationCount": 12,
+              "adaptiveObservationCount": 3,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": null,
+            "costMicrounits": null
+          },
+          "exclusion": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s11-r3-t0",
+      "seed": 11,
+      "round": 3,
+      "state": "failed",
+      "evaluationStatus": "failed",
+      "correctness": null,
+      "tddCompliance": null,
+      "failure": {
+        "nodeId": "integrate",
+        "category": "independent-green-gate"
+      },
+      "modelCalls": 5,
+      "costMicrounits": 46281,
+      "totalWallTimeMs": 66894.00347200001,
+      "route": [
+        [
+          "design",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "implement-a",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-b",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "implement-c",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design"
+          ]
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "design",
+            "implement-a",
+            "implement-b",
+            "implement-c"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate",
+            "review"
+          ]
+        ],
+        [
+          "review",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate"
+          ]
+        ]
+      ],
+      "decisionHash": "b8dbdf61ad31bab025624d28030f2cbe7c02b6f5005ae582865228ce7cb63e97",
+      "shadowHash": "ac0d228ba644acbcb384d01fddba7c8a176b1f323263c6885c9edaed1b38ed37",
+      "decisionFileSha256": "804650e3b0c65413ac278f63765b03621cdda76831776ec5b410bdb165416517",
+      "historyAttemptIds": [
+        "s11-r0-t0",
+        "s11-r1-t0",
+        "s11-r2-t0"
+      ],
+      "measuredHistoryCount": 7,
+      "nodes": [
+        {
+          "attemptId": "s11-r3-t0",
+          "seed": 11,
+          "round": 3,
+          "nodeId": "design",
+          "role": "design",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 17843,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 1,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 6,
+              "costMicrounits": 7381,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 7,
+              "costMicrounits": 6457,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 1,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 15274.75022799999,
+            "costMicrounits": 4391
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s11-r3-t0",
+          "seed": 11,
+          "round": 3,
+          "nodeId": "implement-a",
+          "role": "component",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 13,
+              "costMicrounits": 15400,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 3,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 6,
+              "costMicrounits": 3469,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 11,
+              "costMicrounits": 5853,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 3,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 5400.7284679999575,
+            "costMicrounits": 5074
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s11-r3-t0",
+          "seed": 11,
+          "round": 3,
+          "nodeId": "implement-b",
+          "role": "component",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 13,
+              "costMicrounits": 15400,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 3,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 6,
+              "costMicrounits": 3469,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 11,
+              "costMicrounits": 5853,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 3,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 5296.989448000037,
+            "costMicrounits": 5052
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s11-r3-t0",
+          "seed": 11,
+          "round": 3,
+          "nodeId": "implement-c",
+          "role": "component",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 13,
+              "costMicrounits": 15400,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 3,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 6,
+              "costMicrounits": 3469,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 11,
+              "costMicrounits": 5853,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 3,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 20388.514236000017,
+            "costMicrounits": 12634
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s11-r3-t0",
+          "seed": 11,
+          "round": 3,
+          "nodeId": "integrate",
+          "role": "integrate",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 14,
+              "costMicrounits": 21966,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 1,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 21,
+              "costMicrounits": 17596,
+              "calibrationCount": 6,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 22,
+              "costMicrounits": 18240,
+              "calibrationCount": 6,
+              "adaptiveObservationCount": 1,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 24790.792446999985,
+            "costMicrounits": 19130
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s11-r3-t0",
+          "seed": 11,
+          "round": 3,
+          "nodeId": "review",
+          "role": "review",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 37,
+              "costMicrounits": 14215,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 37,
+              "costMicrounits": 14215,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": null,
+            "costMicrounits": null
+          },
+          "exclusion": "blocked"
+        },
+        {
+          "attemptId": "s11-r3-t0",
+          "seed": 11,
+          "round": 3,
+          "nodeId": "refactor",
+          "role": "refactor",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 17,
+              "costMicrounits": 16292,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 17,
+              "costMicrounits": 16292,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": null,
+            "costMicrounits": null
+          },
+          "exclusion": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s7-r4-t0",
+      "seed": 7,
+      "round": 4,
+      "state": "failed",
+      "evaluationStatus": "failed",
+      "correctness": null,
+      "tddCompliance": null,
+      "failure": {
+        "nodeId": "analyze",
+        "category": "invalid-json"
+      },
+      "modelCalls": 1,
+      "costMicrounits": 7283,
+      "totalWallTimeMs": 48144.23595,
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "decisionHash": "bd7c3c4a50f21ed7a5bbc3b3427892ed5f7777b2751fbb4570e903c2c7430f0d",
+      "shadowHash": "a0e421ba1fc5330cb9638a1b81e2edd30ab58c56e07178104d5800ba5c67d845",
+      "decisionFileSha256": "75b536d741c67640c6416f54ca34fc962f2b768c812c61bca38794e17f10c80d",
+      "historyAttemptIds": [
+        "s7-r0-t0",
+        "s7-r1-t0",
+        "s7-r2-t0",
+        "s7-r3-t0"
+      ],
+      "measuredHistoryCount": 16,
+      "nodes": [
+        {
+          "attemptId": "s7-r4-t0",
+          "seed": 7,
+          "round": 4,
+          "nodeId": "analyze",
+          "role": "analyze",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 14,
+              "costMicrounits": 4296,
+              "calibrationCount": 4,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 14,
+              "costMicrounits": 4296,
+              "calibrationCount": 4,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 47049.08403999999,
+            "costMicrounits": 7283
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s7-r4-t0",
+          "seed": 7,
+          "round": 4,
+          "nodeId": "implement",
+          "role": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 13,
+              "costMicrounits": 5298,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 2,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 5,
+              "costMicrounits": 2821,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 10,
+              "costMicrounits": 3176,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 2,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": null,
+            "costMicrounits": null
+          },
+          "exclusion": "blocked"
+        },
+        {
+          "attemptId": "s7-r4-t0",
+          "seed": 7,
+          "round": 4,
+          "nodeId": "refactor",
+          "role": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 15,
+              "costMicrounits": 5950,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 3,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 8,
+              "costMicrounits": 3067,
+              "calibrationCount": 12,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 14,
+              "costMicrounits": 4305,
+              "calibrationCount": 12,
+              "adaptiveObservationCount": 3,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": null,
+            "costMicrounits": null
+          },
+          "exclusion": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s11-r4-t0",
+      "seed": 11,
+      "round": 4,
+      "state": "failed",
+      "evaluationStatus": "failed",
+      "correctness": "failed",
+      "tddCompliance": "failed",
+      "failure": {
+        "nodeId": "implement",
+        "category": "independent-green-gate"
+      },
+      "modelCalls": 2,
+      "costMicrounits": 28576,
+      "totalWallTimeMs": 68107.29373199999,
+      "route": [
+        [
+          "analyze",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "analyze"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement"
+          ]
+        ]
+      ],
+      "decisionHash": "69c80c14850f89b7af692125ff7c073361fcbf3442db616a9409be0aa729e019",
+      "shadowHash": "2a8eda787e765e673176475782436b2bcf781fdc98a7c33d984896987851903d",
+      "decisionFileSha256": "38451be88ebdda6f1e36ccf3b1007bdb6d0af231728df3ed506eefaacbf37103",
+      "historyAttemptIds": [
+        "s11-r0-t0",
+        "s11-r1-t0",
+        "s11-r2-t0",
+        "s11-r3-t0"
+      ],
+      "measuredHistoryCount": 12,
+      "nodes": [
+        {
+          "attemptId": "s11-r4-t0",
+          "seed": 11,
+          "round": 4,
+          "nodeId": "analyze",
+          "role": "analyze",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 44,
+              "costMicrounits": 13793,
+              "calibrationCount": 4,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 44,
+              "costMicrounits": 13793,
+              "calibrationCount": 4,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 42014.05429,
+            "costMicrounits": 12737
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s11-r4-t0",
+          "seed": 11,
+          "round": 4,
+          "nodeId": "implement",
+          "role": "implement",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 21,
+              "costMicrounits": 19694,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 2,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 17,
+              "costMicrounits": 8465,
+              "calibrationCount": 1,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 25,
+              "costMicrounits": 11235,
+              "calibrationCount": 1,
+              "adaptiveObservationCount": 2,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 24964.88297700003,
+            "costMicrounits": 15839
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s11-r4-t0",
+          "seed": 11,
+          "round": 4,
+          "nodeId": "refactor",
+          "role": "refactor",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 17,
+              "costMicrounits": 16292,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 17,
+              "costMicrounits": 16292,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": null,
+            "costMicrounits": null
+          },
+          "exclusion": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s11-r5-t0",
+      "seed": 11,
+      "round": 5,
+      "state": "failed",
+      "evaluationStatus": "failed",
+      "correctness": null,
+      "tddCompliance": null,
+      "failure": {
+        "nodeId": "write-tests",
+        "category": "note-file-contract"
+      },
+      "modelCalls": 2,
+      "costMicrounits": 26256,
+      "totalWallTimeMs": 33397.92227899999,
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "implement",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-v4-pro",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-v4-pro",
+          []
+        ]
+      ],
+      "decisionHash": "7a6240118c6ca7715c0f6e07bf85866ecfd129a09e66090975d9cb0558bf1091",
+      "shadowHash": "1e55b3a28009fbe8561e495d424942af894823a1db93cbd1aa4747938ee64ed2",
+      "decisionFileSha256": "0ba870542df8268d791cb90ddc0da930e2af055d95661c3d4c90a082da91b41e",
+      "historyAttemptIds": [
+        "s11-r0-t0",
+        "s11-r1-t0",
+        "s11-r2-t0",
+        "s11-r3-t0",
+        "s11-r4-t0"
+      ],
+      "measuredHistoryCount": 14,
+      "nodes": [
+        {
+          "attemptId": "s11-r5-t0",
+          "seed": 11,
+          "round": 5,
+          "nodeId": "implement",
+          "role": "implement",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 22,
+              "costMicrounits": 19051,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 3,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 17,
+              "costMicrounits": 8465,
+              "calibrationCount": 1,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 25,
+              "costMicrounits": 12002,
+              "calibrationCount": 1,
+              "adaptiveObservationCount": 3,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 30095.23309200001,
+            "costMicrounits": 12592
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s11-r5-t0",
+          "seed": 11,
+          "round": 5,
+          "nodeId": "write-tests",
+          "role": "write-tests",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 35,
+              "costMicrounits": 15497,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 35,
+              "costMicrounits": 15497,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 32264.22276600002,
+            "costMicrounits": 13664
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s11-r5-t0",
+          "seed": 11,
+          "round": 5,
+          "nodeId": "integrate",
+          "role": "integrate",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 17,
+              "costMicrounits": 21398,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 2,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 21,
+              "costMicrounits": 17596,
+              "calibrationCount": 6,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 23,
+              "costMicrounits": 18418,
+              "calibrationCount": 6,
+              "adaptiveObservationCount": 2,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": null,
+            "costMicrounits": null
+          },
+          "exclusion": "blocked"
+        },
+        {
+          "attemptId": "s11-r5-t0",
+          "seed": 11,
+          "round": 5,
+          "nodeId": "refactor",
+          "role": "refactor",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 22563,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 17,
+              "costMicrounits": 16292,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 17,
+              "costMicrounits": 16292,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": null,
+            "costMicrounits": null
+          },
+          "exclusion": "blocked"
+        }
+      ]
+    },
+    {
+      "attemptId": "s7-r5-t0",
+      "seed": 7,
+      "round": 5,
+      "state": "failed",
+      "evaluationStatus": "failed",
+      "correctness": null,
+      "tddCompliance": null,
+      "failure": {
+        "nodeId": "write-tests",
+        "category": "note-file-contract"
+      },
+      "modelCalls": 2,
+      "costMicrounits": 6038,
+      "totalWallTimeMs": 15793.367452000035,
+      "route": [
+        [
+          "implement",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ],
+        [
+          "integrate",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "implement",
+            "write-tests"
+          ]
+        ],
+        [
+          "refactor",
+          "deepseek",
+          "deepseek-flash",
+          [
+            "integrate"
+          ]
+        ],
+        [
+          "write-tests",
+          "deepseek",
+          "deepseek-flash",
+          []
+        ]
+      ],
+      "decisionHash": "f53b69375328d1770e969be9c75bb074a2b4f5013d1831910f111153f79c5d3a",
+      "shadowHash": "c9b363ccd0a02fba52b3364daed95e32ade2af6ba844b221a590600b383b0144",
+      "decisionFileSha256": "e77298b233034e57af908c7e96766f7b2f0daa6eddd9ca67f4933b0ccd01cd24",
+      "historyAttemptIds": [
+        "s7-r0-t0",
+        "s7-r1-t0",
+        "s7-r2-t0",
+        "s7-r3-t0",
+        "s7-r4-t0"
+      ],
+      "measuredHistoryCount": 17,
+      "nodes": [
+        {
+          "attemptId": "s7-r5-t0",
+          "seed": 7,
+          "round": 5,
+          "nodeId": "implement",
+          "role": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 13,
+              "costMicrounits": 5298,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 2,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 5,
+              "costMicrounits": 2821,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 10,
+              "costMicrounits": 3176,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 2,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 12780.783553999965,
+            "costMicrounits": 3003
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s7-r5-t0",
+          "seed": 7,
+          "round": 5,
+          "nodeId": "write-tests",
+          "role": "write-tests",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 0,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 10,
+              "costMicrounits": 4352,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 10,
+              "costMicrounits": 4352,
+              "calibrationCount": 3,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": 14701.062322000042,
+            "costMicrounits": 3035
+          },
+          "exclusion": null
+        },
+        {
+          "attemptId": "s7-r5-t0",
+          "seed": 7,
+          "round": 5,
+          "nodeId": "integrate",
+          "role": "integrate",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 16,
+              "costMicrounits": 6752,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 2,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 9,
+              "costMicrounits": 4363,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 15,
+              "costMicrounits": 5556,
+              "calibrationCount": 2,
+              "adaptiveObservationCount": 2,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": null,
+            "costMicrounits": null
+          },
+          "exclusion": "blocked"
+        },
+        {
+          "attemptId": "s7-r5-t0",
+          "seed": 7,
+          "round": 5,
+          "nodeId": "refactor",
+          "role": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "arms": {
+            "A0": {
+              "durationSeconds": 10,
+              "costMicrounits": 6357
+            },
+            "A1": {
+              "durationSeconds": 15,
+              "costMicrounits": 5950,
+              "calibrationCount": 0,
+              "adaptiveObservationCount": 3,
+              "reason": "no-matching-calibration-observations"
+            },
+            "A2": {
+              "durationSeconds": 8,
+              "costMicrounits": 3067,
+              "calibrationCount": 12,
+              "adaptiveObservationCount": 0,
+              "reason": null
+            },
+            "A3": {
+              "durationSeconds": 14,
+              "costMicrounits": 4305,
+              "calibrationCount": 12,
+              "adaptiveObservationCount": 3,
+              "reason": null
+            }
+          },
+          "actual": {
+            "timeMs": null,
+            "costMicrounits": null
+          },
+          "exclusion": "blocked"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "attemptId": "s7-r0-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement",
+      "state": "completed",
+      "role": "implement",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 17216.839520999998,
+      "costRatio": 0.6021708352996696,
+      "costMicrounits": 3828,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        4898
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 0
+    },
+    {
+      "attemptId": "s7-r0-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "refactor",
+      "state": "completed",
+      "role": "refactor",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 16125.119115999998,
+      "costRatio": 0.7196790939122227,
+      "costMicrounits": 4575,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        19282
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 1
+    },
+    {
+      "attemptId": "s11-r0-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement",
+      "state": "failed",
+      "role": "implement",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 34335.934201,
+      "costRatio": 0.6514647874839339,
+      "costMicrounits": 14699,
+      "plannedCostMicrounits": 22563,
+      "requestBytes": [
+        4898
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 0
+    },
+    {
+      "attemptId": "s7-r1-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "design",
+      "state": "completed",
+      "role": "design",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 8067.7844100000075,
+      "costRatio": 0.23139845839232343,
+      "costMicrounits": 1471,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        5435
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 0
+    },
+    {
+      "attemptId": "s7-r1-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement-a",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 5574.78231000001,
+      "costRatio": 0.27591631272612865,
+      "costMicrounits": 1754,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        13682
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 1
+    },
+    {
+      "attemptId": "s7-r1-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement-b",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 11533.029599999994,
+      "costRatio": 0.5175397199937077,
+      "costMicrounits": 3290,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        13688
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 1
+    },
+    {
+      "attemptId": "s7-r1-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement-c",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 4838.049980999989,
+      "costRatio": 0.18829636621047663,
+      "costMicrounits": 1197,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        13691
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 1
+    },
+    {
+      "attemptId": "s7-r1-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "integrate",
+      "state": "completed",
+      "role": "integrate",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 20912.416874999995,
+      "costRatio": 1.031933301871952,
+      "costMicrounits": 6560,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        24380
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 4
+    },
+    {
+      "attemptId": "s7-r1-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "refactor",
+      "state": "completed",
+      "role": "refactor",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 22760.268794000018,
+      "costRatio": 1.0703161868806041,
+      "costMicrounits": 6804,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        23255
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 1
+    },
+    {
+      "attemptId": "s11-r1-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "design",
+      "state": "completed",
+      "role": "design",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 9697.378731000004,
+      "costRatio": 0.16323183973762354,
+      "costMicrounits": 3683,
+      "plannedCostMicrounits": 22563,
+      "requestBytes": [
+        5435
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 0
+    },
+    {
+      "attemptId": "s11-r1-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement-a",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 16274.633418000012,
+      "costRatio": 0.40686078978859197,
+      "costMicrounits": 9180,
+      "plannedCostMicrounits": 22563,
+      "requestBytes": [
+        9720
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 1
+    },
+    {
+      "attemptId": "s11-r1-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement-b",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 16925.408461999992,
+      "costRatio": 0.3908611443513717,
+      "costMicrounits": 8819,
+      "plannedCostMicrounits": 22563,
+      "requestBytes": [
+        9722
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 1
+    },
+    {
+      "attemptId": "s11-r1-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement-c",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 14507.255647999991,
+      "costRatio": 0.29743385188139876,
+      "costMicrounits": 6711,
+      "plannedCostMicrounits": 22563,
+      "requestBytes": [
+        9725
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 1
+    },
+    {
+      "attemptId": "s11-r1-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "integrate",
+      "state": "failed",
+      "role": "integrate",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 25286.754675999982,
+      "costRatio": 0.8940743695430572,
+      "costMicrounits": 20173,
+      "plannedCostMicrounits": 22563,
+      "requestBytes": [
+        25087
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 4
+    },
+    {
+      "attemptId": "s7-r2-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement",
+      "state": "completed",
+      "role": "implement",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 15850.048294999986,
+      "costRatio": 0.5650464055372031,
+      "costMicrounits": 3592,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        4898
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 0
+    },
+    {
+      "attemptId": "s7-r2-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "review",
+      "state": "completed",
+      "role": "review",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 14876.097872000013,
+      "costRatio": 0.5063709296838131,
+      "costMicrounits": 3219,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        18917
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 1
+    },
+    {
+      "attemptId": "s7-r2-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "refactor",
+      "state": "completed",
+      "role": "refactor",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 17066.782582999993,
+      "costRatio": 0.8260185622148812,
+      "costMicrounits": 5251,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        26091
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 2
+    },
+    {
+      "attemptId": "s11-r2-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement",
+      "state": "failed",
+      "role": "implement",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 39055.42118199999,
+      "costRatio": 0.7127155076895803,
+      "costMicrounits": 16081,
+      "plannedCostMicrounits": 22563,
+      "requestBytes": [
+        4898
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 0
+    },
+    {
+      "attemptId": "s7-r3-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "design",
+      "state": "completed",
+      "role": "design",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 6972.666907000006,
+      "costRatio": 0.147239263803681,
+      "costMicrounits": 936,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        5435
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 0
+    },
+    {
+      "attemptId": "s7-r3-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement-a",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 3942.604049000016,
+      "costRatio": 0.34056945099889885,
+      "costMicrounits": 2165,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        12024
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 1
+    },
+    {
+      "attemptId": "s7-r3-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement-b",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 10730.119823999994,
+      "costRatio": 0.4668868963347491,
+      "costMicrounits": 2968,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        12030
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 1
+    },
+    {
+      "attemptId": "s7-r3-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement-c",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 8606.567507,
+      "costRatio": 0.32845681925436526,
+      "costMicrounits": 2088,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        12033
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 1
+    },
+    {
+      "attemptId": "s7-r3-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "integrate",
+      "state": "failed",
+      "role": "integrate",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 26459.021897999977,
+      "costRatio": 1.2789051439358188,
+      "costMicrounits": 8130,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        27885
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 4
+    },
+    {
+      "attemptId": "s11-r3-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "design",
+      "state": "completed",
+      "role": "design",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 15274.75022799999,
+      "costRatio": 0.19461064574746267,
+      "costMicrounits": 4391,
+      "plannedCostMicrounits": 22563,
+      "requestBytes": [
+        5435
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 0
+    },
+    {
+      "attemptId": "s11-r3-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement-a",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 5400.7284679999575,
+      "costRatio": 0.22488144307051366,
+      "costMicrounits": 5074,
+      "plannedCostMicrounits": 22563,
+      "requestBytes": [
+        13458
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 1
+    },
+    {
+      "attemptId": "s11-r3-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement-b",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 5296.989448000037,
+      "costRatio": 0.22390639542614013,
+      "costMicrounits": 5052,
+      "plannedCostMicrounits": 22563,
+      "requestBytes": [
+        13468
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 1
+    },
+    {
+      "attemptId": "s11-r3-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement-c",
+      "state": "completed",
+      "role": "component",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 20388.514236000017,
+      "costRatio": 0.5599432699552365,
+      "costMicrounits": 12634,
+      "plannedCostMicrounits": 22563,
+      "requestBytes": [
+        13489
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 1
+    },
+    {
+      "attemptId": "s11-r3-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "integrate",
+      "state": "failed",
+      "role": "integrate",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 24790.792446999985,
+      "costRatio": 0.8478482471302575,
+      "costMicrounits": 19130,
+      "plannedCostMicrounits": 22563,
+      "requestBytes": [
+        22328
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 4
+    },
+    {
+      "attemptId": "s7-r4-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "analyze",
+      "state": "failed",
+      "role": "analyze",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 47049.08403999999,
+      "costRatio": 1.1456661947459494,
+      "costMicrounits": 7283,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        4751
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 0
+    },
+    {
+      "attemptId": "s11-r4-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "analyze",
+      "state": "completed",
+      "role": "analyze",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 42014.05429,
+      "costRatio": 0.5645082657448034,
+      "costMicrounits": 12737,
+      "plannedCostMicrounits": 22563,
+      "requestBytes": [
+        4751
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 0
+    },
+    {
+      "attemptId": "s11-r4-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement",
+      "state": "failed",
+      "role": "implement",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 24964.88297700003,
+      "costRatio": 0.7019899836014715,
+      "costMicrounits": 15839,
+      "plannedCostMicrounits": 22563,
+      "requestBytes": [
+        17884
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 1
+    },
+    {
+      "attemptId": "s11-r5-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement",
+      "state": "completed",
+      "role": "implement",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 30095.23309200001,
+      "costRatio": 0.5580818153614324,
+      "costMicrounits": 12592,
+      "plannedCostMicrounits": 22563,
+      "requestBytes": [
+        4898
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 0
+    },
+    {
+      "attemptId": "s11-r5-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "write-tests",
+      "state": "failed",
+      "role": "write-tests",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "modelRevision": "DeepSeek-V4-Pro-0813",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "25547a498bb83870027f31b173fd7c0a913f7355d921c7b82d2d322ed21bf681",
+      "timeMs": 32264.22276600002,
+      "costRatio": 0.6055932278509063,
+      "costMicrounits": 13664,
+      "plannedCostMicrounits": 22563,
+      "requestBytes": [
+        4763
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 0
+    },
+    {
+      "attemptId": "s7-r5-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "implement",
+      "state": "completed",
+      "role": "implement",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 12780.783553999965,
+      "costRatio": 0.4723926380368098,
+      "costMicrounits": 3003,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        4898
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 0
+    },
+    {
+      "attemptId": "s7-r5-t0",
+      "taskId": "webhook-retry-v3-forecast-train-v1",
+      "nodeId": "write-tests",
+      "state": "failed",
+      "role": "write-tests",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "modelRevision": "DeepSeek-V4.1-Flash-1017",
+      "promptContract": "scenario-skill-v1",
+      "tariffHash": "ceb45fb83c97f67674fdb042f01d86fecd8c6e8363a2e011072feb5849c76d4a",
+      "timeMs": 14701.062322000042,
+      "costRatio": 0.47742645902155106,
+      "costMicrounits": 3035,
+      "plannedCostMicrounits": 6357,
+      "requestBytes": [
+        4763
+      ],
+      "taskContext": {
+        "classification": {
+          "type": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "No task type evidence"
+          },
+          "complexity": {
+            "value": null,
+            "source": "unknown",
+            "confidence": null,
+            "reason": "Complexity requires an explicit scope assessment"
+          }
+        },
+        "stack": {
+          "value": null,
+          "source": "unknown",
+          "confidence": null,
+          "reason": "No stack evidence"
+        },
+        "descriptionBytes": 3781,
+        "sourceBytes": 3356
+      },
+      "parentCount": 0
+    }
+  ]
+}

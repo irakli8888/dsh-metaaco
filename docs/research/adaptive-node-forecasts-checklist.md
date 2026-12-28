@@ -185,8 +185,8 @@ policy, same-seed Feedback, полный offline reference (2,268 маршрут
 
 ## 6. Эксперимент A — улучшились ли сами прогнозы?
 
-**Следующий шаг — исполнить бесплатный preflight Webhook v3,
-а затем измерить четыре forecast arms на одинаковых маршрутах (A).**
+**A завершён; текущий шаг — бесплатная диагностика B0/B0q/B0p выбора маршрута.**
+[Результаты A](webhook-forecast-a-v1-results.md) и [план B](webhook-forecast-b-v1-plan.md).
 [Закреплённый протокол A](webhook-forecast-a-v1-protocol.md).
 [Уточнение плана](webhook-focused-research-decision.md). Явный вызов
 `webhookScenario({version:3})`, versioned train wrapper для новых попыток,
@@ -196,8 +196,8 @@ synthetic monolith/components с evaluator и ledger. Исторический p
 сравнить на одном измеренном исполнении; запуск четырёх платных копий
 задачи для проверки прогнозов не требуется.
 
-- [ ] До новых исходов закрепить отдельный протокол, budget, задачи, model/prompt
-  revisions, число повторов/seeds и правила остановки.
+- [x] До новых исходов закрепить отдельный протокол, budget, задачи, model/prompt
+  revisions, число повторов/seeds и правила остановки для A.
 - [x] Предусмотреть четыре условия для раздельной оценки эффектов.
 
 | Условие | Начальные оценки | Online-обновление |
@@ -212,16 +212,24 @@ synthetic monolith/components с evaluator и ledger. Исторический p
   допустимые предыдущие train outcomes. Обновления по окончании попытки.
 - [ ] Разделить calibration/train, validation для выбора параметров и новые test
   задачи по семействам. Frozen test оценивает перенос и не поступает в обучение.
-- [ ] Метрики: MAE времени и расчётной цены, signed bias, coverage, ошибки
-  по роли/model/context, интервалы прогноза и покрытие; сравнение по seed/task,
-  отдельный анализ cold-start и unseen routes.
+- [x] Метрики A: MAE времени и расчётной цены, signed bias, coverage, ошибки
+  по role/model/seed, отсутствующие и blocked groups сохранены.
+- [ ] Интервалы прогноза, context effects, независимое сравнение по task,
+  uncertainty и transfer на unseen routes.
 - [ ] До запуска определить допустимые ошибки/границы систематического смещения,
   минимально значимое улучшение и способ учёта неопределённости (группировать
   по независимым задачам). H1a поддержит A2 vs A0, H1b — A3 vs A2 и A1 vs A0
   на сопоставимых измерениях; сохранить также отрицательное сравнение.
-- [ ] Зафиксировать результат H1a/H1b с таблицами и полными артефактами.
+- [x] Зафиксировать результат H1a/H1b с таблицами и полными артефактами.
+  A: 12/12 attempts, 35/50 matched nodes, $0.251608, H1a/H1b получили
+  предварительную aggregate поддержку, Flash time H1a отрицателен. H2 открыт.
 
 ## 7. Эксперимент B — стало ли лучше исполнение задач?
+
+[План B](webhook-forecast-b-v1-plan.md): B0 и B0q завершены offline.
+A2/A3 не изменили маршруты (0/10), при известном качестве все 40 ячеек
+совпали с structural initialization. B0p проверяет exact Pareto/cost gate
+до подготовки paid B1.
 
 Основной controlled same-task benchmark — Webhook v3 с одинаковой
 публичной спецификацией. Для независимого frozen transfer нужны новые
@@ -301,4 +309,4 @@ baseline включить structural-initialization-only, чтобы измер�
 `src/experiments/scenario-training.js`, `src/experiments/scenario-runtime.js`,
 `src/adapters/harness/budget.js`, `src/execution/index.js`, `src/feedback/index.js`,
 `python/skill_decisions.py`. При новом сеансе начать с состояния актуальной ветки,
-этого чек-листа, протокола и досье. Продолжить с бесплатной подготовки Webhook v3 и эксперимента A в разделе 6; оценка неопределённости из раздела 4 остаётся открытой. [Решение владельца](webhook-focused-research-decision.md) имеет приоритет для выбора workload.
+этого чек-листа, протокола и досье. Продолжить по B0p и плану B в разделе 7 после завершённого A; оценка неопределённости из раздела 4 остаётся открытой. [Решение владельца](webhook-focused-research-decision.md) имеет приоритет для выбора workload.

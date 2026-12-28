@@ -854,3 +854,31 @@ seed history и сверку ledger. Это технический preflight с 
 Локальная регрессия того же исходника: 206 unit, 47 integration passed
 из 48 (одна Docker-проверка пропущена локально без TEST_EVALUATION_IMAGE),
 40 Python passed с внешним MetaACO; проверены evidence data и diff.
+
+### 2026-12-28 — реальный Webhook A и бесплатная диагностика B0
+
+[Отчёт A](webhook-forecast-a-v1-results.md), source
+`3c4258e586708dc78f367a41ce71067181cea61f`, отдельный разрешённый cap $5.
+Lenovo preflight 6 Node/40 Python, pinned Docker, 292 source files.
+Paid A exit 0, 12/12 attempts, 35/50 matched nodes, 15 blocked,
+$0.251608 calculated API cost, held=0. 3 successes Flash, 9 failures
+(6 GREEN, 2 note-file contract, 1 invalid JSON), Pro successes 0/6.
+При общей выборке 35 узлов A2/A0 уменьшил MAE времени/цены на
+14.38%/59.01%, A1/A0 на 12.80%/18.72%, A3/A2 на 14.05%/17.88%.
+A3/A0: 26.41%/66.34%. 6 primary comparisons достигли descriptive
+10% порога. Flash time A2/A0 отрицательный (MAE +23.57%),
+A3 time всё ещё хуже A0 на 5.08%, хотя Pro time улучшен. Одно
+семейство задачи, confounding seed/model и upstream blocking не дают
+обобщения на другие задачи. H1a/H1b предварительно поддержаны на
+paired executed nodes; H2 открыт. [Audit data](data/webhook-forecast-a-v1-results.json)
+воспроизведены из первичного Bank и ledger посредством
+[скрипта](data/webhook-forecast-a-v1-audit.mjs).
+
+[План B](webhook-forecast-b-v1-plan.md). Бесплатный B0 (40 cells)
+на A history: A1 изменил 4/10 маршрутов, A2/A3 0/10; только
+4/40 улучшили initialization objective. B0q (40 cells с одинаковым
+same-seed known quality): все 40 выбрали two-node Flash monolith,
+0/40 улучшили initialization. Следующий gate — точная проверка
+пространства маршрутов и cost/time Pareto (B0p), затем B1
+pre-registration и baseline integration; не запускать paid B1
+без нового бюджета и разрешения.
