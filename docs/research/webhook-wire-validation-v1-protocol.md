@@ -73,3 +73,31 @@ and independent validation oracle, synthetic calls only.
 fixed forecast $0.704288; actual expense unknown. Paired series
 runner, full synthetic matrix, Lenovo preflight and separate
 paid approval still pending.
+
+## Paired runner and local verification
+
+Full regression source 7bc8f03: 238 unit, 52/53 integration
+(one local Docker skip), 41 Python; data and diff passed.
+Paired runner implemented in src/experiments/webhook-wire-validation.js.
+All 12 decisions, route and compatibility hash are pinned before
+runtime, one shared series ledger, frozen isolated feedback,
+conservative reserve and error stop rules. Summary reports eligible
+planned/observed/dispatched role outputs, accepted/rejected, unknown
+and not dispatched, rate among classified outputs and classified
+coverage among dispatched, by role/model/version. GREEN failure
+after validated output counts as wire accepted and independent
+quality failure. Provider/unknown evidence does not count as rejected
+wire. Node observations and exclusions are stored separately for
+v2/v3 compatibility; no automatic merged prior.
+
+Full targeted synthetic matrix: 12 attempts, 50 mocked calls,
+11 verified successes; deliberately invalid v2 analyze note for
+seed 7 rejected, two dependent nodes blocked. No unknown billing,
+held=0, series reconciliation checked. Three unit tests verified
+preview rebuild, classification and stop below reserve floor;
+one full integration test passed. Launcher
+examples/run-webhook-wire-validation.js defaults to preview;
+explicit execute requires separately approved $5 cap, pinned
+source/Docker and Lenovo WSL2. Default preview reproduced
+12/52/$0.704288, reserve floor $2.704882. Full regression of
+paired runner started. Next gate Lenovo Docker, paid 0.

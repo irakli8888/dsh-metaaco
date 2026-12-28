@@ -124,3 +124,13 @@ real calls. Offline paired validation preview 12 attempts,
 shared-ledger paired runner and synthetic/preflight; do not
 execute held-out tasks before validation policy/compatibility
 frozen and a new authorized budget.
+
+### Paired wire runner
+
+Source 7bc8f03 full regression successful: 238 unit, 52/53
+integration, 41 Python. [Wire validation protocol](webhook-wire-validation-v1-protocol.md):
+paired series runner now implemented with pinned plans and single
+ledger; synthetic 12 attempts, 50 calls, 11 success + 1 intentional
+note-contract failure; v2/v3 node observations separately scoped.
+Next full regression, pinned Lenovo preflight, then a newly
+authorized validation-only wire series. No held-out model outcomes.

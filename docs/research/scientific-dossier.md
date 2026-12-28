@@ -1058,3 +1058,15 @@ passed. [Preview](data/webhook-wire-validation-v1-preview.json)
 12 matched plans, 52 possible calls, $0.704288 fixed forecast,
 paid calls 0. Next full regression, shared-ledger paired validation
 runner, Lenovo preflight; no held-out execution, H2 open.
+
+### 2026-12-28 — paired wire validation runner
+
+Source 7bc8f03 full regression passed (238 unit, 52/53 integration,
+41 Python). [Paired wire protocol](webhook-wire-validation-v1-protocol.md)
+runner now freezes 12 plans, independent validation feedback and
+shared series ledger, separates v2/v3 observations and counts
+wire acceptance/rejection/unknown/blocked vs evaluator failures.
+Synthetic integration: 12 attempts, 50 mocked calls; 11 successes,
+one intentional v2 note failure, dependent nodes blocked; held=0.
+Guarded launcher preview $0.704288/52 planned calls, no paid.
+Full local regression then Lenovo preflight. New cap not authorized.
