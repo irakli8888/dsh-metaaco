@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": 1,
+  "protocol": "webhook-wire-validation-v1",
+  "paidCalls": 0,
+  "legacyCompatibility": {
+    "scenarioJobVersion": 3,
+    "promptRuntimeHash": "dab8bf459d4510f1c720090127f8207a3dcba46e4d735337bb38e041389425ef"
+  },
+  "strictCompatibility": {
+    "scenarioJobVersion": 3,
+    "promptRuntimeHash": "94b8c542589b83e3874508c24c5b34cb64bc27220e29d01d5657bbf1a8f4d05b"
+  },
+  "maximumAttempts": 12,
+  "maximumCalls": 52,
+  "fixedForecastCostMicrounits": 704288,
+  "rows": [
+    {
+      "version": 2,
+      "seed": 7,
+      "stratum": "analysis",
+      "model": "deepseek-flash",
+      "taskId": "webhook-ordered-outbox-validation-v1",
+      "taskHashes": {
+        "baseSnapshot": "face61ebaa89e3f7e1f6b8b379ad1177c8800781394dee79c982efb2269fc66a",
+        "testSpec": "972d86eefd01e6be48cf1ded2d3128e46c597ded6235ef8352e6816d4ff08655",
+        "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+      },
+      "training": {
+        "requiredLayout": "monolith",
+        "requiredSkills": [
+          "analyze"
+        ],
+        "requiredRoutes": {
+          "implement": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "analyze": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "refactor": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          }
+        }
+      },
+      "route": [
+        {
+          "id": "analyze",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "analyze"
+          ]
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 18054,
+      "forecastMakespanSeconds": 30
+    },
+    {
+      "version": 2,
+      "seed": 7,
+      "stratum": "review",
+      "model": "deepseek-flash",
+      "taskId": "webhook-ordered-outbox-validation-v1",
+      "taskHashes": {
+        "baseSnapshot": "face61ebaa89e3f7e1f6b8b379ad1177c8800781394dee79c982efb2269fc66a",
+        "testSpec": "972d86eefd01e6be48cf1ded2d3128e46c597ded6235ef8352e6816d4ff08655",
+        "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+      },
+      "training": {
+        "requiredLayout": "monolith",
+        "requiredSkills": [
+          "review"
+        ],
+        "requiredRoutes": {
+          "implement": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "review": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "refactor": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          }
+        }
+      },
+      "route": [
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "review",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement"
+          ]
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement",
+            "review"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 18054,
+      "forecastMakespanSeconds": 30
+    },
+    {
+      "version": 2,
+      "seed": 7,
+      "stratum": "components-tests",
+      "model": "deepseek-flash",
+      "taskId": "webhook-ordered-outbox-validation-v1",
+      "taskHashes": {
+        "baseSnapshot": "face61ebaa89e3f7e1f6b8b379ad1177c8800781394dee79c982efb2269fc66a",
+        "testSpec": "972d86eefd01e6be48cf1ded2d3128e46c597ded6235ef8352e6816d4ff08655",
+        "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+      },
+      "training": {
+        "requiredLayout": "components",
+        "requiredSkills": [
+          "design",
+          "write-tests"
+        ],
+        "requiredRoutes": {
+          "implement": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "design": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "implement-a": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "implement-b": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "implement-c": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "write-tests": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "integrate": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "refactor": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          }
+        }
+      },
+      "route": [
+        {
+          "id": "design",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "write-tests",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "implement-a",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "implement-b",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "implement-c",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "integrate",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement-a",
+            "implement-b",
+            "implement-c",
+            "write-tests",
+            "design"
+          ]
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "integrate"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 42126,
+      "forecastMakespanSeconds": 50
+    },
+    {
+      "version": 2,
+      "seed": 11,
+      "stratum": "analysis",
+      "model": "deepseek-v4-pro",
+      "taskId": "webhook-ordered-outbox-validation-v1",
+      "taskHashes": {
+        "baseSnapshot": "face61ebaa89e3f7e1f6b8b379ad1177c8800781394dee79c982efb2269fc66a",
+        "testSpec": "972d86eefd01e6be48cf1ded2d3128e46c597ded6235ef8352e6816d4ff08655",
+        "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+      },
+      "training": {
+        "requiredLayout": "monolith",
+        "requiredSkills": [
+          "analyze"
+        ],
+        "requiredRoutes": {
+          "implement": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "analyze": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "refactor": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          }
+        }
+      },
+      "route": [
+        {
+          "id": "analyze",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "analyze"
+          ]
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 63210,
+      "forecastMakespanSeconds": 30
+    },
+    {
+      "version": 2,
+      "seed": 11,
+      "stratum": "review",
+      "model": "deepseek-v4-pro",
+      "taskId": "webhook-ordered-outbox-validation-v1",
+      "taskHashes": {
+        "baseSnapshot": "face61ebaa89e3f7e1f6b8b379ad1177c8800781394dee79c982efb2269fc66a",
+        "testSpec": "972d86eefd01e6be48cf1ded2d3128e46c597ded6235ef8352e6816d4ff08655",
+        "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+      },
+      "training": {
+        "requiredLayout": "monolith",
+        "requiredSkills": [
+          "review"
+        ],
+        "requiredRoutes": {
+          "implement": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "review": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "refactor": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          }
+        }
+      },
+      "route": [
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "review",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement"
+          ]
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement",
+            "review"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 63210,
+      "forecastMakespanSeconds": 30
+    },
+    {
+      "version": 2,
+      "seed": 11,
+      "stratum": "components-tests",
+      "model": "deepseek-v4-pro",
+      "taskId": "webhook-ordered-outbox-validation-v1",
+      "taskHashes": {
+        "baseSnapshot": "face61ebaa89e3f7e1f6b8b379ad1177c8800781394dee79c982efb2269fc66a",
+        "testSpec": "972d86eefd01e6be48cf1ded2d3128e46c597ded6235ef8352e6816d4ff08655",
+        "responseContract": "ea28fc25a52d792e60392e79837bbff17c9722be8a7fe395688955958c38a94a"
+      },
+      "training": {
+        "requiredLayout": "components",
+        "requiredSkills": [
+          "design",
+          "write-tests"
+        ],
+        "requiredRoutes": {
+          "implement": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "design": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "implement-a": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "implement-b": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "implement-c": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "write-tests": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "integrate": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "refactor": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          }
+        }
+      },
+      "route": [
+        {
+          "id": "design",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "write-tests",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "implement-a",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "implement-b",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "implement-c",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "integrate",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement-a",
+            "implement-b",
+            "implement-c",
+            "write-tests",
+            "design"
+          ]
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "integrate"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 147490,
+      "forecastMakespanSeconds": 50
+    },
+    {
+      "version": 3,
+      "seed": 7,
+      "stratum": "analysis",
+      "model": "deepseek-flash",
+      "taskId": "webhook-ordered-outbox-validation-v1-wire3",
+      "taskHashes": {
+        "baseSnapshot": "face61ebaa89e3f7e1f6b8b379ad1177c8800781394dee79c982efb2269fc66a",
+        "testSpec": "972d86eefd01e6be48cf1ded2d3128e46c597ded6235ef8352e6816d4ff08655",
+        "responseContract": "ab9bf916f51528fb5af8a3cdd68c1286a43e367d5eb4e81ee4687b4bc5dc98a1"
+      },
+      "training": {
+        "requiredLayout": "monolith",
+        "requiredSkills": [
+          "analyze"
+        ],
+        "requiredRoutes": {
+          "implement": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "analyze": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "refactor": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          }
+        }
+      },
+      "route": [
+        {
+          "id": "analyze",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "analyze"
+          ]
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 18054,
+      "forecastMakespanSeconds": 30
+    },
+    {
+      "version": 3,
+      "seed": 7,
+      "stratum": "review",
+      "model": "deepseek-flash",
+      "taskId": "webhook-ordered-outbox-validation-v1-wire3",
+      "taskHashes": {
+        "baseSnapshot": "face61ebaa89e3f7e1f6b8b379ad1177c8800781394dee79c982efb2269fc66a",
+        "testSpec": "972d86eefd01e6be48cf1ded2d3128e46c597ded6235ef8352e6816d4ff08655",
+        "responseContract": "ab9bf916f51528fb5af8a3cdd68c1286a43e367d5eb4e81ee4687b4bc5dc98a1"
+      },
+      "training": {
+        "requiredLayout": "monolith",
+        "requiredSkills": [
+          "review"
+        ],
+        "requiredRoutes": {
+          "implement": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "review": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "refactor": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          }
+        }
+      },
+      "route": [
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "review",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement"
+          ]
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement",
+            "review"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 18054,
+      "forecastMakespanSeconds": 30
+    },
+    {
+      "version": 3,
+      "seed": 7,
+      "stratum": "components-tests",
+      "model": "deepseek-flash",
+      "taskId": "webhook-ordered-outbox-validation-v1-wire3",
+      "taskHashes": {
+        "baseSnapshot": "face61ebaa89e3f7e1f6b8b379ad1177c8800781394dee79c982efb2269fc66a",
+        "testSpec": "972d86eefd01e6be48cf1ded2d3128e46c597ded6235ef8352e6816d4ff08655",
+        "responseContract": "ab9bf916f51528fb5af8a3cdd68c1286a43e367d5eb4e81ee4687b4bc5dc98a1"
+      },
+      "training": {
+        "requiredLayout": "components",
+        "requiredSkills": [
+          "design",
+          "write-tests"
+        ],
+        "requiredRoutes": {
+          "implement": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "design": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "implement-a": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "implement-b": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "implement-c": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "write-tests": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "integrate": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          },
+          "refactor": {
+            "provider": "deepseek",
+            "model": "deepseek-flash"
+          }
+        }
+      },
+      "route": [
+        {
+          "id": "design",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "write-tests",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "implement-a",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "implement-b",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "implement-c",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "integrate",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement-a",
+            "implement-b",
+            "implement-c",
+            "write-tests",
+            "design"
+          ]
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-flash",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "integrate"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 42126,
+      "forecastMakespanSeconds": 50
+    },
+    {
+      "version": 3,
+      "seed": 11,
+      "stratum": "analysis",
+      "model": "deepseek-v4-pro",
+      "taskId": "webhook-ordered-outbox-validation-v1-wire3",
+      "taskHashes": {
+        "baseSnapshot": "face61ebaa89e3f7e1f6b8b379ad1177c8800781394dee79c982efb2269fc66a",
+        "testSpec": "972d86eefd01e6be48cf1ded2d3128e46c597ded6235ef8352e6816d4ff08655",
+        "responseContract": "ab9bf916f51528fb5af8a3cdd68c1286a43e367d5eb4e81ee4687b4bc5dc98a1"
+      },
+      "training": {
+        "requiredLayout": "monolith",
+        "requiredSkills": [
+          "analyze"
+        ],
+        "requiredRoutes": {
+          "implement": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "analyze": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "refactor": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          }
+        }
+      },
+      "route": [
+        {
+          "id": "analyze",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "analyze"
+          ]
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 63210,
+      "forecastMakespanSeconds": 30
+    },
+    {
+      "version": 3,
+      "seed": 11,
+      "stratum": "review",
+      "model": "deepseek-v4-pro",
+      "taskId": "webhook-ordered-outbox-validation-v1-wire3",
+      "taskHashes": {
+        "baseSnapshot": "face61ebaa89e3f7e1f6b8b379ad1177c8800781394dee79c982efb2269fc66a",
+        "testSpec": "972d86eefd01e6be48cf1ded2d3128e46c597ded6235ef8352e6816d4ff08655",
+        "responseContract": "ab9bf916f51528fb5af8a3cdd68c1286a43e367d5eb4e81ee4687b4bc5dc98a1"
+      },
+      "training": {
+        "requiredLayout": "monolith",
+        "requiredSkills": [
+          "review"
+        ],
+        "requiredRoutes": {
+          "implement": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "review": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "refactor": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          }
+        }
+      },
+      "route": [
+        {
+          "id": "implement",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "review",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement"
+          ]
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement",
+            "review"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 63210,
+      "forecastMakespanSeconds": 30
+    },
+    {
+      "version": 3,
+      "seed": 11,
+      "stratum": "components-tests",
+      "model": "deepseek-v4-pro",
+      "taskId": "webhook-ordered-outbox-validation-v1-wire3",
+      "taskHashes": {
+        "baseSnapshot": "face61ebaa89e3f7e1f6b8b379ad1177c8800781394dee79c982efb2269fc66a",
+        "testSpec": "972d86eefd01e6be48cf1ded2d3128e46c597ded6235ef8352e6816d4ff08655",
+        "responseContract": "ab9bf916f51528fb5af8a3cdd68c1286a43e367d5eb4e81ee4687b4bc5dc98a1"
+      },
+      "training": {
+        "requiredLayout": "components",
+        "requiredSkills": [
+          "design",
+          "write-tests"
+        ],
+        "requiredRoutes": {
+          "implement": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "design": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "implement-a": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "implement-b": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "implement-c": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "write-tests": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "integrate": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          },
+          "refactor": {
+            "provider": "deepseek",
+            "model": "deepseek-v4-pro"
+          }
+        }
+      },
+      "route": [
+        {
+          "id": "design",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": []
+        },
+        {
+          "id": "write-tests",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "implement-a",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "implement-b",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "implement-c",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "integrate",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "implement-a",
+            "implement-b",
+            "implement-c",
+            "write-tests",
+            "design"
+          ]
+        },
+        {
+          "id": "refactor",
+          "model": {
+            "model": "deepseek-v4-pro",
+            "provider": "deepseek"
+          },
+          "dependsOn": [
+            "integrate"
+          ]
+        }
+      ],
+      "forecastCostMicrounits": 147490,
+      "forecastMakespanSeconds": 50
+    }
+  ],
+  "artifactHash": "dd2b1ca0533b3072e757bc2bd3752e3d5e88ac60f62a6c2324ba3c9c9eba5649"
+}

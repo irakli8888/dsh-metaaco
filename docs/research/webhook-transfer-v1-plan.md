@@ -110,3 +110,17 @@ versioned wire-contract preflight и frozen validation protocol.
 До выбора окончательной policy на validation не планировать
 held-out model execution. Для paid validation/transfer требуется
 отдельное разрешение/бюджет, Lenovo only.
+
+### Strict wire version and validation gate
+
+Full regression source c8f1902 passed: 233 unit, 50/51 integration
+(one Docker skip), 41 Python, evidence and diff checks. New
+[wire-validation protocol](webhook-wire-validation-v1-protocol.md)
+implements strict opt-in v3 runtime, exact assigned filenames,
+component and architecture schema constraints. Legacy prompt/runtime
+hash stays unchanged. Seven targeted strict tests passed; no
+real calls. Offline paired validation preview 12 attempts,
+52 maximum calls, fixed forecast $0.704288. Next implement
+shared-ledger paired runner and synthetic/preflight; do not
+execute held-out tasks before validation policy/compatibility
+frozen and a new authorized budget.

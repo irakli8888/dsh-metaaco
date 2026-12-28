@@ -87,6 +87,8 @@ function pinNodeForecasts(job, plan, skills, selection, applied = null, nodeFore
 }
 
 export async function planScenarioJob(job,{signal,training=null,nodeForecastPolicy=null,searchMode=null}={}) {
+  if(job.scenario.responseContract?.schemaVersion===3&&nodeForecastPolicy)throw Error('Strict wire requires separate compatible calibration')
+
   if(searchMode!==null){
     if(searchMode!==STRUCTURAL_INIT_ONLY)throw Error('Unknown scenario search mode')
     if(job.method!=='metaaco'||job.schemaVersion<2||training?.exploreTraining||training?.warmStartChoices?.length){

@@ -1045,3 +1045,16 @@ requirements: tenant quota/fairness (8 targets), signing replay
 full-DAG modes на 2 seeds выбрали один Flash monolith, несмотря
 на различные time/cost priors. Real validation/transfer не
 запускались. H2 открыт, paid cap отсутствует.
+
+### 2026-12-28 — regression held-out and strict wire
+
+Source c8f1902: 233 unit, 50/51 integration (1 Docker local skip),
+41 Python, data and diff passed. New [strict wire
+protocol](webhook-wire-validation-v1-protocol.md): opt-in response
+contract v3, existing v2 source hash intact, incompatible prior
+rejected until separately calibrated. 7 targeted tests (exact
+notes, ownership and real Harness synthetic components/notes)
+passed. [Preview](data/webhook-wire-validation-v1-preview.json)
+12 matched plans, 52 possible calls, $0.704288 fixed forecast,
+paid calls 0. Next full regression, shared-ledger paired validation
+runner, Lenovo preflight; no held-out execution, H2 open.
